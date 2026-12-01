@@ -2,11 +2,11 @@
 #
 # R equivalent of scripts/generate_statistical_tables.py
 #
-# Reads:  results/cultural_prompting/RQ2_CP_Responses_L2_Results.csv
+# Reads:  05_Replication_Results/cultural_prompting/RQ2_CP_Responses_L2_Results.csv
 # Writes:
-#   results/Statistical_Analysis_PerModel_CvsA.csv
-#   results/Statistical_Analysis_Pairwise_Wilcoxon.csv
-#   results/Consolidated_L2_All_Models_by_Country.csv
+#   Results/Statistical_Analysis_PerModel_CvsA.csv
+#   Results/Statistical_Analysis_Pairwise_Wilcoxon.csv
+#   Results/Consolidated_L2_All_Models_by_Country.csv
 #
 # Usage (RStudio): source this file with the project root as working directory.
 # Usage (terminal): Rscript scripts/generate_statistical_tables.R
@@ -14,16 +14,17 @@
 library(tidyverse)
 
 # ---------------------------------------------------------------------------
-# Paths — set BASE_DIR to the project root if running outside RStudio
+# Paths — set SCRIPT_DIR to this folder if running outside RStudio
 # ---------------------------------------------------------------------------
-BASE_DIR <- tryCatch(
-  dirname(dirname(rstudioapi::getSourceEditorContext()$path)),
-  error = function(e) getwd()
+SCRIPT_DIR <- tryCatch(
+  dirname(rstudioapi::getSourceEditorContext()$path),
+  error = function(e) getwd()   # fora do RStudio: rode a partir desta pasta
 )
+ROOT_DIR <- normalizePath(file.path(SCRIPT_DIR, "..", ".."))
 
-src     <- file.path(BASE_DIR, "results", "cultural_prompting",
+src     <- file.path(ROOT_DIR, "05_Replication_Results", "cultural_prompting",
                      "RQ2_CP_Responses_L2_Results.csv")
-out_dir <- file.path(BASE_DIR, "results")
+out_dir <- file.path(SCRIPT_DIR, "Results")
 
 df <- read.csv(src)
 cat(sprintf("Loaded %d countries/territories.\n\n", nrow(df)))

@@ -1,7 +1,7 @@
 """
 Generate statistical summary tables from L2 distance results.
 
-Outputs (saved to results/):
+Outputs (saved to Results/):
   1. Statistical_Analysis_PerModel_CvsA.csv
        Descriptives + Shapiro-Wilk + paired Wilcoxon (C vs A) for each model.
 
@@ -25,10 +25,11 @@ from itertools import combinations
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC  = os.path.join(BASE, "results", "cultural_prompting",
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+SRC  = os.path.join(ROOT, "05_Replication_Results", "cultural_prompting",
                     "RQ2_CP_Responses_L2_Results.csv")
-OUT  = os.path.join(BASE, "results")
+OUT  = os.path.join(HERE, "Results")
 
 df = pd.read_csv(SRC, index_col=0)
 print(f"Loaded {len(df)} countries/territories.")

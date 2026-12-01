@@ -11,7 +11,7 @@ Metrics analysed per model:
   - L2_A  : distance with cultural prompting
   - diff  : L2_C - L2_A  (positive = prompting helped; negative = prompting hurt)
 
-Outputs saved to results/outliers/:
+Outputs saved to Results/Outliers/:
   1. Outliers_Detailed.csv      — every flag for every country/model/metric
   2. Outliers_Summary.csv       — per country: total flags + breakdown
   3. Prompting_Failures.csv     — countries where diff < 0 for any model
@@ -28,9 +28,9 @@ import numpy as np
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-BASE   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC    = os.path.join(BASE, "results", "Consolidated_L2_All_Models_by_Country.csv")
-OUTDIR = os.path.join(BASE, "results", "outliers")
+HERE   = os.path.dirname(os.path.abspath(__file__))
+SRC    = os.path.join(HERE, "Results", "Consolidated_L2_All_Models_by_Country.csv")
+OUTDIR = os.path.join(HERE, "Results", "Outliers")
 os.makedirs(OUTDIR, exist_ok=True)
 
 df = pd.read_csv(SRC)

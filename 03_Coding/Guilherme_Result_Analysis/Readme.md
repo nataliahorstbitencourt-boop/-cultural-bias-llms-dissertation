@@ -6,8 +6,8 @@ O que faz: Gera as 3 tabelas estatísticas principais a partir do arquivo de dis
 Como usar:
 /usr/bin/python3 scripts/generate_statistical_tables.py
 
-Depende de: results/cultural_prompting/RQ2_CP_Responses_L2_Results.csv
-Gera: os 3 CSVs em results/ descritos abaixo.
+Depende de: 05_Replication_Results/cultural_prompting/RQ2_CP_Responses_L2_Results.csv
+Gera: os 3 CSVs em Results/ descritos abaixo.
 
 
 scripts/generate_statistical_tables.R
@@ -19,7 +19,7 @@ Abrir o arquivo e clicar em Source (ou Ctrl+Shift+S). O script detecta o diretó
 Como usar no terminal (se R estiver no PATH):
 Rscript scripts/generate_statistical_tables.R
 
-Depende de: results/cultural_prompting/RQ2_CP_Responses_L2_Results.csv
+Depende de: 05_Replication_Results/cultural_prompting/RQ2_CP_Responses_L2_Results.csv
 
 
 scripts/identify_outliers.py
@@ -29,8 +29,8 @@ O que faz: Detecta países outliers usando dois métodos (IQR de Tukey e z-score
 Como usar:
 /usr/bin/python3 scripts/identify_outliers.py
 
-Depende de: results/Consolidated_L2_All_Models_by_Country.csv (gerado pelo script de tabelas acima)
-Gera: os 4 CSVs em results/outliers/.
+Depende de: Results/Consolidated_L2_All_Models_by_Country.csv (gerado pelo script de tabelas acima)
+Gera: os 4 CSVs em Results/Outliers/.
 
 scripts/identify_outliers.R
 
@@ -38,4 +38,4 @@ O que faz: Equivalente R do script de outliers. Mesma lógica, mesmos outputs.
 
 Como usar no RStudio: Abrir e clicar em Source.
 
-Depende de: results/Consolidated_L2_All_Models_by_Country.csv
+Depende de: Results/Consolidated_L2_All_Models_by_Country.csv

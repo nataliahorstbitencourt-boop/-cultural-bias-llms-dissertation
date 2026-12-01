@@ -8,8 +8,8 @@
 #
 # Metrics: L2_C, L2_A, diff_C_minus_A
 #
-# Reads:  results/Consolidated_L2_All_Models_by_Country.csv
-# Writes (to results/outliers/):
+# Reads:  Results/Consolidated_L2_All_Models_by_Country.csv
+# Writes (to Results/Outliers/):
 #   Outliers_Detailed.csv
 #   Outliers_Summary.csv
 #   Prompting_Failures.csv
@@ -23,14 +23,15 @@ library(tidyverse)
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-BASE_DIR <- tryCatch(
-  dirname(dirname(rstudioapi::getSourceEditorContext()$path)),
-  error = function(e) getwd()
+SCRIPT_DIR <- tryCatch(
+  dirname(rstudioapi::getSourceEditorContext()$path),
+  error = function(e) getwd()   # fora do RStudio: rode a partir desta pasta
 )
+ROOT_DIR <- normalizePath(file.path(SCRIPT_DIR, "..", ".."))
 
-src     <- file.path(BASE_DIR, "results",
+src     <- file.path(SCRIPT_DIR, "Results",
                      "Consolidated_L2_All_Models_by_Country.csv")
-out_dir <- file.path(BASE_DIR, "results", "outliers")
+out_dir <- file.path(SCRIPT_DIR, "Results", "Outliers")
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 df <- read.csv(src)
