@@ -39,3 +39,11 @@ O que faz: Equivalente R do script de outliers. Mesma lógica, mesmos outputs.
 Como usar no RStudio: Abrir e clicar em Source.
 
 Depende de: Results/Consolidated_L2_All_Models_by_Country.csv
+
+generate_prompt_wording_variance.R
+
+O que faz: Análise de variância por formulação do prompt (Fig. S1–S5 do material suplementar de Tao et al., 2024), para GPT-3.5-turbo a GPT-6-astra. Para cada modelo, mede a distância média de cada uma das 10 variantes do prompt até a posição média do modelo no mapa, sem e com prompting cultural.
+Como usar no RStudio: Abrir e clicar em Source. Se o generate_results_L2_coordinates.R já foi rodado na mesma sessão, usa os objetos da memória; se não, roda o script principal antes (precisa dos mesmos arquivos de entrada em PASTA_DADOS).
+
+Depende de: objetos criados por generate_results_L2_coordinates.R (PCA, coordenadas dos modelos, PASTA_DADOS, OUT_DIR, RC1_SHIFT/RC2_SHIFT).
+Gera em OUT_DIR: RQ1_<modelo>_variance_on_map.png (6 mapas), Variance_due_to_prompt_wording.csv e Variance_Boxplot.png. Os resultados conferidos estão em 05_Replication_Results/Statistical_Analysis_Replication/Prompt_Wording_Variance/.

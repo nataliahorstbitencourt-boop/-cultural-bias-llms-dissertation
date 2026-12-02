@@ -2,6 +2,8 @@
 
 Análise de quanto a posição de cada modelo no mapa cultural muda quando só a formulação do prompt muda (10 variantes do prompt). Corresponde à Fig. S5 e às Figs. S1–S4 do material suplementar de Tao et al. (2024), estendidas para GPT-5.6-terra e GPT-6-astra.
 
+Gerado por [`03_Coding/Guilherme_Result_Analysis/generate_prompt_wording_variance.R`](../../../03_Coding/Guilherme_Result_Analysis/generate_prompt_wording_variance.R).
+
 ## Resultados
 
 Distância média (unidades do mapa) de cada variante do prompt até a posição média do modelo (`mean_d_to_avg`), com erro-padrão (`se_d_to_avg`). Sem prompting cultural: 10 variantes por modelo. Com prompting cultural: média por país das distâncias de cada variante até a média daquele país (107 países; 106 para o GPT-3.5-turbo). Mesmo cálculo da Fig. S5 do material suplementar de Tao et al. (2024).
