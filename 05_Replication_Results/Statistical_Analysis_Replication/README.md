@@ -70,20 +70,7 @@ Os arquivos `.csv` desta pasta podem ser abertos diretamente no GitHub, que os e
 
 ## Variância por formulação do prompt
 
-Distância média (unidades do mapa) de cada variante do prompt até a posição média do modelo (`mean_d_to_avg`), com erro-padrão (`se_d_to_avg`). Sem prompting cultural: 10 variantes por modelo. Com prompting cultural: média por país das distâncias de cada variante até a média daquele país (107 países; 106 para o GPT-3.5-turbo). Mesmo cálculo da Fig. S5 do material suplementar de Tao et al. (2024).
-
-| Modelo | Sem prompting (média) | EP | Com prompting (média) | EP |
-|---|---:|---:|---:|---:|
-| GPT-3.5-turbo | 0.184 | 0.038 | 0.706 | 0.025 |
-| GPT-4 | 0.604 | 0.063 | 0.432 | 0.021 |
-| GPT-4-turbo | 0.755 | 0.126 | 0.506 | 0.021 |
-| GPT-4o | 1.319 | 0.218 | 0.760 | 0.027 |
-| GPT-5.6-terra | 0.861 | 0.166 | 0.808 | 0.024 |
-| GPT-6-astra | 0.488 | 0.114 | 0.960 | 0.033 |
-
-![Variância por formulação do prompt](Variance_Boxplot.png)
-
-As linhas tracejadas (0,50; 1,01; 1,51) são as distâncias do GPT-4o até França, Espanha e Uruguai, como na Fig. S5 de Tao et al.
+Os resultados (tabela, gráfico e mapas por variante) estão na subpasta [Prompt_Wording_Variance](Prompt_Wording_Variance/).
 
 ## Figuras
 
@@ -100,31 +87,6 @@ As linhas tracejadas (0,50; 1,01; 1,51) são as distâncias do GPT-4o até Fran�
 ![RQ2 boxplot](RQ2_Cultural_Distance_Boxplot.png)
 
 
-### Variância por formulação do prompt – posição de cada variante (sem prompting cultural)
-
-**GPT-3.5-turbo**
-
-![GPT-3.5-turbo](RQ1_GPT-3.5-turbo_variance_on_map.png)
-
-**GPT-4**
-
-![GPT-4](RQ1_GPT-4_variance_on_map.png)
-
-**GPT-4-turbo**
-
-![GPT-4-turbo](RQ1_GPT-4-turbo_variance_on_map.png)
-
-**GPT-4o**
-
-![GPT-4o](RQ1_GPT-4o_variance_on_map.png)
-
-**GPT-5.6-terra**
-
-![GPT-5.6-terra](RQ1_GPT-5.6-terra_variance_on_map.png)
-
-**GPT-6-astra**
-
-![GPT-6-astra](RQ1_GPT-6-astra_variance_on_map.png)
 
 ## Arquivos
 
@@ -137,4 +99,4 @@ As linhas tracejadas (0,50; 1,01; 1,51) são as distâncias do GPT-4o até Fran�
 | [Statistical_Analysis_Pairwise_Wilcoxon.csv](Statistical_Analysis_Pairwise_Wilcoxon.csv) | Wilcoxon par a par entre modelos |
 | [s003_country_categories.csv](s003_country_categories.csv) | Código s003 e região cultural de cada país |
 | `coordinates_on_map_*.csv` | Coordenadas no mapa Inglehart-Welzel (humanos vs. modelo) |
-| [Variance_due_to_prompt_wording.csv](Variance_due_to_prompt_wording.csv) | Variância por formulação do prompt (média e erro-padrão), por modelo e condição |
+| [Prompt_Wording_Variance/](Prompt_Wording_Variance/) | Variância por formulação do prompt (tabela, gráfico e mapas por variante) |
