@@ -2,7 +2,7 @@
 #
 # R equivalent of scripts/generate_statistical_tables.py
 #
-# Reads:  05_Replication_Results/cultural_prompting/RQ2_CP_Responses_L2_Results.csv
+# Reads:  05_Replication_Results/Statistical_Analisys_Replication_Results/RQ2_CP_Responses_L2_Results.csv
 # Writes:
 #   Results/Statistical_Analysis_PerModel_CvsA.csv
 #   Results/Statistical_Analysis_Pairwise_Wilcoxon.csv
@@ -22,7 +22,7 @@ SCRIPT_DIR <- tryCatch(
 )
 ROOT_DIR <- normalizePath(file.path(SCRIPT_DIR, "..", ".."))
 
-src     <- file.path(ROOT_DIR, "05_Replication_Results", "cultural_prompting",
+src     <- file.path(ROOT_DIR, "05_Replication_Results", "Statistical_Analisys_Replication_Results",
                      "RQ2_CP_Responses_L2_Results.csv")
 out_dir <- file.path(SCRIPT_DIR, "Results")
 

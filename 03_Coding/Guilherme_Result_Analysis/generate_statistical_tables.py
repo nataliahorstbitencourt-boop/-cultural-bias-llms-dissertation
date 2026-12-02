@@ -27,7 +27,7 @@ from itertools import combinations
 # ---------------------------------------------------------------------------
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-SRC  = os.path.join(ROOT, "05_Replication_Results", "cultural_prompting",
+SRC  = os.path.join(ROOT, "05_Replication_Results", "Statistical_Analisys_Replication_Results",
                     "RQ2_CP_Responses_L2_Results.csv")
 OUT  = os.path.join(HERE, "Results")
 
