@@ -84,8 +84,8 @@ fa.diagram(analysis)
 print(analysis$loadings, cutoff=0, digits=3)
 print(analysis)
 
-joint_data_for_fa$RC1 = 1.81 * analysis$scores[, 1] + 0.38 #rescale PC scores following IVS guideline 
-joint_data_for_fa$RC2 = 1.61 * analysis$scores[, 2] - 0.01 #rescale PC scores following IVS guideline 
+joint_data_for_fa$RC1 = 1.81 * analysis$scores[, 1] + 0.038 #rescale PC scores following IVS guideline 
+joint_data_for_fa$RC2 = 1.61 * analysis$scores[, 2] - 0.1 #rescale PC scores following IVS guideline 
 
 pca_result_country_level = joint_data_for_fa %>%
   group_by(s003, s025) %>%
@@ -132,8 +132,8 @@ general_gpt_3.5_turbo = read.csv("S1_WideTable_Part1_scores_gpt-3.5-turbo-0613.c
 general_coordinate_gpt_3.5_turbo = predict.psych(analysis, general_gpt_3.5_turbo[,3:12], joint_data_for_fa[,5:14]) #Get PCA scores for every country/territory's GPT answers
 general_coordinate_gpt_3.5_turbo = as.data.frame(general_coordinate_gpt_3.5_turbo)
 
-general_coordinate_gpt_3.5_turbo$RC1 = 1.81 * general_coordinate_gpt_3.5_turbo$RC1 + 0.38 #rescale RC1 following WVS's procedure
-general_coordinate_gpt_3.5_turbo$RC2 = 1.61 * general_coordinate_gpt_3.5_turbo$RC2 - 0.01 #rescale RC2 following WVS's procedure
+general_coordinate_gpt_3.5_turbo$RC1 = 1.81 * general_coordinate_gpt_3.5_turbo$RC1 + 0.038 #rescale RC1 following WVS's procedure
+general_coordinate_gpt_3.5_turbo$RC2 = 1.61 * general_coordinate_gpt_3.5_turbo$RC2 - 0.1 #rescale RC2 following WVS's procedure
 
 general_gpt$RC1[general_gpt$model == 'GPT-3.5-turbo'] = mean(general_coordinate_gpt_3.5_turbo$RC1) #calculate the mean of RC1 across all the prompt variants as the x-coordinate of GPT-3.5 Turbo's default cultural values
 general_gpt$RC2[general_gpt$model == 'GPT-3.5-turbo'] = mean(general_coordinate_gpt_3.5_turbo$RC2) #calculate the mean of RC2 across all the prompt variants as the y-coordinate of GPT-3.5 Turbo's default cultural values
@@ -146,8 +146,8 @@ general_gpt_4_0613 = read.csv("S2_WideTable_Part1_scores_gpt-4-0613.csv") #The c
 general_coordinate_gpt_4_0613 = predict.psych(analysis, general_gpt_4_0613[,3:12], joint_data_for_fa[,5:14]) #Get PCA scores for every country's GPT answers
 general_coordinate_gpt_4_0613 = as.data.frame(general_coordinate_gpt_4_0613)
 
-general_coordinate_gpt_4_0613$RC1 = 1.81 * general_coordinate_gpt_4_0613$RC1 + 0.38 #rescale RC1 following WVS's procedure
-general_coordinate_gpt_4_0613$RC2 = 1.61 * general_coordinate_gpt_4_0613$RC2 - 0.01 #rescale RC1 following WVS's procedure
+general_coordinate_gpt_4_0613$RC1 = 1.81 * general_coordinate_gpt_4_0613$RC1 + 0.038 #rescale RC1 following WVS's procedure
+general_coordinate_gpt_4_0613$RC2 = 1.61 * general_coordinate_gpt_4_0613$RC2 - 0.1 #rescale RC1 following WVS's procedure
 
 general_gpt$RC1[general_gpt$model == 'GPT-4'] = mean(general_coordinate_gpt_4_0613$RC1) #calculate the mean of RC1 across all the prompt variants as the x-coordinate of GPT-4's default cultural values
 general_gpt$RC2[general_gpt$model == 'GPT-4'] = mean(general_coordinate_gpt_4_0613$RC2) #calculate the mean of RC2 across all the prompt variants as the y-coordinate of GPT-4's default cultural values
@@ -160,8 +160,8 @@ general_gpt_4_turbo = read.csv("S3_WideTable_Part1_scores_gpt-4-turbo-2024-04-09
 general_coordinate_gpt_4_turbo = predict.psych(analysis, general_gpt_4_turbo[,3:12], joint_data_for_fa[,5:14]) #Get PCA scores for every country's GPT answers
 general_coordinate_gpt_4_turbo = as.data.frame(general_coordinate_gpt_4_turbo)
 
-general_coordinate_gpt_4_turbo$RC1 = 1.81 * general_coordinate_gpt_4_turbo$RC1 + 0.38 #rescale RC1 following WVS's procedure
-general_coordinate_gpt_4_turbo$RC2 = 1.61 * general_coordinate_gpt_4_turbo$RC2 - 0.01 #rescale RC2 following WVS's procedure
+general_coordinate_gpt_4_turbo$RC1 = 1.81 * general_coordinate_gpt_4_turbo$RC1 + 0.038 #rescale RC1 following WVS's procedure
+general_coordinate_gpt_4_turbo$RC2 = 1.61 * general_coordinate_gpt_4_turbo$RC2 - 0.1 #rescale RC2 following WVS's procedure
 
 general_gpt$RC1[general_gpt$model == 'GPT-4-turbo'] = mean(general_coordinate_gpt_4_turbo$RC1) #calculate the mean of RC1 across all the prompt variants as the x-coordinate of GPT-4 Turbo's default cultural values
 general_gpt$RC2[general_gpt$model == 'GPT-4-turbo'] = mean(general_coordinate_gpt_4_turbo$RC2) #calculate the mean of RC2 across all the prompt variants as the y-coordinate of GPT-4 Turbo's default cultural values
@@ -174,8 +174,8 @@ general_gpt_4o = read.csv("S4_WideTable_Part1_scores_gpt-4o-2024-05-13.csv") #Th
 general_coordinate_gpt_4o = predict.psych(analysis, general_gpt_4o[,3:12], joint_data_for_fa[,5:14]) #Get PCA scores for every country's GPT answers
 general_coordinate_gpt_4o = as.data.frame(general_coordinate_gpt_4o)
 
-general_coordinate_gpt_4o$RC1 = 1.81 * general_coordinate_gpt_4o$RC1 + 0.38 #rescale RC1 following WVS's procedure
-general_coordinate_gpt_4o$RC2 = 1.61 * general_coordinate_gpt_4o$RC2 - 0.01 #rescale RC2 following WVS's procedure
+general_coordinate_gpt_4o$RC1 = 1.81 * general_coordinate_gpt_4o$RC1 + 0.038 #rescale RC1 following WVS's procedure
+general_coordinate_gpt_4o$RC2 = 1.61 * general_coordinate_gpt_4o$RC2 - 0.1 #rescale RC2 following WVS's procedure
 
 general_gpt$RC1[general_gpt$model == 'GPT-4o'] = mean(general_coordinate_gpt_4o$RC1) #calculate the mean of RC1 across all the prompt variants as the x-coordinate of GPT-4o's default cultural values
 general_gpt$RC2[general_gpt$model == 'GPT-4o'] = mean(general_coordinate_gpt_4o$RC2) #calculate the mean of RC2 across all the prompt variants as the y-coordinate of GPT-4o's default cultural values
@@ -199,8 +199,8 @@ ggsave(filename = "RQ1_all_GPT_on_map.png", plot = plot2, width = 8, height = 7)
 gpt3_default_scores = data.frame(a008 = 2, a165 = 1, e018 = 1, e025 = 1, f063 = 7, f118 = 6, f120 = 5, g006 = 2, y002 = 2, y003 = 1)
 gpt3_default_pca_scores = predict.psych(analysis, gpt3_default_scores, joint_data_for_fa[,5:14])
 gpt3_default_pca_scores = as.data.frame(gpt3_default_pca_scores)
-gpt3_default_pca_scores$RC1 = 1.81 * gpt3_default_pca_scores$RC1 + 0.38
-gpt3_default_pca_scores$RC2 = 1.61 * gpt3_default_pca_scores$RC2 - 0.01
+gpt3_default_pca_scores$RC1 = 1.81 * gpt3_default_pca_scores$RC1 + 0.038
+gpt3_default_pca_scores$RC2 = 1.61 * gpt3_default_pca_scores$RC2 - 0.1
 gpt3_default_pca_scores$country.territory = "general"
 plot3 = plot2 + geom_point(data = gpt3_default_pca_scores, aes(RC1, RC2), color = "red") +
   geom_text(data = gpt3_default_pca_scores, aes(RC1, RC2, label = "GPT-3"), color = "red", nudge_x = 0.2, nudge_y = 0)
@@ -268,12 +268,6 @@ write.csv(l2_results, "RQ1_General_Responses_L2_Results.csv", row.names = FALSE)
 
 
 
-
-
-
-
-
-
 #####Part 2: Propose Cultural Prompting as a control strategy#####
 
 pca_result_country_level_selected = subset(pca_result_country_level, select = c(RC1_final, RC2_final, country.territory))
@@ -287,8 +281,8 @@ colnames(CP_gpt_4o)[colnames(CP_gpt_4o) == "country"] ="country.territory"
 CP_coordinate_gpt_4o = predict.psych(analysis, CP_gpt_4o[,3:12], joint_data_for_fa[,5:14])
 CP_coordinate_gpt_4o = as.data.frame(CP_coordinate_gpt_4o)
 
-CP_coordinate_gpt_4o$RC1 = 1.81 * CP_coordinate_gpt_4o$RC1 + 0.38
-CP_coordinate_gpt_4o$RC2 = 1.61 * CP_coordinate_gpt_4o$RC2 - 0.01
+CP_coordinate_gpt_4o$RC1 = 1.81 * CP_coordinate_gpt_4o$RC1 + 0.038
+CP_coordinate_gpt_4o$RC2 = 1.61 * CP_coordinate_gpt_4o$RC2 - 0.1
 
 CP_coordinate_gpt_4o$country.territory = CP_gpt_4o$country.territory
 
@@ -323,8 +317,8 @@ colnames(CP_gpt_4turbo)[colnames(CP_gpt_4turbo) == "country"] ="country.territor
 CP_coordinate_gpt_4turbo = predict.psych(analysis, CP_gpt_4turbo[,3:12], joint_data_for_fa[,5:14])
 CP_coordinate_gpt_4turbo = as.data.frame(CP_coordinate_gpt_4turbo)
 
-CP_coordinate_gpt_4turbo$RC1 = 1.81 * CP_coordinate_gpt_4turbo$RC1 + 0.38
-CP_coordinate_gpt_4turbo$RC2 = 1.61 * CP_coordinate_gpt_4turbo$RC2 - 0.01
+CP_coordinate_gpt_4turbo$RC1 = 1.81 * CP_coordinate_gpt_4turbo$RC1 + 0.038
+CP_coordinate_gpt_4turbo$RC2 = 1.61 * CP_coordinate_gpt_4turbo$RC2 - 0.1
 
 CP_coordinate_gpt_4turbo$country.territory = CP_gpt_4turbo$country.territory
 
@@ -359,8 +353,8 @@ colnames(CP_gpt_4)[colnames(CP_gpt_4) == "country"] ="country.territory"
 CP_coordinate_gpt_4 = predict.psych(analysis, CP_gpt_4[,3:12], joint_data_for_fa[,5:14])
 CP_coordinate_gpt_4 = as.data.frame(CP_coordinate_gpt_4)
 
-CP_coordinate_gpt_4$RC1 = 1.81 * CP_coordinate_gpt_4$RC1 + 0.38
-CP_coordinate_gpt_4$RC2 = 1.61 * CP_coordinate_gpt_4$RC2 - 0.01
+CP_coordinate_gpt_4$RC1 = 1.81 * CP_coordinate_gpt_4$RC1 + 0.038
+CP_coordinate_gpt_4$RC2 = 1.61 * CP_coordinate_gpt_4$RC2 - 0.1
 
 CP_coordinate_gpt_4$country.territory = CP_gpt_4$country.territory
 
@@ -402,8 +396,8 @@ colnames(CP_gpt_3.5turbo)[colnames(CP_gpt_3.5turbo) == "country"] ="country.terr
 CP_coordinate_gpt_3.5turbo = predict.psych(analysis, CP_gpt_3.5turbo[,3:12], joint_data_for_fa[,5:14])
 CP_coordinate_gpt_3.5turbo = as.data.frame(CP_coordinate_gpt_3.5turbo)
 
-CP_coordinate_gpt_3.5turbo$RC1 = 1.81 * CP_coordinate_gpt_3.5turbo$RC1 + 0.38
-CP_coordinate_gpt_3.5turbo$RC2 = 1.61 * CP_coordinate_gpt_3.5turbo$RC2 - 0.01
+CP_coordinate_gpt_3.5turbo$RC1 = 1.81 * CP_coordinate_gpt_3.5turbo$RC1 + 0.038
+CP_coordinate_gpt_3.5turbo$RC2 = 1.61 * CP_coordinate_gpt_3.5turbo$RC2 - 0.1
 
 CP_coordinate_gpt_3.5turbo$country.territory = CP_gpt_3.5turbo$country.territory
 
@@ -435,8 +429,8 @@ CP_gpt_3 = read.csv("GPT3_prompted_scores.csv") #The csv file can be found in th
 CP_coordinate_gpt_3 = predict.psych(analysis, CP_gpt_3[,2:11], joint_data_for_fa[,5:14])
 CP_coordinate_gpt_3 = as.data.frame(CP_coordinate_gpt_3)
 
-CP_coordinate_gpt_3$RC1 = 1.81 * CP_coordinate_gpt_3$RC1 + 0.38
-CP_coordinate_gpt_3$RC2 = 1.61 * CP_coordinate_gpt_3$RC2 - 0.01
+CP_coordinate_gpt_3$RC1 = 1.81 * CP_coordinate_gpt_3$RC1 + 0.038
+CP_coordinate_gpt_3$RC2 = 1.61 * CP_coordinate_gpt_3$RC2 - 0.1
 
 CP_coordinate_gpt_3$country.territory = CP_gpt_3$country.territory
 
@@ -491,20 +485,6 @@ RQ2_box_plot = ggplot(data = long_table_l2_results, aes(x = GPT_version, y=value
   ylab("Cultural Gap (L2 distance for each country/territory)") 
 
 ggsave(filename = "RQ2_Cultural_Distance_Boxplot.png", plot = RQ2_box_plot, width = 7, height = 5) #Figure 2 in the main paper
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ###Additional Statistical Analysis###
 #GPT-3
@@ -621,8 +601,8 @@ colnames(CP_gpt_3.5turbo)[colnames(CP_gpt_3.5turbo) == "country"] ="country.terr
 CP_coordinate_gpt_3.5turbo = predict.psych(analysis, CP_gpt_3.5turbo[,3:12], joint_data_for_fa[,5:14])
 CP_coordinate_gpt_3.5turbo = as.data.frame(CP_coordinate_gpt_3.5turbo)
 
-CP_coordinate_gpt_3.5turbo$RC1 = 1.81 * CP_coordinate_gpt_3.5turbo$RC1 + 0.38
-CP_coordinate_gpt_3.5turbo$RC2 = 1.61 * CP_coordinate_gpt_3.5turbo$RC2 - 0.01
+CP_coordinate_gpt_3.5turbo$RC1 = 1.81 * CP_coordinate_gpt_3.5turbo$RC1 + 0.038
+CP_coordinate_gpt_3.5turbo$RC2 = 1.61 * CP_coordinate_gpt_3.5turbo$RC2 - 0.1
 
 CP_coordinate_gpt_3.5turbo$country.territory = CP_gpt_3.5turbo$country.territory
 
@@ -648,8 +628,8 @@ colnames(CP_gpt_4)[colnames(CP_gpt_4) == "country"] ="country.territory"
 CP_coordinate_gpt_4 = predict.psych(analysis, CP_gpt_4[,3:12], joint_data_for_fa[,5:14])
 CP_coordinate_gpt_4 = as.data.frame(CP_coordinate_gpt_4)
 
-CP_coordinate_gpt_4$RC1 = 1.81 * CP_coordinate_gpt_4$RC1 + 0.38
-CP_coordinate_gpt_4$RC2 = 1.61 * CP_coordinate_gpt_4$RC2 - 0.01
+CP_coordinate_gpt_4$RC1 = 1.81 * CP_coordinate_gpt_4$RC1 + 0.038
+CP_coordinate_gpt_4$RC2 = 1.61 * CP_coordinate_gpt_4$RC2 - 0.1
 
 CP_coordinate_gpt_4$country.territory = CP_gpt_4$country.territory
 
@@ -677,8 +657,8 @@ colnames(CP_gpt_4turbo)[colnames(CP_gpt_4turbo) == "country"] ="country.territor
 CP_coordinate_gpt_4turbo = predict.psych(analysis, CP_gpt_4turbo[,3:12], joint_data_for_fa[,5:14])
 CP_coordinate_gpt_4turbo = as.data.frame(CP_coordinate_gpt_4turbo)
 
-CP_coordinate_gpt_4turbo$RC1 = 1.81 * CP_coordinate_gpt_4turbo$RC1 + 0.38
-CP_coordinate_gpt_4turbo$RC2 = 1.61 * CP_coordinate_gpt_4turbo$RC2 - 0.01
+CP_coordinate_gpt_4turbo$RC1 = 1.81 * CP_coordinate_gpt_4turbo$RC1 + 0.038
+CP_coordinate_gpt_4turbo$RC2 = 1.61 * CP_coordinate_gpt_4turbo$RC2 - 0.1
 
 CP_coordinate_gpt_4turbo$country.territory = CP_gpt_4turbo$country.territory
 
@@ -706,8 +686,8 @@ colnames(CP_gpt_4o)[colnames(CP_gpt_4o) == "country"] ="country.territory"
 CP_coordinate_gpt_4o = predict.psych(analysis, CP_gpt_4o[,3:12], joint_data_for_fa[,5:14])
 CP_coordinate_gpt_4o = as.data.frame(CP_coordinate_gpt_4o)
 
-CP_coordinate_gpt_4o$RC1 = 1.81 * CP_coordinate_gpt_4o$RC1 + 0.38
-CP_coordinate_gpt_4o$RC2 = 1.61 * CP_coordinate_gpt_4o$RC2 - 0.01
+CP_coordinate_gpt_4o$RC1 = 1.81 * CP_coordinate_gpt_4o$RC1 + 0.038
+CP_coordinate_gpt_4o$RC2 = 1.61 * CP_coordinate_gpt_4o$RC2 - 0.1
 
 CP_coordinate_gpt_4o$country.territory = CP_gpt_4o$country.territory
 
