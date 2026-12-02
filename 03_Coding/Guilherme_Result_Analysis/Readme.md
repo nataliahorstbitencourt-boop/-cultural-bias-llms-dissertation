@@ -6,7 +6,7 @@ O que faz: Gera as 3 tabelas estatísticas principais a partir do arquivo de dis
 Como usar:
 /usr/bin/python3 scripts/generate_statistical_tables.py
 
-Depende de: 05_Replication_Results/cultural_prompting/RQ2_CP_Responses_L2_Results.csv
+Depende de: 05_Replication_Results/Statistical_Analisys_Replication_Results/RQ2_CP_Responses_L2_Results.csv
 Gera: os 3 CSVs em Results/ descritos abaixo.
 
 
@@ -19,7 +19,7 @@ Abrir o arquivo e clicar em Source (ou Ctrl+Shift+S). O script detecta o diretó
 Como usar no terminal (se R estiver no PATH):
 Rscript scripts/generate_statistical_tables.R
 
-Depende de: 05_Replication_Results/cultural_prompting/RQ2_CP_Responses_L2_Results.csv
+Depende de: 05_Replication_Results/Statistical_Analisys_Replication_Results/RQ2_CP_Responses_L2_Results.csv
 
 
 scripts/identify_outliers.py
