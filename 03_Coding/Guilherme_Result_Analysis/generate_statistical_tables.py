@@ -12,8 +12,8 @@ Outputs (saved to Results/):
   3. Consolidated_L2_All_Models_by_Country.csv
        Single wide table: country, L2_C and L2_A for every model, plus diff.
 
-Run from the project root:
-    python -I scripts/generate_statistical_tables.py
+Run from any folder (paths are resolved relative to this file):
+    python3 03_Coding/Guilherme_Result_Analysis/generate_statistical_tables.py
 """
 
 import sys, os
@@ -27,7 +27,7 @@ from itertools import combinations
 # ---------------------------------------------------------------------------
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-SRC  = os.path.join(ROOT, "05_Replication_Results", "Statistical_Analisys_Replication_Results",
+SRC  = os.path.join(ROOT, "05_Replication_Results", "Statistical_Analysis_Replication",
                     "RQ2_CP_Responses_L2_Results.csv")
 OUT  = os.path.join(HERE, "Results")
 

@@ -1,15 +1,15 @@
 # generate_statistical_tables.R
 #
-# R equivalent of scripts/generate_statistical_tables.py
+# R equivalent of generate_statistical_tables.py
 #
-# Reads:  05_Replication_Results/Statistical_Analisys_Replication_Results/RQ2_CP_Responses_L2_Results.csv
+# Reads:  05_Replication_Results/Statistical_Analysis_Replication/RQ2_CP_Responses_L2_Results.csv
 # Writes:
 #   Results/Statistical_Analysis_PerModel_CvsA.csv
 #   Results/Statistical_Analysis_Pairwise_Wilcoxon.csv
 #   Results/Consolidated_L2_All_Models_by_Country.csv
 #
-# Usage (RStudio): source this file with the project root as working directory.
-# Usage (terminal): Rscript scripts/generate_statistical_tables.R
+# Usage (RStudio): open this file and click Source (paths are detected automatically).
+# Usage (terminal): cd 03_Coding/Guilherme_Result_Analysis && Rscript generate_statistical_tables.R
 
 library(tidyverse)
 
@@ -22,7 +22,7 @@ SCRIPT_DIR <- tryCatch(
 )
 ROOT_DIR <- normalizePath(file.path(SCRIPT_DIR, "..", ".."))
 
-src     <- file.path(ROOT_DIR, "05_Replication_Results", "Statistical_Analisys_Replication_Results",
+src     <- file.path(ROOT_DIR, "05_Replication_Results", "Statistical_Analysis_Replication",
                      "RQ2_CP_Responses_L2_Results.csv")
 out_dir <- file.path(SCRIPT_DIR, "Results")
 

@@ -1,6 +1,6 @@
 # identify_outliers.R
 #
-# R equivalent of scripts/identify_outliers.py
+# R equivalent of identify_outliers.py
 #
 # Two detection methods applied to each model × metric combination:
 #   IQR  (Tukey fences): outlier if value < Q1 - 1.5*IQR  or  > Q3 + 1.5*IQR
@@ -15,8 +15,8 @@
 #   Prompting_Failures.csv
 #   Systematic_Outliers.csv
 #
-# Usage (RStudio): source this file with the project root as working directory.
-# Usage (terminal): Rscript scripts/identify_outliers.R
+# Usage (RStudio): open this file and click Source (paths are detected automatically).
+# Usage (terminal): cd 03_Coding/Guilherme_Result_Analysis && Rscript identify_outliers.R
 
 library(tidyverse)
 

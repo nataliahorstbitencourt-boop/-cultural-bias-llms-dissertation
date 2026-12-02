@@ -18,7 +18,7 @@ Outputs saved to Results/Outliers/:
   4. Systematic_Outliers.csv    — countries flagged in ≥ 3 models (any metric)
 
 Run:
-    /usr/bin/python3 scripts/identify_outliers.py
+    python3 03_Coding/Guilherme_Result_Analysis/identify_outliers.py
 """
 
 import os
