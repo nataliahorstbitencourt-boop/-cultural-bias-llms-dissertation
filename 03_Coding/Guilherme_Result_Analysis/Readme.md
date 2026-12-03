@@ -6,7 +6,7 @@ O que faz: Gera as 3 tabelas estatísticas principais a partir do arquivo de dis
 Como usar:
 python3 03_Coding/Guilherme_Result_Analysis/generate_statistical_tables.py
 
-Depende de: 05_Replication_Results/Statistical_Analysis_Replication/RQ2_CP_Responses_L2_Results.csv
+Depende de: 05_Replication_Results/Replication_Results_Analysis/RQ2_CP_Responses_L2_Results.csv
 Gera: os 3 CSVs em Results/ descritos abaixo.
 
 
@@ -19,7 +19,7 @@ Abrir o arquivo e clicar em Source (ou Ctrl+Shift+S). O script detecta a pasta a
 Como usar no terminal (se R estiver no PATH):
 cd 03_Coding/Guilherme_Result_Analysis && Rscript generate_statistical_tables.R
 
-Depende de: 05_Replication_Results/Statistical_Analysis_Replication/RQ2_CP_Responses_L2_Results.csv
+Depende de: 05_Replication_Results/Replication_Results_Analysis/RQ2_CP_Responses_L2_Results.csv
 
 
 identify_outliers.py
@@ -46,4 +46,4 @@ O que faz: Análise de variância por formulação do prompt (Fig. S1–S5 do ma
 Como usar no RStudio: Abrir e clicar em Source. Se o generate_results_L2_coordinates.R já foi rodado na mesma sessão, usa os objetos da memória; se não, roda o script principal antes (precisa dos mesmos arquivos de entrada em PASTA_DADOS).
 
 Depende de: objetos criados por generate_results_L2_coordinates.R (PCA, coordenadas dos modelos, PASTA_DADOS, OUT_DIR, RC1_SHIFT/RC2_SHIFT).
-Gera em OUT_DIR: RQ1_<modelo>_variance_on_map.png (6 mapas), Variance_due_to_prompt_wording.csv e Variance_Boxplot.png. Os resultados conferidos estão em 05_Replication_Results/Statistical_Analysis_Replication/Prompt_Wording_Variance/.
+Gera em OUT_DIR: RQ1_<modelo>_variance_on_map.png (6 mapas), Variance_due_to_prompt_wording.csv e Variance_Boxplot.png. Os resultados conferidos estão em 05_Replication_Results/Replication_Results_Analysis/Prompt_Wording_Variance/.
