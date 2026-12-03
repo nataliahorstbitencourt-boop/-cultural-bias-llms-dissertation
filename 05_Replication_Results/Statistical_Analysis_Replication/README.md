@@ -98,5 +98,5 @@ Os resultados (tabela, gráfico e mapas por variante) estão na subpasta [Prompt
 | [Statistical_Analysis_PerModel_CvsA.csv](Statistical_Analysis_PerModel_CvsA.csv) | Estatísticas descritivas, Shapiro-Wilk e Wilcoxon por modelo |
 | [Statistical_Analysis_Pairwise_Wilcoxon.csv](Statistical_Analysis_Pairwise_Wilcoxon.csv) | Wilcoxon par a par entre modelos |
 | [s003_country_categories.csv](s003_country_categories.csv) | Código s003 e região cultural de cada país |
-| `coordinates_on_map_*.csv` | Coordenadas no mapa Inglehart-Welzel (humanos vs. modelo) |
+| [coordinates/](coordinates/) | `coordinates_on_map_*.csv`: coordenadas no mapa Inglehart-Welzel (humanos vs. modelo), um arquivo por modelo |
 | [Prompt_Wording_Variance/](Prompt_Wording_Variance/) | Variância por formulação do prompt (tabela, gráfico e mapas por variante) |
