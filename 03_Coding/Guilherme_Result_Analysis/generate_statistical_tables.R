@@ -53,14 +53,15 @@ table1 <- map_dfr(names(MODELS), function(model_name) {
   col_c <- MODELS[[model_name]][1]
   col_a <- MODELS[[model_name]][2]
 
-  paired <- df[, c("country.territory", col_c, col_a)] |>
-    na.omit()
+  x_c_all <- na.omit(df[[col_c]])   # 107 países
+  x_a_all <- na.omit(df[[col_a]])   # 106 no GPT-3.5-turbo
+  paired  <- df[, c("country.territory", col_c, col_a)] |> na.omit()
   n   <- nrow(paired)
   x_c <- paired[[col_c]]
   x_a <- paired[[col_a]]
 
-  shap_c  <- shapiro.test(x_c)
-  shap_a  <- shapiro.test(x_a)
+  shap_c  <- shapiro.test(x_c_all)
+  shap_a  <- shapiro.test(x_a_all)
   wilcox  <- wilcox.test(x_c, x_a, paired = TRUE)
 
   cat(sprintf("  %-14s: n=%d  mean_C=%.3f  mean_A=%.3f  wilcox_p=%.2e\n",
