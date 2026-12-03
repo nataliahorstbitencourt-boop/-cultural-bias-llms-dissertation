@@ -1,0 +1,3 @@
+"analysis","condition","models","n_per_group","N_total","H_chi_squared","df","p_value"
+"Replication","Without_Cultural_Prompting","GPT-4, GPT-4-turbo, GPT-4o","107/107/107",321,6.641,2,0.0361283525484599
+"Replication + new models","Without_Cultural_Prompting","GPT-4, GPT-4-turbo, GPT-4o, GPT-5.6-terra, GPT-6-astra","107/107/107/107/107",535,68.584,4,4.51783192080487e-14
