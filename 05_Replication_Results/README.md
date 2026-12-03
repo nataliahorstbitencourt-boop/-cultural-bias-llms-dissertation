@@ -21,12 +21,12 @@ Resultados da replicação de Tao et al. (2024) com GPT-3, GPT-3.5-turbo, GPT-4,
 | GPT-5.6-terra | 107/107 | 3.2982 | 3.3776 | 1.0233 | 1.4203 | 1.3796 | 0.5993 | 1.8779 | 88.8% | 5627 | 1.77e-17 | yes |
 | GPT-6-astra | 107/107 | 3.5739 | 3.6804 | 1.0862 | 1.5793 | 1.614 | 0.5537 | 1.9945 | 90.7% | 5661 | 7.06e-18 | yes |
 
-As comparações par a par entre modelos, o L2 de cada país, os valores ausentes e as figuras estão em [Statistical_Analysis_Replication](Statistical_Analysis_Replication/).
+As comparações par a par entre modelos, o L2 de cada país, os valores ausentes e as figuras estão em [Replication_Results_Analysis](Replication_Results_Analysis/).
 
 ## Pastas
 
 | Pasta | Conteúdo |
 |---|---|
-| [Statistical_Analysis_Replication/](Statistical_Analysis_Replication/) | Testes estatísticos, L2 por país, mapas culturais e figuras |
+| [Replication_Results_Analysis/](Replication_Results_Analysis/) | Testes estatísticos, L2 por país, mapas culturais e figuras |
 | [without_cultural_prompting/](without_cultural_prompting/) | Respostas brutas, sinalizadas e pontuações sem prompting cultural (GPT-5.6-terra, GPT-6-astra) |
 | [cultural_prompting/](cultural_prompting/) | Respostas brutas, sinalizadas e pontuações com prompting cultural (GPT-5.6-terra, GPT-6-astra) |

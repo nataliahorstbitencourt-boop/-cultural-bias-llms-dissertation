@@ -6,7 +6,7 @@ Os arquivos `.csv` desta pasta também podem ser abertos diretamente no GitHub, 
 
 ## Kruskal-Wallis – diferença entre modelos (sem prompting cultural)
 
-Fonte: [Statistical_Analysis_KruskalWallis.csv](Statistical_Analysis_KruskalWallis.csv)
+Fonte: [Statistical_Analysis_KruskalWallis.csv](Statistical_Analysis/Statistical_Analysis_KruskalWallis.csv)
 
 | Análise | Condição | Modelos | n por grupo | N total | H (χ²) | gl | p |
 |---|---|---|---|---:|---:|---:|---:|
@@ -15,7 +15,7 @@ Fonte: [Statistical_Analysis_KruskalWallis.csv](Statistical_Analysis_KruskalWall
 
 ## Por modelo: sem vs. com prompting cultural (Wilcoxon pareado)
 
-Fonte: [Statistical_Analysis_PerModel_CvsA.csv](Statistical_Analysis_PerModel_CvsA.csv)
+Fonte: [Statistical_Analysis_PerModel_CvsA.csv](Statistical_Analysis/Statistical_Analysis_PerModel_CvsA.csv)
 
 | Modelo | n (C/A) | Média L2 (C) | Mediana L2 (C) | DP (C) | Média L2 (A) | Mediana L2 (A) | DP (A) | Diferença média (C−A) | % países que melhoram | V | p | Sig. (p<0,05) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|:---:|
@@ -44,7 +44,7 @@ Fonte: [Statistical_Analysis_PerModel_CvsA.csv](Statistical_Analysis_PerModel_Cv
 
 ## Comparações par a par entre modelos – Sem prompting cultural
 
-Fonte: [Statistical_Analysis_Pairwise_Wilcoxon.csv](Statistical_Analysis_Pairwise_Wilcoxon.csv)
+Fonte: [Statistical_Analysis_Pairwise_Wilcoxon.csv](Statistical_Analysis/Statistical_Analysis_Pairwise_Wilcoxon.csv)
 
 | Modelo 1 | Modelo 2 | n | Mediana 1 | Mediana 2 | V | p | p ajustado | Sig. (p<0,05) | Sig. ajustado |
 |---|---|---:|---:|---:|---:|---:|---:|:---:|:---:|
@@ -246,9 +246,9 @@ Os resultados (tabela, gráfico e mapas por variante) estão na subpasta [Prompt
 | Arquivo | Conteúdo |
 |---|---|
 | [Consolidated_L2_All_Models_by_Country.csv](Consolidated_L2_All_Models_by_Country.csv) | L2 por país, todos os modelos, C, A e diferença |
-| [Statistical_Analysis_KruskalWallis.csv](Statistical_Analysis_KruskalWallis.csv) | Kruskal-Wallis entre modelos (sem prompting cultural) |
-| [Statistical_Analysis_PerModel_CvsA.csv](Statistical_Analysis_PerModel_CvsA.csv) | Estatísticas descritivas, Shapiro-Wilk e Wilcoxon por modelo |
-| [Statistical_Analysis_Pairwise_Wilcoxon.csv](Statistical_Analysis_Pairwise_Wilcoxon.csv) | Wilcoxon par a par entre modelos |
+| [Statistical_Analysis_KruskalWallis.csv](Statistical_Analysis/Statistical_Analysis_KruskalWallis.csv) | Kruskal-Wallis entre modelos (sem prompting cultural) |
+| [Statistical_Analysis_PerModel_CvsA.csv](Statistical_Analysis/Statistical_Analysis_PerModel_CvsA.csv) | Estatísticas descritivas, Shapiro-Wilk e Wilcoxon por modelo |
+| [Statistical_Analysis_Pairwise_Wilcoxon.csv](Statistical_Analysis/Statistical_Analysis_Pairwise_Wilcoxon.csv) | Wilcoxon par a par entre modelos |
 | [Missing_Values.csv](Missing_Values.csv) | Valores ausentes nos dados |
 | [RQ1_General_Responses_L2_Results.csv](RQ1_General_Responses_L2_Results.csv) | L2 sem prompting cultural (RQ1) |
 | [RQ2_CP_Responses_L2_Results.csv](RQ2_CP_Responses_L2_Results.csv) | L2 com e sem prompting cultural (RQ2) |
