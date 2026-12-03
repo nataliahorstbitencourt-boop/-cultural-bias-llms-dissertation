@@ -15,7 +15,7 @@
 #   Prompting_Failures.csv
 #   Systematic_Outliers.csv
 #
-# Usage (RStudio): open this file and click Source (paths are detected automatically).
+# Usage (RStudio): open this file and click Source (ajuste DATA_DIR se mudar a pasta).
 # Usage (terminal): cd 03_Coding/Guilherme_Result_Analysis && Rscript identify_outliers.R
 
 library(tidyverse)
@@ -23,18 +23,15 @@ library(tidyverse)
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-SCRIPT_DIR <- tryCatch(
-  dirname(rstudioapi::getSourceEditorContext()$path),
-  error = function(e) getwd()   # fora do RStudio: rode a partir desta pasta
-)
-ROOT_DIR <- normalizePath(file.path(SCRIPT_DIR, "..", ".."))
+# Mesma pasta usada no generate_statistical_tables.R (ajuste aqui se mudar)
+DATA_DIR <- "/Users/nataliahorst/Desktop/Dissertação_oficial/Dissertação no R/Análises_Estatísticas_Dissertação/Análise_Estatística"
 
-src     <- file.path(SCRIPT_DIR, "Results",
+src     <- file.path(DATA_DIR, "Results",
                      "Consolidated_L2_All_Models_by_Country.csv")
-out_dir <- file.path(SCRIPT_DIR, "Results", "Outliers")
+out_dir <- file.path(DATA_DIR, "Results", "Outliers")
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
-df <- read.csv(src)
+df <- read.csv(src) |> as_tibble()
 cat(sprintf("Loaded %d countries.\n\n", nrow(df)))
 
 
@@ -63,9 +60,9 @@ flag_outliers <- function(x, countries) {
   iqr <- IQR(x, na.rm = TRUE)
   lower_iqr <- q1 - 1.5 * iqr
   upper_iqr <- q3 + 1.5 * iqr
-
+  
   z <- (x - mean(x, na.rm = TRUE)) / sd(x, na.rm = TRUE)
-
+  
   tibble(
     country    = countries,
     value      = x,
@@ -92,13 +89,13 @@ cat("=== Outliers_Detailed.csv ===\n")
 
 detail <- map_dfr(names(MODELS), function(model_name) {
   prefix <- MODELS[[model_name]]
-
+  
   map_dfr(METRICS, function(metric) {
     col     <- paste0(prefix, "_", metric)
     series  <- df[[col]]
     valid   <- !is.na(series)
     flags   <- flag_outliers(series[valid], df$country.territory[valid])
-
+    
     flags |>
       filter(any_outlier) |>
       mutate(
@@ -239,3 +236,4 @@ if (nrow(systematic) > 0) {
 }
 
 cat(sprintf("\nAll files saved to: %s\n", out_dir))
+
