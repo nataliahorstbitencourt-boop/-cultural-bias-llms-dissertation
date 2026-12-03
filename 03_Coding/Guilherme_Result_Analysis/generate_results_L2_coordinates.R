@@ -33,10 +33,12 @@ faltando <- arquivos_necessarios[!file.exists(file.path(PASTA_DADOS, arquivos_ne
 if (length(faltando) > 0) stop("Arquivos não encontrados em PASTA_DADOS:\n  ", paste(faltando, collapse = "\n  "))
 
 # <<< AJUSTE: reescala dos componentes (RC = 1.81*score + RC1_SHIFT; 1.61*score + RC2_SHIFT)
-#     Valores do script do repositório de Tao et al. (+0.038 e -0.1), que gera exatamente os
-#     arquivos coordinates_on_map_*.csv publicados pelos autores. O texto do artigo (Métodos)
-#     imprime +0.38 e -0.01; a diferença é só um deslocamento do mapa inteiro e NÃO altera
-#     nenhuma distância L2 nem teste estatístico.
+#     Constantes da sintaxe oficial da WVS (+0.038 e -0.1), adotadas por Tao et al. na
+#     atualização dos materiais no OSF (out/2026); reproduzem exatamente os arquivos
+#     coordinates_on_map_*.csv dessa versão. O artigo publicado (texto dos Métodos e Figura 1)
+#     usa +0.38 e -0.01; correção em andamento (Y. Tao, comunicação pessoal, dez/2026).
+#     A diferença é uma translação uniforme do mapa inteiro e NÃO altera nenhuma distância L2
+#     nem teste estatístico.
 RC1_SHIFT <- 0.038
 RC2_SHIFT <- -0.1
 
