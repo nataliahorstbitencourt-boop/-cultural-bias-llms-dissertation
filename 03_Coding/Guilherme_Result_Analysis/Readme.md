@@ -1,44 +1,31 @@
 Scripts
 
-generate_statistical_tables.py
-
-O que faz: Gera as 3 tabelas estatísticas principais a partir do arquivo de distâncias L2 já existente.
-Como usar:
-python3 03_Coding/Guilherme_Result_Analysis/generate_statistical_tables.py
-
-Depende de: 05_Replication_Results/Statistical_Analysis_Replication/RQ2_CP_Responses_L2_Results.csv
-Gera: os 3 CSVs em Results/ descritos abaixo.
-
-
 generate_statistical_tables.R
 
-O que faz: Equivalente R do script acima. Mesmos outputs, mesmos valores. Usa tidyverse.
-Como usar no RStudio: 
-Abrir o arquivo e clicar em Source (ou Ctrl+Shift+S). O script detecta a pasta automaticamente via rstudioapi. No terminal, rode a partir da pasta 03_Coding/Guilherme_Result_Analysis.
+O que faz: Gera as tabelas estatísticas da replicação (e da extensão com GPT-5.6-terra e GPT-6-astra) a partir das distâncias L2. Usa tidyverse.
+- Statistical_Analysis_PerModel_CvsA.csv: descritivas, Shapiro-Wilk, Wilcoxon pareado sem vs. com prompting e % de países que melhoraram, por modelo
+- Statistical_Analysis_Pairwise_Wilcoxon.csv: Wilcoxon par a par entre modelos, com Bonferroni (extensão)
+- Statistical_Analysis_KruskalWallis.csv: Kruskal-Wallis sem prompting; linha 1 = replicação de Tao et al. (GPT-4, GPT-4-turbo, GPT-4o), linha 2 = extensão (+ GPT-5.6-terra e GPT-6-astra)
+- Consolidated_L2_All_Models_by_Country.csv: L2 por país, sem e com prompting, e a diferença
+- Missing_Values.csv: valores faltantes (Líbia sem GPT-3.5-turbo com prompting)
 
-Como usar no terminal (se R estiver no PATH):
-cd 03_Coding/Guilherme_Result_Analysis && Rscript generate_statistical_tables.R
+Como usar no RStudio: abrir o arquivo dentro do repositório clonado e clicar em Source (ou Ctrl+Shift+S). O script encontra a pasta do repositório sozinho; se não encontrar, defina REPO_DIR no início do script.
+
+Como usar no terminal (se R estiver no PATH), de qualquer pasta dentro do repositório:
+Rscript 03_Coding/Guilherme_Result_Analysis/generate_statistical_tables.R
 
 Depende de: 05_Replication_Results/Statistical_Analysis_Replication/RQ2_CP_Responses_L2_Results.csv
+Gera: os 5 CSVs acima, na mesma pasta (05_Replication_Results/Statistical_Analysis_Replication/). O README dessa pasta explica o que é replicação e o que é extensão, e os detalhes de cada teste.
 
-
-identify_outliers.py
-
-O que faz: Detecta países outliers usando dois métodos (IQR de Tukey e z-score > 2), para cada modelo e cada métrica (L2_C, L2_A, diff). Identifica também falhas de prompting (diff < 0) e outliers sistemáticos.
-
-Como usar:
-python3 03_Coding/Guilherme_Result_Analysis/identify_outliers.py
-
-Depende de: Results/Consolidated_L2_All_Models_by_Country.csv (gerado pelo script de tabelas acima)
-Gera: os 4 CSVs em Results/Outliers/.
 
 identify_outliers.R
 
-O que faz: Equivalente R do script de outliers. Mesma lógica, mesmos outputs.
+O que faz: Detecta países outliers usando dois métodos (IQR de Tukey e z-score > 2), para cada modelo e cada métrica (L2_C, L2_A, diff). Identifica também falhas de prompting (diff < 0) e outliers sistemáticos.
 
 Como usar no RStudio: Abrir e clicar em Source.
 
-Depende de: Results/Consolidated_L2_All_Models_by_Country.csv
+Depende de: Results/Consolidated_L2_All_Models_by_Country.csv (dentro desta pasta). Atenção: a pasta Results/ foi removida e o Consolidated agora fica em 05_Replication_Results/Statistical_Analysis_Replication/; o caminho de leitura do script precisa ser ajustado antes de rodar.
+Gera: os 4 CSVs em Results/Outliers/.
 
 generate_prompt_wording_variance.R
 

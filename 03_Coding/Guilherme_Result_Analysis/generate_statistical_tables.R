@@ -2,13 +2,21 @@
 #
 # Replicação de Tao et al. (2024) + extensão (GPT-5.6 Terra, GPT-6 Astra)
 #
-# Lê:   DATA_DIR/RQ2_CP_Responses_L2_Results.csv   (DATA_DIR definido abaixo)
-# Gera (em DATA_DIR/Results/):
-#   1. Statistical_Analysis_PerModel_CvsA.csv       descritivas + Shapiro + Wilcoxon C vs A
-#   2. Statistical_Analysis_Pairwise_Wilcoxon.csv   Wilcoxon par a par + Bonferroni (post hoc)
-#   3. Statistical_Analysis_KruskalWallis.csv       Kruskal-Wallis sem CP: GPT-4/4-turbo/4o (Tao et al.) e + GPT-5.6/6
+# Lê e grava na mesma pasta do repositório:
+#   05_Replication_Results/Statistical_Analysis_Replication/
+#
+# Lê:   RQ2_CP_Responses_L2_Results.csv
+# Gera:
+#   1. Statistical_Analysis_PerModel_CvsA.csv       descritivas + Shapiro + Wilcoxon C vs A    [replicação + extensão]
+#   2. Statistical_Analysis_Pairwise_Wilcoxon.csv   Wilcoxon par a par + Bonferroni (post hoc)  [extensão]
+#   3. Statistical_Analysis_KruskalWallis.csv       Kruskal-Wallis sem CP                        [linha 1: replicação; linha 2: extensão]
 #   4. Consolidated_L2_All_Models_by_Country.csv    tabela larga por país
 #   5. Missing_Values.csv                           valores faltantes (país x coluna)
+#
+# Testes:
+#   - Wilcoxon de postos sinalizados, pareado por país, bicaudal, com correção de
+#     continuidade (padrão do wilcox.test). V = soma dos postos das diferenças positivas.
+#   - Bonferroni dentro de cada condição (21 comparações entre 7 modelos).
 #
 # Tratamento dos 107 / 106 países (igual ao código dos autores):
 #   - A amostra tem 107 países/territórios. A Líbia não tem GPT-3.5-turbo com CP
@@ -20,24 +28,54 @@
 #     (GPT-3.5-turbo = 106; demais = 107). É o que wilcox.test(paired = TRUE) já faz.
 #   - Kruskal-Wallis: sem CP (107 cada), GPT-4/4-turbo/4o como no artigo, e o mesmo + GPT-5.6/6.
 #
-# Uso (RStudio): abra este arquivo e clique em Source.
+# Uso (RStudio): abra este arquivo (dentro do repositório clonado) e clique em Source.
+# Uso (terminal): Rscript 03_Coding/Guilherme_Result_Analysis/generate_statistical_tables.R
+#                 (de qualquer pasta dentro do repositório)
 
 library(tidyverse)
 
 # ---------------------------------------------------------------------------
 # Caminhos
 # ---------------------------------------------------------------------------
-# Pasta onde está o CSV (ajuste aqui se mudar o arquivo de lugar)
-DATA_DIR <- "/Users/nataliahorst/Desktop/Dissertação_oficial/Dissertação no R/Análises_Estatísticas_Dissertação/Análise_Estatística"
+# A pasta do repositório é encontrada automaticamente (a partir da pasta deste
+# script ou da pasta de trabalho). Se a detecção falhar, informe-a aqui, por exemplo:
+# REPO_DIR <- "/Users/nome/Documents/-cultural-bias-llms-dissertation"
+REPO_DIR <- NULL
 
-src     <- file.path(DATA_DIR, "RQ2_CP_Responses_L2_Results.csv")
-out_dir <- file.path(DATA_DIR, "Results")
+find_repo <- function(start) {
+  d <- normalizePath(start, mustWork = FALSE)
+  repeat {
+    if (dir.exists(file.path(d, "05_Replication_Results"))) return(d)
+    parent <- dirname(d)
+    if (parent == d) return(NULL)
+    d <- parent
+  }
+}
+
+if (is.null(REPO_DIR)) {
+  script_arg <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
+  starts <- c(
+    tryCatch(dirname(rstudioapi::getSourceEditorContext()$path), error = function(e) NA),
+    if (length(script_arg) > 0) dirname(script_arg[1]) else NA,
+    getwd()
+  )
+  for (s in starts[!is.na(starts) & nzchar(starts)]) {
+    REPO_DIR <- find_repo(s)
+    if (!is.null(REPO_DIR)) break
+  }
+}
+if (is.null(REPO_DIR)) {
+  stop("Pasta do repositório não encontrada. Defina REPO_DIR no início do script.")
+}
+
+DATA_DIR <- file.path(REPO_DIR, "05_Replication_Results", "Statistical_Analysis_Replication")
+src      <- file.path(DATA_DIR, "RQ2_CP_Responses_L2_Results.csv")
+out_dir  <- DATA_DIR      # as tabelas ficam na mesma pasta dos dados de entrada
 
 if (!file.exists(src)) {
-  stop("CSV não encontrado em:\n  ", src,
-       "\nConfira o caminho em DATA_DIR (use file.choose() para localizar o arquivo).")
+  stop("CSV não encontrado em:\n  ", src)
 }
-dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
+cat(sprintf("Repositório: %s\n", REPO_DIR))
 
 df <- read.csv(src)
 df <- df[, names(df) != "X", drop = FALSE]      # remove coluna de índice, se houver
