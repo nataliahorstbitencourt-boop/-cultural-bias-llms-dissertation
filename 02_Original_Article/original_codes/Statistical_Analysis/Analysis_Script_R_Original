@@ -486,6 +486,16 @@ RQ2_box_plot = ggplot(data = long_table_l2_results, aes(x = GPT_version, y=value
 
 ggsave(filename = "RQ2_Cultural_Distance_Boxplot.png", plot = RQ2_box_plot, width = 7, height = 5) #Figure 2 in the main paper
 
+
+
+
+
+
+
+
+
+
+
 ###Additional Statistical Analysis###
 #GPT-3
 shapiro.test(l2_results$l2_c_gpt_3) #not normal distribution
