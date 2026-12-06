@@ -16,7 +16,7 @@
 #   Systematic_Outliers.csv
 #
 # Usage (RStudio): open this file and click Source (ajuste DATA_DIR se mudar a pasta).
-# Usage (terminal): cd 03_Coding/Guilherme_Result_Analysis && Rscript identify_outliers.R
+# Usage (terminal): cd 03_Coding/Statistics_Replication && Rscript identify_outliers.R
 
 library(tidyverse)
 
