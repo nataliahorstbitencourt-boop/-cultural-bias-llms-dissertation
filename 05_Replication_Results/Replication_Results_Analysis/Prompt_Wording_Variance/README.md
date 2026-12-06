@@ -2,7 +2,7 @@
 
 Análise de quanto a posição de cada modelo no mapa cultural muda quando só a formulação do prompt muda (10 variantes do prompt). Corresponde à Fig. S5 e às Figs. S1–S4 do material suplementar de Tao et al. (2024), estendidas para GPT-5.6-terra e GPT-6-astra.
 
-Gerado por [`03_Coding/Statistics_Replication/generate_prompt_wording_variance.R`](../../../03_Coding/Statistics_Replication/generate_prompt_wording_variance.R).
+Gerado por [`03_Coding/Analysis_Replication/generate_prompt_wording_variance.R`](../../../03_Coding/Analysis_Replication/generate_prompt_wording_variance.R).
 
 ## Resultados
 
