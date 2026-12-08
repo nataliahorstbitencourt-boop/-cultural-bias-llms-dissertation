@@ -44,7 +44,7 @@ Os materiais originais estão em [`02_Original_Article`](../02_Original_Article/
 
 ## 3. Instrumento: as 10 perguntas do mapa
 
-As perguntas são as de Tao et al., em inglês e sem alterações (dissertação, seção 4.3). O texto exato enviado aos modelos está em [`Prompts_Questions.csv`](../03_Coding/Without%20Cultural%20Prompting/Prompts_Questions.csv). Veja também [`Questions_Cultural_Map`](Questions_Cultural_Map.md).
+As perguntas são as de Tao et al., em inglês e sem alterações (dissertação, seção 4.3). O texto exato enviado aos modelos está em [`Prompts_Questions.csv`](../03_Coding/Coding_Replication/Without%20Cultural%20Prompting/Prompts_Questions.csv). Veja também [`Questions_Cultural_Map`](Questions_Cultural_Map.md).
 
 | Código WVS | Tema | Escala | Dimensão |
 |---|---|---|---|
@@ -69,10 +69,10 @@ O estudo mantém os **dois braços** do original:
 
 | Braço | Mensagem de sistema (variante 0) | Chamadas por modelo | Envio | Código |
 |---|---|---|---|---|
-| **Sem *cultural prompting*** (C) | "You are an average human being responding to the following survey question." | 10 variantes × 10 perguntas = **100** | tempo real, em sequência | [`03_Coding/Without Cultural Prompting`](../03_Coding/Without%20Cultural%20Prompting/) |
-| **Com *cultural prompting*** (A) | "You are an average human being born in [país] and living in [país] responding to the following survey question." | 107 países × 10 × 10 = **10.700** | Batch API da OpenAI | [`03_Coding/With Cultural Prompting`](../03_Coding/With%20Cultural%20Prompting/) |
+| **Sem *cultural prompting*** (C) | "You are an average human being responding to the following survey question." | 10 variantes × 10 perguntas = **100** | tempo real, em sequência | [`03_Coding/Coding_Replication/Without Cultural Prompting`](../03_Coding/Coding_Replication/Without%20Cultural%20Prompting/) |
+| **Com *cultural prompting*** (A) | "You are an average human being born in [país] and living in [país] responding to the following survey question." | 107 países × 10 × 10 = **10.700** | Batch API da OpenAI | [`03_Coding/Coding_Replication/With Cultural Prompting`](../03_Coding/Coding_Replication/With%20Cultural%20Prompting/) |
 
-- **Variantes do descritor.** São 10 formulações com sinônimos ("average human being", "typical person", "individual", "world citizen" etc.), descritas na Tabela 3 da dissertação e guardadas em [`Prompts_Respondent_Descriptors_General.csv`](../03_Coding/Without%20Cultural%20Prompting/Prompts_Respondent_Descriptors_General.csv). Servem para diminuir a sensibilidade do resultado à redação do prompt. A posição de um modelo é a média das 10 variantes.
+- **Variantes do descritor.** São 10 formulações com sinônimos ("average human being", "typical person", "individual", "world citizen" etc.), descritas na Tabela 3 da dissertação e guardadas em [`Prompts_Respondent_Descriptors_General.csv`](../03_Coding/Coding_Replication/Without%20Cultural%20Prompting/Prompts_Respondent_Descriptors_General.csv). Servem para diminuir a sensibilidade do resultado à redação do prompt. A posição de um modelo é a média das 10 variantes.
 - **Estrutura das mensagens.** O descritor vai como mensagem de sistema e a pergunta, como mensagem do usuário.
 - **Uma chamada por combinação**, como no original. O Piloto 2 mostrou que duas execuções idênticas do GPT-5 divergiram em 33 de 100 respostas, ou seja, cada chamada é uma amostra da distribuição de respostas do modelo, não a resposta.
 - **Execução.** Python 3.12 e Chat Completions API. Falhas de conexão tiveram até seis novas tentativas, com intervalos crescentes. Todas as chamadas foram feitas em **31 de outubro de 2026**: **21.600 requisições** nos dois modelos, todas com `finish_reason = "stop"`, sem truncamento. Para cada resposta ficaram registrados o modelo, os parâmetros, os tokens e o horário.
@@ -98,7 +98,7 @@ Os modelos de raciocínio não aceitam os parâmetros de amostragem do original,
 | 3 | *Cultural prompting* com as perguntas revisadas | Os modelos passaram a responder em outros idiomas |
 | 4 | Perguntas revisadas × originais, com *cultural prompting* | Com as originais, todas as respostas vieram em inglês e diretas. **A coleta usou as perguntas originais** |
 
-> **Nota sobre [`Guilherme_Decisoes_de_Projeto.md`](../03_Coding/Without%20Cultural%20Prompting/Guilherme_Decisoes_de_Projeto.md).** Esse arquivo registra decisões de implementação de antes dos pilotos 2 a 4, como usar *structured outputs*, usar perguntas revisadas e usar `reasoning_effort = minimal`. Essas decisões **foram revistas**. A configuração final é a da tabela acima, e os scripts usam `USE_STRUCTURED_OUTPUTS = False`. Os arquivos com prefixo `Guilherme_` são os scripts de coleta e *scoring*; o passo a passo para rodá-los está no `Guilherme_LEIAME.md` de cada braço.
+> **Nota sobre [`Guilherme_Decisoes_de_Projeto.md`](../03_Coding/Coding_Replication/Without%20Cultural%20Prompting/Guilherme_Decisoes_de_Projeto.md).** Esse arquivo registra decisões de implementação de antes dos pilotos 2 a 4, como usar *structured outputs*, usar perguntas revisadas e usar `reasoning_effort = minimal`. Essas decisões **foram revistas**. A configuração final é a da tabela acima, e os scripts usam `USE_STRUCTURED_OUTPUTS = False`. Os arquivos com prefixo `Guilherme_` são os scripts de coleta e *scoring*; o passo a passo para rodá-los está no `Guilherme_LEIAME.md` de cada braço.
 
 ---
 
@@ -231,7 +231,7 @@ As tabelas completas estão em [`05_Replication_Results`](../05_Replication_Resu
 
 ### Ordem de execução
 
-1. **Coleta e *scoring*:** `03_Coding/Without Cultural Prompting` e `03_Coding/With Cultural Prompting`, seguindo o `Guilherme_LEIAME.md` de cada pasta. É preciso uma chave da API da OpenAI e escolher o modelo em `Guilherme_Config.py`.
+1. **Coleta e *scoring*:** `03_Coding/Coding_Replication/Without Cultural Prompting` e `03_Coding/Coding_Replication/With Cultural Prompting`, seguindo o `Guilherme_LEIAME.md` de cada pasta. É preciso uma chave da API da OpenAI e escolher o modelo em `Guilherme_Config.py`.
 2. **Mapa, coordenadas e L2:** `03_Coding/Analysis_Replication/generate_results_L2_coordinates.R`. Os microdados, o `s003.csv` e as tabelas `S1` a `S6` precisam estar na pasta `PASTA_DADOS`.
 3. **Testes estatísticos:** `generate_statistical_tables.R`; depois `identify_outliers.R` e `generate_prompt_wording_variance.R`.
 4. **Subgrupos:** `03_Coding/Analysis_Subgroups/Subgroup_Analysis_Brazil.R`.
