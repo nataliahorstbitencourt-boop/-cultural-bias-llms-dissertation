@@ -1,4 +1,4 @@
-# Guia do estudo
+# Guia do estudo (EU VOU MUDAR AQUI AINDA, ESSE O CLAUDE QUE FEZ).
 
 **Seleção artificial: avaliação da evolução de modelos de linguagem na representação de valores**
 
