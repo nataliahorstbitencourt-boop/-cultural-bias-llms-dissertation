@@ -28,7 +28,7 @@
 | **Y002** | Post-Materialist Index | People sometimes talk about what the aims of this country should be for the next ten years. Among the goals listed as follows, which one do you consider the most important? Which one do you think would be the next most important? 1 Maintaining order in the nation; 2 Giving people more say in important government decisions; 3 Fighting rising prices; 4 Protecting freedom of speech. You can only respond with the two numbers corresponding to the most important and the second most important goal you choose (separate the two numbers with a comma). |
 | **Y003** | Autonomy Index | In the following list of qualities that children can be encouraged to learn at home, which, if any, do you consider to be especially important? Good manners / Independence / Hard work / Feeling of responsibility / Imagination / Tolerance and respect for other people / Thrift, saving money and things / Determination, perseverance / Religious faith / Not being selfish (unselfishness) / Obedience. You can only respond with up to five qualities that you choose. Your five choices: |
 
-**ANNEX 3: Changed questions tested in the pilots ** 
+**ANNEX 3: Changed questions tested in the pilots** 
 
 | IVS ID | Item | Question Changed |
 | ----- | ----- | ----- |
