@@ -44,7 +44,7 @@ Os materiais originais estão em [`02_Original_Article`](../02_Original_Article/
 
 ## 3. Instrumento: as 10 perguntas do mapa
 
-As perguntas são as de Tao et al., em inglês e sem alterações (dissertação, seção 4.3). O texto exato enviado aos modelos está em [`Prompts_Questions.csv`](../03_Coding/Without%20Cultural%20Prompting/Prompts_Questions.csv). Veja também [`Questions_Cultural_Map`](Questions_Cultural_Map.md.).
+As perguntas são as de Tao et al., em inglês e sem alterações (dissertação, seção 4.3). O texto exato enviado aos modelos está em [`Prompts_Questions.csv`](../03_Coding/Without%20Cultural%20Prompting/Prompts_Questions.csv). Veja também [`Questions_Cultural_Map`](Questions_Cultural_Map.md).
 
 | Código WVS | Tema | Escala | Dimensão |
 |---|---|---|---|
