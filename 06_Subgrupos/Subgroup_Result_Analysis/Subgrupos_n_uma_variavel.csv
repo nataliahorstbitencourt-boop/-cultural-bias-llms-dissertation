@@ -1,0 +1,15 @@
+"variavel","categoria","n_valido_2006","n_valido_2014","n_valido_2018","n_valido_total","n_total","perc_valido"
+"sexo","Homem",552,473,564,1589,1983,80.1
+"sexo","Mulher",778,769,664,2211,2765,80
+"idade","17 a 29 anos",411,330,331,1072,1309,81.9
+"idade","30 a 49 anos",557,494,449,1500,1867,80.3
+"idade","50 anos ou mais",361,418,447,1226,1570,78.1
+"idade","(sem resposta)",1,0,1,2,2,100
+"escolaridade","Baixa",627,532,491,1650,2123,77.7
+"escolaridade","Média",490,495,527,1512,1827,82.8
+"escolaridade","Alta",207,211,196,614,755,81.3
+"escolaridade","(sem resposta)",6,4,14,24,43,55.8
+"renda","Renda baixa",499,402,485,1386,1699,81.6
+"renda","Renda média",712,757,638,2107,2593,81.3
+"renda","Renda alta",108,73,73,254,295,86.1
+"renda","(sem resposta)",11,10,32,53,161,32.9
