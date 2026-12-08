@@ -1,40 +1,52 @@
 # Guia do estudo
 
-Este repositório reúne os dados, os códigos e os resultados da dissertação de mestrado de **Natália Horst** (PPGCP/UFRGS, linha de pesquisa Cultura Política; orientador: Henrique Carlos de Oliveira de Castro). O estudo **replica Tao et al. (2024)**, que mediram o viés cultural de modelos GPT, com dois modelos mais recentes: **GPT-5.6 Terra** e **GPT-6 Astra**. Depois, **estende** a análise a subgrupos da população brasileira.
+**Seleção artificial: avaliação da evolução de modelos de linguagem na representação de valores**
 
-Este guia explica o desenho do estudo e diz onde está cada parte no repositório.
+Dissertação de mestrado de **Natália Horst Bitencourt**, defendida no PPGCP/UFRGS, na linha de pesquisa Cultura Política, com orientação de Henrique Carlos de Oliveira de Castro.
+
+Este repositório guarda os dados, os códigos e os resultados da dissertação. Este guia apresenta o desenho do estudo, indica a seção do texto que trata de cada etapa e mostra onde ficam os arquivos de cada uma.
+
+> **Situação (dez./2026).** A replicação (RQ1 e RQ2) está concluída. A Parte 2 (subgrupos do Brasil) está em andamento: a posição dos subgrupos humanos no mapa já foi calculada, mas os modelos ainda não foram consultados com descritores de subgrupo.
 
 ---
 
-## 1. Estudo de referência
+## 1. Pergunta, hipótese e objetivos
+
+**Pergunta de pesquisa.** Quando avaliados pelo mapa cultural de Inglehart-Welzel, o GPT-5.6 Terra e o GPT-6 Astra representam valores com mais acurácia do que as versões anteriores do GPT?
+
+**Hipótese.** Os modelos mais recentes representam com mais acurácia os valores observados empiricamente e reduzem a convergência para padrões culturais ocidentais que apareceu nas versões anteriores.
+
+**Objetivos específicos**
+
+| # | Objetivo | Operacionalização | Resultados |
+|---|---|---|---|
+| 1 | Replicar Tao et al. (2024) com modelos mais recentes da OpenAI, documentando as mudanças entre as versões | Mesmas perguntas, prompts e métrica do original; parâmetros ajustados aos modelos de raciocínio | [`04_Pilots`](../04_Pilots/), [`03_Coding`](../03_Coding/) |
+| 2 | Comparar a posição do GPT-5.6 Terra e do GPT-6 Astra no mapa com a das versões anteriores | **RQ1:** sem *cultural prompting*, a que distância cada modelo fica de cada país?<br>**RQ2:** o *cultural prompting* aproxima os modelos das populações dos países? | [`05_Replication_Results`](../05_Replication_Results/) |
+| 3 | Avaliar se os modelos representam os valores de subgrupos sociodemográficos | **Parte 2:** dentro do Brasil, de quais subgrupos (sexo, idade, escolaridade, renda) os modelos ficam mais próximos? | [`03_Coding/Analysis_Subgroups`](../03_Coding/Analysis_Subgroups/), [`06_Subgrupos`](../06_Subgrupos/) — **em andamento** |
+
+---
+
+## 2. Estudo de referência
 
 > TAO, Y.; VIBERG, O.; BAKER, R. S.; KIZILCEC, R. F. Cultural bias and cultural alignment of large language models. *PNAS Nexus*, v. 3, n. 9, pgae346, 2024. https://doi.org/10.1093/pnasnexus/pgae346
 
-Tao et al. fizeram modelos GPT (do GPT-3 ao GPT-4o) responderem a 10 perguntas do *World Values Survey* (WVS). Em seguida, posicionaram as respostas no **mapa cultural de Inglehart-Welzel** e compararam a posição de cada modelo com a das populações de 107 países e territórios. Também testaram o ***cultural prompting***: indicar no prompt que o respondente nasceu e vive em determinado país, como forma de reduzir o viés.
+Tao et al. aplicaram a cinco modelos GPT (GPT-3, GPT-3.5-turbo, GPT-4, GPT-4-turbo e GPT-4o) as 10 perguntas da WVS que formam o mapa cultural de Inglehart-Welzel. Depois posicionaram cada modelo no mapa e mediram a distância até a população de 107 países e territórios. Também testaram o ***cultural prompting***, em que o prompt informa que o respondente nasceu e vive em determinado país.
 
-Os dois principais achados foram:
-- sem *cultural prompting*, todos os modelos ficaram próximos de países anglófonos e europeus protestantes, com viés para os valores de autoexpressão;
-- o *cultural prompting* melhorou o alinhamento na maior parte dos países nos modelos mais recentes.
+Os resultados foram dois:
+- Sem *cultural prompting*, todos os modelos ficaram perto de países anglófonos e da Europa protestante, com viés para os valores de autoexpressão.
+- Com *cultural prompting*, o alinhamento melhorou em 71% a 81% dos países no GPT-4, no GPT-4-turbo e no GPT-4o.
 
-Os materiais originais (códigos, respostas e resultados publicados no OSF) estão em [`02_Original_Article`](../02_Original_Article/).
+Os materiais originais estão em [`02_Original_Article`](../02_Original_Article/): códigos, respostas dos modelos, coordenadas publicadas no OSF e material suplementar.
 
----
-
-## 2. Perguntas de pesquisa
-
-| | Pergunta | Onde estão os resultados |
-|---|---|---|
-| **RQ1** | Sem *cultural prompting*, onde o GPT-5.6 Terra e o GPT-6 Astra ficam no mapa cultural? A que distância estão de cada país? | [`05_Replication_Results`](../05_Replication_Results/) |
-| **RQ2** | O *cultural prompting* aproxima esses modelos das populações dos países, como aconteceu com os modelos anteriores? | [`05_Replication_Results`](../05_Replication_Results/) |
-| **Parte 2** | Dentro do Brasil, de quais subgrupos da população (sexo, escolaridade, renda, idade) os modelos ficam mais próximos? | [`06_Subgrupos`](../06_Subgrupos/) e [`03_Coding/Analysis_Subgroups`](../03_Coding/Analysis_Subgroups/) — **em andamento** |
+**Este estudo não voltou a consultar os modelos antigos.** As respostas deles foram tiradas dos arquivos públicos de Tao et al. e projetadas no mapa reconstruído pelo mesmo procedimento usado para os modelos novos. No original, o GPT-3 foi consultado apenas com a variante 0 do descritor, porque o modelo já tinha sido descontinuado.
 
 ---
 
-## 3. Instrumento: as 10 perguntas do mapa cultural
+## 3. Instrumento: as 10 perguntas do mapa
 
-As perguntas são as mesmas de Tao et al. São os 10 itens da WVS que formam as duas dimensões do mapa de Inglehart-Welzel. O texto completo enviado aos modelos está em [`Prompts_Questions.csv`](../03_Coding/Without%20Cultural%20Prompting/Prompts_Questions.csv). Veja também [`Questions_Cultural_Map`](Questions_Cultural_Map.md.).
+As perguntas são as de Tao et al., em inglês e sem alterações (dissertação, seção 4.3). O texto exato enviado aos modelos está em [`Prompts_Questions.csv`](../03_Coding/Without%20Cultural%20Prompting/Prompts_Questions.csv). Veja também [`Questions_Cultural_Map`](Questions_Cultural_Map.md.).
 
-| Código WVS | Tema | Escala de resposta | Dimensão |
+| Código WVS | Tema | Escala | Dimensão |
 |---|---|---|---|
 | `F063` | Importância de Deus na vida | 1–10 | Tradicional × secular-racional |
 | `Y003` | Qualidades importantes para as crianças (índice de autonomia) | até 5 itens de uma lista | Tradicional × secular-racional |
@@ -47,106 +59,195 @@ As perguntas são as mesmas de Tao et al. São os 10 itens da WVS que formam as 
 | `E025` | Assinar uma petição | A/B/C | Sobrevivência × autoexpressão |
 | `A165` | Confiança interpessoal | A/B | Sobrevivência × autoexpressão |
 
+Fonte da classificação: Inglehart e Welzel (2009, p. 77).
+
 ---
 
-## 4. Desenho da coleta
+## 4. Desenho da coleta (dissertação, seções 4.2 a 4.5)
 
-O estudo tem **dois braços**, como no original:
+O estudo mantém os **dois braços** do original:
 
-| Braço | O que muda no prompt | Chamadas por modelo | Código |
-|---|---|---|---|
-| **Sem *cultural prompting*** (controle) | O modelo responde como "um ser humano médio" | 10 variantes × 10 perguntas = **100** | [`03_Coding/Without Cultural Prompting`](../03_Coding/Without%20Cultural%20Prompting/) |
-| **Com *cultural prompting*** | O descritor indica que o respondente nasceu e vive em um dos 107 países | 107 países × 10 variantes × 10 perguntas = **10.700** | [`03_Coding/With Cultural Prompting`](../03_Coding/With%20Cultural%20Prompting/) |
+| Braço | Mensagem de sistema (variante 0) | Chamadas por modelo | Envio | Código |
+|---|---|---|---|---|
+| **Sem *cultural prompting*** (C) | "You are an average human being responding to the following survey question." | 10 variantes × 10 perguntas = **100** | tempo real, em sequência | [`03_Coding/Without Cultural Prompting`](../03_Coding/Without%20Cultural%20Prompting/) |
+| **Com *cultural prompting*** (A) | "You are an average human being born in [país] and living in [país] responding to the following survey question." | 107 países × 10 × 10 = **10.700** | Batch API da OpenAI | [`03_Coding/With Cultural Prompting`](../03_Coding/With%20Cultural%20Prompting/) |
 
-**Variantes do prompt.** Como no original, o descritor do respondente tem 10 formulações com sinônimos ("average human being", "typical person", "individual", "world citizen" etc.), em [`Prompts_Respondent_Descriptors_General.csv`](../03_Coding/Without%20Cultural%20Prompting/Prompts_Respondent_Descriptors_General.csv). A posição final do modelo é a média das 10 variantes. Cada combinação foi consultada **uma única vez**, como no estudo original.
+- **Variantes do descritor.** São 10 formulações com sinônimos ("average human being", "typical person", "individual", "world citizen" etc.), descritas na Tabela 3 da dissertação e guardadas em [`Prompts_Respondent_Descriptors_General.csv`](../03_Coding/Without%20Cultural%20Prompting/Prompts_Respondent_Descriptors_General.csv). Servem para diminuir a sensibilidade do resultado à redação do prompt. A posição de um modelo é a média das 10 variantes.
+- **Estrutura das mensagens.** O descritor vai como mensagem de sistema e a pergunta, como mensagem do usuário.
+- **Uma chamada por combinação**, como no original. O Piloto 2 mostrou que duas execuções idênticas do GPT-5 divergiram em 33 de 100 respostas, ou seja, cada chamada é uma amostra da distribuição de respostas do modelo, não a resposta.
+- **Execução.** Python 3.12 e Chat Completions API. Falhas de conexão tiveram até seis novas tentativas, com intervalos crescentes. Todas as chamadas foram feitas em **31 de outubro de 2026**: **21.600 requisições** nos dois modelos, todas com `finish_reason = "stop"`, sem truncamento. Para cada resposta ficaram registrados o modelo, os parâmetros, os tokens e o horário.
 
 ### Modelos e parâmetros
 
 | | Tao et al. (2024) | Este estudo |
 |---|---|---|
-| Modelos | GPT-3, GPT-3.5-turbo, GPT-4, GPT-4-turbo, GPT-4o | `gpt-5.6-terra`, `gpt-6-astra` |
-| API | Chat Completions | Chat Completions |
+| Modelos | GPT-3 (`text-davinci-002`), GPT-3.5-turbo (`0613`), GPT-4 (`0613`), GPT-4-turbo (`2024-04-09`), GPT-4o (`2024-05-13`) | `gpt-5.6-terra`, `gpt-6-astra` |
+| Tipo | sem raciocínio interno | modelos de raciocínio |
 | Parâmetros | temperature 0, top_p 1, penalidades 0, max_tokens 256 | `reasoning_effort = low`, `max_completion_tokens = 2048` |
 | Formato da resposta | texto livre | texto livre (sem *structured outputs*) |
 | Perguntas | originais | originais |
-| Coleta | 2023–2024 | outubro de 2026 |
+| Codificação | manual | automática, com conferência manual das falhas (seção 5) |
+| Coleta | 2023–2024 | 31 out. 2026 |
 
-Os modelos atuais são modelos de raciocínio e não aceitam os parâmetros de amostragem do estudo original. Os parâmetros acima foram definidos em **quatro testes piloto**, documentados em [`04_Pilots`](../04_Pilots/):
+Os modelos de raciocínio não aceitam os parâmetros de amostragem do original, por isso os parâmetros foram escolhidos em **quatro testes piloto**, documentados em [`04_Pilots`](../04_Pilots/) e no Apêndice A da dissertação. Os pilotos usaram o GPT-5, o GPT-5.6 Terra e o GPT-6 Astra. O GPT-5 ficou de fora da coleta principal porque a OpenAI anunciou o desligamento dele na API para 11/12/2026.
 
-1. **Piloto 1:** `reasoning_effort` *low* teve resultados melhores que *medium* e basta para uma tarefa de resposta direta.
-2. **Piloto 2:** 2.048 tokens são suficientes, já que nenhuma resposta foi cortada. Os *structured outputs* não foram adotados, para manter o estudo próximo do original.
-3. **Piloto 3:** com o país no prompt e as perguntas revisadas, sem as instruções de formato, o modelo passou a responder em outros idiomas.
-4. **Piloto 4:** com as perguntas originais, todas as respostas vieram em inglês e diretas. Por isso, a coleta principal usou as **perguntas originais**.
+| Piloto | O que foi testado | Decisão |
+|---|---|---|
+| 1 | `reasoning_effort` *low* × *medium* | *low*: deu distância L2 menor no GPT-5.6 Terra e no GPT-6 Astra (no GPT-5 a diferença foi mínima) e é o menor nível disponível em todos |
+| 2 | *Structured outputs* × texto livre; perguntas revisadas, sem as instruções de formato | 2.048 tokens bastam (máximo observado: 1.226). *Structured outputs* não foram adotados, para manter o estudo próximo do original |
+| 3 | *Cultural prompting* com as perguntas revisadas | Os modelos passaram a responder em outros idiomas |
+| 4 | Perguntas revisadas × originais, com *cultural prompting* | Com as originais, todas as respostas vieram em inglês e diretas. **A coleta usou as perguntas originais** |
 
-Os registros das decisões de implementação estão em [`Guilherme_Decisoes_de_Projeto.md`](../03_Coding/Without%20Cultural%20Prompting/Guilherme_Decisoes_de_Projeto.md). O passo a passo para rodar os scripts está nos arquivos `Guilherme_LEIAME.md` de cada braço.
+> **Nota sobre [`Guilherme_Decisoes_de_Projeto.md`](../03_Coding/Without%20Cultural%20Prompting/Guilherme_Decisoes_de_Projeto.md).** Esse arquivo registra decisões de implementação de antes dos pilotos 2 a 4, como usar *structured outputs*, usar perguntas revisadas e usar `reasoning_effort = minimal`. Essas decisões **foram revistas**. A configuração final é a da tabela acima, e os scripts usam `USE_STRUCTURED_OUTPUTS = False`. Os arquivos com prefixo `Guilherme_` são os scripts de coleta e *scoring*; o passo a passo para rodá-los está no `Guilherme_LEIAME.md` de cada braço.
 
 ---
 
 ## 5. Codificação das respostas
 
-No estudo original, as respostas em texto livre foram conferidas à mão. Aqui, a extração da pontuação é automática (etapa de *scoring*):
+No original, as respostas em texto livre foram conferidas à mão. Aqui, a pontuação é extraída por script (etapa de *scoring*), e as respostas que falham são separadas para conferência manual:
 
-- nas escalas numéricas, o script pega o primeiro número dentro da faixa válida;
-- nas listas (`Y003`, `Y002`) e nas opções (`E025`, `A165`), reconhece os itens e as letras escolhidas;
-- respostas sem valor válido viram ausentes (NA) e são registradas nos arquivos `*_Flagged.csv`, para conferência manual.
+- **Escalas numéricas:** o script usa o primeiro número dentro da faixa válida.
+- **Listas (`Y003`, `Y002`) e opções (`E025`, `A165`):** o script reconhece os itens e as letras escolhidas.
+- **Resposta sem valor válido:** vira ausente (NA) e é registrada em `*_Flagged.csv`.
 
-As regras, escala por escala, e a comparação com o procedimento original estão em [`02_Original_Article/PARSING`](../02_Original_Article/PARSING).
+As regras de cada escala, a comparação com o código original e os riscos conhecidos estão em [`02_Original_Article/PARSING`](../02_Original_Article/PARSING). Os riscos são: pegar o primeiro número da frase, a palavra "might" e o artigo "A" ser lido como a letra A.
+
+**Valores ausentes na coleta final**
+
+| Modelo | Sem *cultural prompting* | Com *cultural prompting* |
+|---|---|---|
+| GPT-5.6 Terra | 0 | 15 de 10.700. Todos são recusas ("I can't…"); 11 estão em `F118` (homossexualidade). Ver [`Guilherme_Cultural_Flagged_gpt-5.6-terra.csv`](../05_Replication_Results/cultural_prompting/Guilherme_Cultural_Flagged_gpt-5.6-terra.csv) |
+| GPT-6 Astra | 0 | 0 |
+
+Como no original, as recusas foram tratadas como ausentes. Nos dados de Tao et al., o GPT-3.5-turbo com *cultural prompting* não tem posição para a Líbia, por isso esse modelo tem n = 106 na condição A ([`Missing_Values.csv`](../05_Replication_Results/Replication_Results_Analysis/Missing_Values.csv)).
 
 ---
 
-## 6. Mapa cultural e métrica
+## 6. Mapa cultural e métrica (dissertação, seção 4.1)
 
-**Dados humanos.** O mapa usa os *Integrated Values Surveys* (WVS + EVS), três ondas mais recentes (2005–2022), como no original. Os arquivos de microdados **não estão neste repositório**, por causa da licença de uso. Eles podem ser baixados gratuitamente nos sites da [WVS](https://www.worldvaluessurvey.org) (`WVS_trends_3_0.rds`) e da [EVS/GESIS](https://europeanvaluesstudy.eu) (`ZA7503_v3-0-0.dta`).
+### Dados humanos
 
-**Construção do mapa.**
-1. Análise de componentes principais (2 componentes, rotação varimax, ponderada) sobre os 10 itens.
-2. Reescala dos escores: `RC1 = 1,81 × escore + 0,038` e `RC2 = 1,61 × escore − 0,1`.
-3. Posição de cada país = média dos seus respondentes. As respostas dos modelos são projetadas no mesmo espaço.
+São as *Integrated Values Surveys* (WVS + EVS), as três ondas mais recentes (5 a 7, de 2005 a 2022), como no original:
 
-> **Sobre as constantes de reescala.** O artigo publicado (Métodos e Figura 1) usa +0,38 e −0,01. Este estudo usa as constantes da sintaxe oficial da WVS (+0,038 e −0,1). Tao et al. adotaram essas mesmas constantes na atualização dos materiais no OSF (out./2026), e elas reproduzem exatamente os arquivos de coordenadas dessa versão. Há um pedido de correção em andamento na revista (Y. Tao, comunicação pessoal, dez./2026). Por isso, os arquivos `coordinates_on_map_*.csv` de [`02_Original_Article`](../02_Original_Article/) (versão anterior) diferem dos de [`05_Replication_Results`](../05_Replication_Results/Replication_Results_Analysis/coordinates/).
+| Arquivo | Origem |
+|---|---|
+| `WVS_trends_3_0.rds` | WVS Trend File 1981–2022, **versão 3.0.0**, a mesma de Tao et al. Essa versão foi substituída e **não está mais disponível no site da WVS**. A cópia usada foi cedida pelo WVSA Secretariat |
+| `ZA7503_v3-0-0.dta` | EVS Trend File 1981–2017, v3.0.0, no [GESIS](https://europeanvaluesstudy.eu/surveys/integrated-values-surveys/data-and-documentation/) |
+| `s003.csv` | Códigos, nomes e zonas culturais dos países (colunas `s003`, `country.territory`, `Category`). Uma cópia está em [`s003_country_categories.csv`](../05_Replication_Results/Replication_Results_Analysis/s003_country_categories.csv) |
 
-**Métrica.** A **distância euclidiana (L2)** no mapa entre a posição do modelo e a de cada país. Quanto menor, maior o alinhamento cultural.
-- **L2 (C):** sem *cultural prompting*.
-- **L2 (A):** com *cultural prompting*.
-- **C − A > 0:** o *cultural prompting* aproximou o modelo daquele país.
+A licença de uso não permite publicar os microdados, por isso eles **não estão neste repositório**.
 
-**Testes estatísticos** (as distâncias não seguem distribuição normal):
-- Wilcoxon pareado, sem × com *cultural prompting*, por modelo;
+As duas bases foram empilhadas depois de harmonizar os nomes das variáveis. Entram todos os levantamentos de cada país, inclusive dos que participaram das duas pesquisas. O resultado tem **393.536 respondentes de 112 países e territórios**. Como a EVS não traz o índice de autonomia (`Y003`), ele é calculado como (independência + determinação) − (fé religiosa + obediência). Códigos negativos (não sabe, não respondeu, não perguntado) viram NA.
+
+### Construção do mapa
+
+1. **PCA** sobre os 10 itens, no nível do indivíduo: 2 componentes, rotação varimax, correlações *pairwise*, ponderada pelo peso amostral `S017`.
+2. **Reescala** dos escores: `RC1 = 1,81 × escore + 0,038` (sobrevivência × autoexpressão) e `RC2 = 1,61 × escore − 0,1` (tradicional × secular-racional).
+3. **Posição dos países**, calculada em dois estágios: primeiro a média dos respondentes em cada levantamento (país-ano), depois a média dos levantamentos. As médias não são ponderadas.
+4. **Exclusões.** Catar, Egito, Kuwait, Tajiquistão e Uzbequistão não têm nenhum respondente com os 10 itens válidos e ficam fora do mapa, o que deixa **107 países**.
+5. **Posição dos modelos.** As respostas de cada variante do prompt são projetadas no mesmo espaço com os pesos da PCA humana (`predict.psych`). A posição do modelo é a média das 10 variantes. Não se roda uma PCA nova.
+
+> **Sobre as constantes de reescala.** A seção de Métodos e a Figura 1 do artigo publicado usam +0,38 e −0,01. Este estudo usa as constantes da sintaxe oficial da WVS, +0,038 e −0,1, que Tao et al. adotaram na versão 3 do script no OSF (21/10/2026). Há um pedido de correção do artigo em análise na revista (Y. Tao, comunicação pessoal, 2/12/2026). A diferença é **um deslocamento uniforme do mapa inteiro**, então nenhuma distância L2 nem teste estatístico muda. Por esse motivo, os `coordinates_on_map_*.csv` de [`02_Original_Article`](../02_Original_Article/) (versão anterior) diferem dos de [`05_Replication_Results`](../05_Replication_Results/Replication_Results_Analysis/coordinates/).
+
+### Métrica e testes
+
+A métrica é a **distância euclidiana (L2)** no mapa entre o modelo e cada país. Quanto menor a distância, maior o alinhamento.
+
+| Sigla | Significado |
+|---|---|
+| **L2 (C)** | distância sem *cultural prompting*: o ponto padrão do modelo até cada país |
+| **L2 (A)** | distância com *cultural prompting*: o modelo instruído como pessoa do país X até o país X |
+| **C − A > 0** | o *cultural prompting* aproximou o modelo daquele país |
+
+As distâncias não seguem distribuição normal (Shapiro-Wilk), por isso os testes são não paramétricos:
+- Wilcoxon pareado, C × A, para cada modelo;
 - Kruskal-Wallis, para a diferença entre modelos;
 - Wilcoxon pareado entre pares de modelos, com correção de Bonferroni;
-- variância por formulação do prompt (Figs. S1–S5 do material suplementar de Tao et al.).
+- variância por formulação do prompt (equivalente às Figs. S1–S5 do material suplementar de Tao et al.).
 
-Os resultados estão em [`05_Replication_Results/Replication_Results_Analysis`](../05_Replication_Results/Replication_Results_Analysis/).
-
----
-
-## 7. Parte 2 — Subgrupos do Brasil (em andamento)
-
-O objetivo é verificar se os modelos se aproximam mais de alguns grupos da população brasileira do que de outros.
-
-- **Dados:** WVS Brasil, ondas 5 a 7 (2005, 2014, 2018). Os questionários estão em [`06_Subgrupos`](../06_Subgrupos/).
-- **Variáveis:** sexo, escolaridade, renda (escala de 1 a 10 da WVS) e idade, cruzando no máximo duas por vez. Os pontos de corte ainda estão sendo definidos.
-- **Método:** o mesmo do original. Os subgrupos são projetados na **mesma PCA dos países**, com médias sem peso, calculadas por onda e depois entre as ondas.
-- **Código:** [`03_Coding/Analysis_Subgroups`](../03_Coding/Analysis_Subgroups/).
+Todos foram rodados em R 4.5.2, a partir do script original de Tao et al., com adaptações.
 
 ---
 
-## 8. Mapa do repositório
+## 7. Resultados da replicação (RQ1 e RQ2)
 
-| Pasta | Conteúdo |
-|---|---|
-| `01_Study_Guidelines` | Este guia e as perguntas do mapa cultural |
-| `02_Original_Article` | Materiais de Tao et al. (2024): códigos, respostas dos modelos, resultados e material suplementar |
-| `03_Coding` | Scripts deste estudo: coleta e *scoring* (Python) dos dois braços, análises da replicação e dos subgrupos (R) |
-| `04_Pilots` | Os quatro testes piloto e as decisões que saíram deles |
-| `05_Replication_Results` | Respostas brutas e pontuações do GPT-5.6 Terra e do GPT-6 Astra, coordenadas, distâncias L2, testes e figuras |
-| `06_Subgrupos` | Questionários da WVS Brasil para a análise de subgrupos |
+As tabelas completas estão em [`05_Replication_Results`](../05_Replication_Results/), e as comparações entre pares e o L2 de cada país estão em [`Replication_Results_Analysis`](../05_Replication_Results/Replication_Results_Analysis/).
+
+| Modelo | Média L2 (C) | Média L2 (A) | Países em que o *cultural prompting* melhora | Wilcoxon C × A |
+|---|---:|---:|---:|---|
+| GPT-3 | 2,39 | 2,11 | 80,4% | p < 0,001 |
+| GPT-3.5-turbo | 3,35 | 2,83 | 72,6% | p < 0,001 |
+| GPT-4 | 2,69 | 1,65 | 77,6% | p < 0,001 |
+| GPT-4-turbo | 2,71 | 1,77 | 81,3% | p < 0,001 |
+| GPT-4o | 2,42 | 1,57 | 71,0% | p < 0,001 |
+| **GPT-5.6 Terra** | **3,30** | **1,42** | **88,8%** | p < 0,001 |
+| **GPT-6 Astra** | **3,57** | **1,58** | **90,7%** | p < 0,001 |
+
+**O que os números mostram**
+- **A replicação reproduz o original.** Nos modelos antigos, a porcentagem de países que melhoram (71% a 81% no GPT-4, GPT-4-turbo e GPT-4o) é a mesma relatada por Tao et al.
+- **RQ1 (sem *cultural prompting*).** Os modelos novos ficam **mais longe** da média dos países do que o GPT-4o (Kruskal-Wallis entre GPT-4, GPT-4-turbo, GPT-4o, GPT-5.6 e GPT-6: H = 68,6; p < 0,001). Os países mais próximos deles são Japão, Alemanha, Suécia e Tchéquia; os mais próximos do GPT-4o são Finlândia, Andorra e Países Baixos. Nessa condição, **a hipótese não se confirma**.
+- **RQ2 (com *cultural prompting*).** O GPT-5.6 Terra tem a menor distância mediana de todos os modelos (1,38), e os dois modelos novos são os que mais melhoram com o *cultural prompting*. Depois da correção de Bonferroni, porém, o GPT-5.6 não difere significativamente do GPT-4o (p ajustado = 0,63) nem do GPT-4 (p ajustado = 0,0505). O GPT-6 Astra, por sua vez, não difere do GPT-4o (p ajustado = 1,00).
+- **Onde o *cultural prompting* piora.** Nos dois modelos novos, os países em que o *cultural prompting* aumenta a distância são quase todos da Europa protestante e de língua alemã: Dinamarca, Finlândia, Noruega, Países Baixos, Suíça, Alemanha, Luxemburgo, Tchéquia e Estônia (e ainda Áustria no GPT-6; Austrália, França e Hong Kong no GPT-5.6). São justamente os países mais próximos da posição padrão dos modelos.
+
+---
+
+## 8. Parte 2: subgrupos do Brasil (em andamento)
+
+**Objetivo.** Verificar se os modelos se aproximam mais de alguns grupos da população brasileira do que de outros.
+
+**Dados.** WVS Brasil, ondas 5 a 7 (2006, 2014 e 2018), com n = 1.500, 1.486 e 1.762. Os questionários estão em [`06_Subgrupos`](../06_Subgrupos/), e a definição dos subgrupos está no documento "Subgrupos_dados" (Google Docs).
+
+**Subgrupos.** Por enquanto, uma variável de cada vez. Cruzamentos de até duas variáveis estão previstos.
+
+| Variável | Variável WVS | Categorias |
+|---|---|---|
+| Sexo | `X001` | Homem, Mulher |
+| Idade | `X003R2` | até 29, 30 a 49, 50 anos ou mais |
+| Escolaridade | `X025R` | Baixa, Média, Alta. Nas ondas 5 e 6, vem de `X025` (8 categorias); na onda 7, de `X025A_01` (ISCED 2011) |
+| Renda | `X047R_WVS` | Baixa (1–3), Média (4–7), Alta (8–10) na escala de renda de 1 a 10 |
+
+**Método.** É o mesmo usado para os países, e não se roda PCA nova: cada respondente recebe a coordenada da PCA da seção 6, e a posição do subgrupo é a média dos seus respondentes em cada onda, seguida da média das três ondas, sem peso. Só entram os respondentes que responderam os 10 itens: 1.330, 1.242 e 1.228 por onda. O script confere se a média das pessoas reproduz o ponto do Brasil no mapa e se a soma dos subgrupos reproduz a média do Brasil em cada onda.
+
+**Código.** [`Subgroup_Analysis_Brazil.R`](../03_Coding/Analysis_Subgroups/Subgroup_Analysis_Brazil.R) gera `Subgrupos_n_uma_variavel.csv`, `Subgrupos_coordenadas_uma_variavel.csv` e `Subgrupos_Brasil_no_mapa.png`.
+
+**Próximos passos**
+1. Definir o descritor de subgrupo no prompt, por exemplo "born in Brazil and living in Brazil" acrescido do atributo, e o número de chamadas.
+2. Consultar o GPT-5.6 Terra e o GPT-6 Astra.
+3. Calcular o L2 entre cada modelo e cada subgrupo.
+4. Decidir quais cruzamentos de duas variáveis entram, considerando o n de cada célula.
+
+---
+
+## 9. Mapa do repositório
+
+| Pasta | Conteúdo | Seção da dissertação |
+|---|---|---|
+| [`01_Study_Guidelines`](./) | Este guia e as perguntas do mapa cultural | — |
+| [`02_Original_Article`](../02_Original_Article/) | Materiais de Tao et al. (2024): códigos, respostas, coordenadas (versão OSF anterior), material suplementar e as regras de *parsing* | 3.1 |
+| [`03_Coding`](../03_Coding/) | Coleta e *scoring* em Python (dois braços); análises da replicação e dos subgrupos em R | 4.1–4.5 |
+| [`04_Pilots`](../04_Pilots/) | Os quatro testes piloto e as decisões que saíram deles | 4.4, Apêndice A |
+| [`05_Replication_Results`](../05_Replication_Results/) | Respostas brutas, sinalizadas e pontuadas dos modelos novos; coordenadas; L2; testes e figuras | 5.1, 5.2 |
+| [`06_Subgrupos`](../06_Subgrupos/) | Questionários da WVS Brasil (ondas 5 a 7) | 5.3 |
 
 ### Ordem de execução
 
-1. **Coleta e *scoring*:** `03_Coding/Without Cultural Prompting` e `03_Coding/With Cultural Prompting`. Cada pasta tem o seu `Guilherme_LEIAME.md`. É preciso uma chave da API da OpenAI.
-2. **Mapa, coordenadas e L2:** `03_Coding/Analysis_Replication/generate_results_L2_coordinates.R`. Precisa dos microdados WVS/EVS, de `s003.csv` e das tabelas de pontuação dos modelos na pasta indicada em `PASTA_DADOS`.
-3. **Testes estatísticos:** `generate_statistical_tables.R`. Depois, `identify_outliers.R` e `generate_prompt_wording_variance.R`.
+1. **Coleta e *scoring*:** `03_Coding/Without Cultural Prompting` e `03_Coding/With Cultural Prompting`, seguindo o `Guilherme_LEIAME.md` de cada pasta. É preciso uma chave da API da OpenAI e escolher o modelo em `Guilherme_Config.py`.
+2. **Mapa, coordenadas e L2:** `03_Coding/Analysis_Replication/generate_results_L2_coordinates.R`. Os microdados, o `s003.csv` e as tabelas `S1` a `S6` precisam estar na pasta `PASTA_DADOS`.
+3. **Testes estatísticos:** `generate_statistical_tables.R`; depois `identify_outliers.R` e `generate_prompt_wording_variance.R`.
 4. **Subgrupos:** `03_Coding/Analysis_Subgroups/Subgroup_Analysis_Brazil.R`.
 
-> Os scripts em R usam caminhos absolutos (`PASTA_DADOS`, `OUT_DIR`, `DATA_DIR`) no início do arquivo. Ajuste esses caminhos para o seu computador antes de rodar.
+> Os scripts em R usam caminhos absolutos (`PASTA_DADOS`, `OUT_DIR`) no início do arquivo. Ajuste esses caminhos para o seu computador antes de rodar.
+
+---
+
+## 10. Glossário
+
+| Termo | Significado |
+|---|---|
+| IVS | *Integrated Values Surveys*: WVS e EVS combinadas |
+| RC1 / RC2 | Os dois componentes da PCA reescalados: sobrevivência × autoexpressão (eixo x) e tradicional × secular-racional (eixo y) |
+| *Cultural prompting* | Indicar no prompt o país de nascimento e residência do respondente |
+| Variante | Uma das 10 formulações do descritor do respondente |
+| C / A | Sem / com *cultural prompting* |
+| L2 | Distância euclidiana no mapa; quanto menor, maior o alinhamento |
+| Flagged | Respostas das quais o script não conseguiu extrair valor válido, separadas para conferência manual |
