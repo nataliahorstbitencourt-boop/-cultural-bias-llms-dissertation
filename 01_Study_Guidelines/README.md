@@ -22,7 +22,7 @@ Este repositório guarda os dados, os códigos e os resultados da dissertação.
 |---|---|---|---|
 | 1 | Replicar Tao et al. (2024) com modelos mais recentes da OpenAI, documentando as mudanças entre as versões | Mesmas perguntas, prompts e métrica do original; parâmetros ajustados aos modelos de raciocínio | [`04_Pilots`](../04_Pilots/), [`03_Coding`](../03_Coding/) |
 | 2 | Comparar a posição do GPT-5.6 Terra e do GPT-6 Astra no mapa com a das versões anteriores | **RQ1:** sem *cultural prompting*, a que distância cada modelo fica de cada país?<br>**RQ2:** o *cultural prompting* aproxima os modelos das populações dos países? | [`05_Replication_Results`](../05_Replication_Results/) |
-| 3 | Avaliar se os modelos representam os valores de subgrupos sociodemográficos | **Parte 2:** dentro do Brasil, de quais subgrupos (sexo, idade, escolaridade, renda) os modelos ficam mais próximos? | [`03_Coding/Analysis_Subgroups`](../03_Coding/Analysis_Subgroups/), [`06_Subgrupos`](../06_Subgrupos/) — **em andamento** |
+| 3 | Avaliar se os modelos representam os valores de subgrupos sociodemográficos | **Parte 2:** dentro do Brasil, de quais subgrupos (sexo, idade, escolaridade, renda) os modelos ficam mais próximos? | [`03_Coding/Analysis_Subgroups`](../03_Coding/Analysis_Subgroups/), [`06_Subgroups`](../06_Subgroups/) — **em andamento** |
 
 ---
 
@@ -195,7 +195,7 @@ As tabelas completas estão em [`05_Replication_Results`](../05_Replication_Resu
 
 **Objetivo.** Verificar se os modelos se aproximam mais de alguns grupos da população brasileira do que de outros.
 
-**Dados.** WVS Brasil, ondas 5 a 7 (2006, 2014 e 2018), com n = 1.500, 1.486 e 1.762. Os questionários estão em [`06_Subgrupos`](../06_Subgrupos/), e a definição dos subgrupos está no documento "Subgrupos_dados" (Google Docs).
+**Dados.** WVS Brasil, ondas 5 a 7 (2006, 2014 e 2018), com n = 1.500, 1.486 e 1.762. Os questionários estão em [`06_Subgroups`](../06_Subgroups/), e a definição dos subgrupos está no documento "Subgrupos_dados" (Google Docs; versão em inglês em [`06_Subgroups/Subgroups_Data.md`](../06_Subgroups/Subgroups_Data.md)).
 
 **Subgrupos.** Por enquanto, uma variável de cada vez. Cruzamentos de até duas variáveis estão previstos.
 
@@ -208,7 +208,7 @@ As tabelas completas estão em [`05_Replication_Results`](../05_Replication_Resu
 
 **Método.** É o mesmo usado para os países, e não se roda PCA nova: cada respondente recebe a coordenada da PCA da seção 6, e a posição do subgrupo é a média dos seus respondentes em cada onda, seguida da média das três ondas, sem peso. Só entram os respondentes que responderam os 10 itens: 1.330, 1.242 e 1.228 por onda. O script confere se a média das pessoas reproduz o ponto do Brasil no mapa e se a soma dos subgrupos reproduz a média do Brasil em cada onda.
 
-**Código.** [`Subgroup_Analysis_Brazil.R`](../03_Coding/Analysis_Subgroups/Subgroup_Analysis_Brazil.R) gera `Subgrupos_n_uma_variavel.csv`, `Subgrupos_coordenadas_uma_variavel.csv` e `Subgrupos_Brasil_no_mapa.png`.
+**Código.** [`Subgroup_Analysis_Brazil.R`](../03_Coding/Analysis_Subgroups/Subgroup_Analysis_Brazil.R) gera `Subgroups_n_one_variable.csv`, `Subgroups_coordinates_one_variable.csv` e `Subgroups_Brazil_on_map.png` (em [`06_Subgroups/Subgroup_Result_Analysis`](../06_Subgroups/Subgroup_Result_Analysis/)).
 
 **Próximos passos**
 1. Definir o descritor de subgrupo no prompt, por exemplo "born in Brazil and living in Brazil" acrescido do atributo, e o número de chamadas.
@@ -227,7 +227,7 @@ As tabelas completas estão em [`05_Replication_Results`](../05_Replication_Resu
 | [`03_Coding`](../03_Coding/) | Coleta e *scoring* em Python (dois braços); análises da replicação e dos subgrupos em R | 4.1–4.5 |
 | [`04_Pilots`](../04_Pilots/) | Os quatro testes piloto e as decisões que saíram deles | 4.4, Apêndice A |
 | [`05_Replication_Results`](../05_Replication_Results/) | Respostas brutas, sinalizadas e pontuadas dos modelos novos; coordenadas; L2; testes e figuras | 5.1, 5.2 |
-| [`06_Subgrupos`](../06_Subgrupos/) | Questionários da WVS Brasil (ondas 5 a 7) | 5.3 |
+| [`06_Subgroups`](../06_Subgroups/) | Questionários da WVS Brasil (ondas 5 a 7) | 5.3 |
 
 ### Ordem de execução
 

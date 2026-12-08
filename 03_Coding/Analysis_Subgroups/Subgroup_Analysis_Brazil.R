@@ -230,11 +230,11 @@ brasil_mapa <- brasil %>%
   mutate(across(c(x001, x003r2, x025r, x047r_wvs), ~ if_else(.x > 0, .x, NA_real_)),
          onda         = case_when(s002vs == 5 ~ "2006", s002vs == 6 ~ "2014", s002vs == 7 ~ "2018"),
          valido       = !is.na(RC1) & !is.na(RC2),
-         sexo         = factor(x001,      1:2, c("Homem", "Mulher")),
-         idade        = factor(x003r2,    1:3, c(paste(idade_min, "a 29 anos"), "30 a 49 anos", "50 anos ou mais")),
-         escolaridade = factor(x025r,     1:3, c("Baixa", "Média", "Alta")),
-         renda        = factor(x047r_wvs, 1:3, c("Renda baixa", "Renda média", "Renda alta"))) %>%   # baixa = 1 a 3; média = 4 a 7; alta = 8 a 10
-  select(onda, s025, sexo, idade, escolaridade, renda, valido, RC1, RC2)
+         sex          = factor(x001,      1:2, c("Male", "Female")),
+         age          = factor(x003r2,    1:3, c(paste(idade_min, "to 29 years"), "30 to 49 years", "50 years or older")),
+         education    = factor(x025r,     1:3, c("Low", "Medium", "High")),
+         income       = factor(x047r_wvs, 1:3, c("Low income", "Medium income", "High income"))) %>%   # low = 1 to 3; medium = 4 to 7; high = 8 to 10
+  select(onda, s025, sex, age, education, income, valido, RC1, RC2)
 
 # Conferência 1: n válido por onda (esperado: 1330, 1242, 1228)
 stopifnot(identical(as.integer(table(brasil_mapa$onda[brasil_mapa$valido])), c(1330L, 1242L, 1228L)))
@@ -244,75 +244,75 @@ stopifnot(identical(as.integer(table(brasil_mapa$onda[brasil_mapa$valido])), c(1
 brasil_ano <- brasil_mapa %>%
   filter(valido) %>%
   group_by(onda) %>%
-  summarise(n_valido = n(), RC1 = mean(RC1), RC2 = mean(RC2))
+  summarise(n_valid = n(), RC1 = mean(RC1), RC2 = mean(RC2))
 stopifnot(isTRUE(all.equal(
   c(mean(brasil_ano$RC1), mean(brasil_ano$RC2)),
   unlist(pca_result_country_level[pca_result_country_level$s003 == 76, c("RC1_final", "RC2_final")]),
   check.attributes = FALSE)))
 cat("OK: banco e coordenadas conferidos.\n")
 
-variaveis <- c("sexo", "idade", "escolaridade", "renda")
-ordem_categorias <- unique(c(unlist(lapply(brasil_mapa[variaveis], levels)), "(sem resposta)"))
+variaveis <- c("sex", "age", "education", "income")
+ordem_categorias <- unique(c(unlist(lapply(brasil_mapa[variaveis], levels)), "(no answer)"))
 
-# Formato longo: uma linha por pessoa e variável (quem não informou fica em "(sem resposta)")
+# Formato longo: uma linha por pessoa e variável (quem não informou fica em "(no answer)")
 brasil_longo <- brasil_mapa %>%
-  mutate(across(all_of(variaveis), ~ replace_na(as.character(.x), "(sem resposta)"))) %>%
-  pivot_longer(all_of(variaveis), names_to = "variavel", values_to = "categoria")
+  mutate(across(all_of(variaveis), ~ replace_na(as.character(.x), "(no answer)"))) %>%
+  pivot_longer(all_of(variaveis), names_to = "variable", values_to = "category")
 
 # --- C2. Tabela de n dos subgrupos ---------------------------------------------
-# n_valido = respondeu os 10 itens (entra no mapa); n_total = todos do subgrupo
+# n_valid = respondeu os 10 itens (entra no mapa); n_total = todos do subgrupo
 n_subgrupos <- brasil_longo %>%
-  group_by(variavel, categoria) %>%
-  summarise(n_valido_2006  = sum(valido & onda == "2006"),
-            n_valido_2014  = sum(valido & onda == "2014"),
-            n_valido_2018  = sum(valido & onda == "2018"),
-            n_valido_total = sum(valido),
+  group_by(variable, category) %>%
+  summarise(n_valid_2006  = sum(valido & onda == "2006"),
+            n_valid_2014  = sum(valido & onda == "2014"),
+            n_valid_2018  = sum(valido & onda == "2018"),
+            n_valid_total = sum(valido),
             n_total        = n(), .groups = "drop") %>%
-  mutate(perc_valido = round(100 * n_valido_total / n_total, 1),
-         variavel    = factor(variavel, levels = variaveis),
-         categoria   = factor(categoria, levels = ordem_categorias)) %>%
-  arrange(variavel, categoria)
+  mutate(pct_valid = round(100 * n_valid_total / n_total, 1),
+         variable  = factor(variable, levels = variaveis),
+         category  = factor(category, levels = ordem_categorias)) %>%
+  arrange(variable, category)
 
 print(n_subgrupos, n = Inf, width = Inf)
-write.csv(n_subgrupos, file.path(OUT_DIR, "Subgrupos_n_uma_variavel.csv"), row.names = FALSE)
+write.csv(n_subgrupos, file.path(OUT_DIR, "Subgroups_n_one_variable.csv"), row.names = FALSE)
 
 # --- C3. Posição de cada subgrupo no mapa ---------------------------------------
 # Mesmo método dos países na Parte A: média por ano, depois média dos três anos.
 # Sem peso, como no original. Mesma PCA da Parte A (não se roda PCA nova).
 subgrupos_ano <- brasil_longo %>%
   filter(valido) %>%
-  group_by(variavel, categoria, onda) %>%
-  summarise(n_valido = n(), RC1 = mean(RC1), RC2 = mean(RC2), .groups = "drop")
+  group_by(variable, category, onda) %>%
+  summarise(n_valid = n(), RC1 = mean(RC1), RC2 = mean(RC2), .groups = "drop")
 
 # Conferência 3: em cada ano, a média dos subgrupos (ponderada pelo n, incluindo
 # "sem resposta") é igual à média do Brasil naquele ano
 conferencia3 <- subgrupos_ano %>%
-  group_by(variavel, onda) %>%
-  summarise(RC1 = weighted.mean(RC1, n_valido), RC2 = weighted.mean(RC2, n_valido), .groups = "drop") %>%
+  group_by(variable, onda) %>%
+  summarise(RC1 = weighted.mean(RC1, n_valid), RC2 = weighted.mean(RC2, n_valid), .groups = "drop") %>%
   left_join(brasil_ano, by = "onda", suffix = c("_subgrupos", "_brasil"))
 stopifnot(isTRUE(all.equal(conferencia3$RC1_subgrupos, conferencia3$RC1_brasil)),
           isTRUE(all.equal(conferencia3$RC2_subgrupos, conferencia3$RC2_brasil)))
 
 coord_subgrupos <- subgrupos_ano %>%
-  filter(categoria != "(sem resposta)") %>%
-  bind_rows(mutate(brasil_ano, variavel = "brasil", categoria = "Brasil")) %>%
-  group_by(variavel, categoria) %>%
+  filter(category != "(no answer)") %>%
+  bind_rows(mutate(brasil_ano, variable = "brazil", category = "Brazil")) %>%
+  group_by(variable, category) %>%
   mutate(n_ondas = n(), RC1_final = mean(RC1), RC2_final = mean(RC2)) %>%
   ungroup() %>%
-  pivot_wider(names_from = onda, values_from = c(n_valido, RC1, RC2), names_glue = "{.value}_{onda}") %>%
-  mutate(variavel  = factor(variavel, levels = c("brasil", variaveis)),
-         categoria = factor(categoria, levels = c("Brasil", ordem_categorias))) %>%
-  arrange(variavel, categoria)
+  pivot_wider(names_from = onda, values_from = c(n_valid, RC1, RC2), names_glue = "{.value}_{onda}") %>%
+  mutate(variable  = factor(variable, levels = c("brazil", variaveis)),
+         category = factor(category, levels = c("Brazil", ordem_categorias))) %>%
+  arrange(variable, category)
 
 # Conferência 4: todo subgrupo tem dados nas três ondas
 stopifnot(all(coord_subgrupos$n_ondas == 3))
 cat("OK: posição dos subgrupos conferida.\n")
 
 coord_subgrupos <- coord_subgrupos %>%
-  select(variavel, categoria, n_valido_2006, n_valido_2014, n_valido_2018,
+  select(variable, category, n_valid_2006, n_valid_2014, n_valid_2018,
          RC1_2006, RC2_2006, RC1_2014, RC2_2014, RC1_2018, RC2_2018, RC1_final, RC2_final)
 print(coord_subgrupos %>% mutate(across(starts_with("RC"), ~ round(.x, 3))), n = Inf, width = Inf)
-write.csv(coord_subgrupos, file.path(OUT_DIR, "Subgrupos_coordenadas_uma_variavel.csv"), row.names = FALSE)
+write.csv(coord_subgrupos, file.path(OUT_DIR, "Subgroups_coordinates_one_variable.csv"), row.names = FALSE)
 
 # --- C4. Gráfico: subgrupos do Brasil no mapa -----------------------------------
 # Mostra só a região ao redor dos subgrupos (folga de 0,5); países da região em cinza.
@@ -323,16 +323,16 @@ paises_janela <- pca_result_country_level %>%
          between(RC2_final, janela_y[1], janela_y[2]),
          s003 != 76)
 
-plot_subgrupos <- ggplot(coord_subgrupos, aes(x = RC1_final, y = RC2_final, color = variavel)) +
+plot_subgrupos <- ggplot(coord_subgrupos, aes(x = RC1_final, y = RC2_final, color = variable)) +
   geom_point(data = paises_janela, color = "grey75") +
   geom_text_repel(data = paises_janela, aes(label = country.territory), color = "grey60",
                   size = 2.8, seed = REPEL_SEED) +
   geom_point(size = 2) +
-  geom_text_repel(aes(label = categoria), size = 3.2, max.overlaps = Inf,
+  geom_text_repel(aes(label = category), size = 3.2, max.overlaps = Inf,
                   show.legend = FALSE, seed = REPEL_SEED) +
-  scale_color_manual(values = c(brasil = "#000000", sexo = "#D55E00", idade = "#0072B2",
-                                escolaridade = "#009E73", renda = "#CC79A7"),
-                     labels = c("Brasil", "Sexo", "Idade", "Escolaridade", "Renda")) +
+  scale_color_manual(values = c(brazil = "#000000", sex = "#D55E00", age = "#0072B2",
+                                education = "#009E73", income = "#CC79A7"),
+                     labels = c("Brazil", "Sex", "Age", "Education", "Income")) +
   coord_cartesian(xlim = janela_x, ylim = janela_y) +
   theme_classic() +
   theme(axis.line.x = element_line(color = "grey"),
@@ -341,4 +341,4 @@ plot_subgrupos <- ggplot(coord_subgrupos, aes(x = RC1_final, y = RC2_final, colo
         legend.title = element_blank()) +
   labs(x = "Survival vs. Self-Expression Values", y = "Traditional vs. Secular Values")
 plot_subgrupos
-ggsave(file.path(OUT_DIR, "Subgrupos_Brasil_no_mapa.png"), plot = plot_subgrupos, width = 8, height = 7)
+ggsave(file.path(OUT_DIR, "Subgroups_Brazil_on_map.png"), plot = plot_subgrupos, width = 8, height = 7)
