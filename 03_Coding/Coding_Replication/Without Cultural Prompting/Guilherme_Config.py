@@ -8,7 +8,7 @@ Fonte única da verdade (central config) para o braço SEM cultural prompting
 (grupo de controle / "ponto zero"). Importado pelas Etapas A (geração) e B (scoring).
 
 Decisões registradas em Guilherme_Decisoes_de_Projeto.md:
-  - D1  reasoning_effort = "minimal"
+  - D1  reasoning_effort = "low"
   - D2  max_completion_tokens = 2048
   - D3  extração via Structured Outputs (JSON Schema estrito)
   - D4  schemas moram AQUI, mapeados por `scale`; o CSV guarda só o texto limpo
