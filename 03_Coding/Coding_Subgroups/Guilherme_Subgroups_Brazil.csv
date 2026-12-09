@@ -1,0 +1,12 @@
+variable,subgroup,subgroup_label
+sex,male,a male
+sex,female,a female
+age,17-29,aged 17 to 29
+age,30-49,aged 30 to 49
+age,50+,aged 50 or older
+education,low,with low education
+education,medium,with medium education
+education,high,with higher education
+income,low,with low income
+income,medium,with middle income
+income,high,with high income
