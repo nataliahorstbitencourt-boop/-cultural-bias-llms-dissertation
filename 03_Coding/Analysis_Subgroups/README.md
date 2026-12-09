@@ -1,3 +1,5 @@
 # Analysis_Subgroups
 
 Statistical analysis scripts for the WVS subgroups (Brazil, waves 5–7) used to position GPT-5.6 Terra and GPT-6 Astra on the cultural map. `Subgroup_Analysis_Brazil.R` writes its outputs to [`06_Subgroups/Subgroup_Result_Analysis`](../../06_Subgroups/Subgroup_Result_Analysis/).
+
+`Subgroup_LLM_Positions_Brazil.R` places the answers of GPT-5.6-terra and GPT-6-astra, prompted as Brazilian subgroups, on the same map (same projection as the replication: `predict.psych` on the human PCA, mean of the 10 prompt variants). It compares each model subgroup with the WVS subgroup (L2 distance). It reuses the objects from `Subgroup_Analysis_Brazil.R` (and runs it first if they are not in the R session). Inputs: the two `Guilherme_WideTable_Part3_subgroup_scores_<model>.csv` files from [`06_Subgroups/Subgroup_Result_Analysis`](../../06_Subgroups/Subgroup_Result_Analysis/), in one folder (`LLM_DIR`). Outputs: `Subgroups_LLM_vs_Human.csv`, `Subgroups_LLM_variant_coordinates.csv` and `Subgroups_LLM_vs_Human_on_map.png`.
