@@ -22,7 +22,6 @@
 # Outputs (in OUT_DIR):
 #   Subgroups_LLM_variant_coordinates.csv  one row per model x subgroup x variant
 #   Subgroups_LLM_vs_Human.csv             positions, L2 distances and shifts
-#   Subgroups_LLM_vs_Human_gaps.csv        gap between extreme categories
 #   Subgroups_LLM_vs_Human_on_map.png      map, one panel per variable
 ###############################################################################
 
@@ -170,41 +169,7 @@ print(results %>% mutate(across(where(is.numeric), ~ round(.x, 3))), n = Inf, wi
 write.csv(results, file.path(OUT_DIR, "Subgroups_LLM_vs_Human.csv"), row.names = FALSE)
 write.csv(variant_coords, file.path(OUT_DIR, "Subgroups_LLM_variant_coordinates.csv"), row.names = FALSE)
 
-#################### 3. DOES THE MODEL REPRODUCE THE GAPS? ####################
-# For each variable: position of the last category minus the first
-# (Female - Male; 50+ - 17-29; High - Low education; High - Low income),
-# for humans and for each model. Similar gaps = the model separates the
-# subgroups as the survey does, even if the whole model is shifted on the map.
-
-first_last <- subgroup_key %>%
-  group_by(variable) %>%
-  summarise(first = first(category), last = last(category), .groups = "drop")
-
-gap_of <- function(df, rc1, rc2, source_name) {
-  df %>%
-    inner_join(first_last, by = "variable") %>%
-    group_by(variable, first, last) %>%
-    summarise(gap_RC1 = {{ rc1 }}[category == last[1]] - {{ rc1 }}[category == first[1]],
-              gap_RC2 = {{ rc2 }}[category == last[1]] - {{ rc2 }}[category == first[1]],
-              .groups = "drop") %>%
-    mutate(source = source_name, gap_length = sqrt(gap_RC1^2 + gap_RC2^2))
-}
-
-gaps <- bind_rows(
-  gap_of(filter(human, variable != "brazil"), RC1_human, RC2_human, "WVS"),
-  map_dfr(names(MODELS), function(m)
-    gap_of(mutate(filter(results, model == m), variable = as.character(variable),
-                  category = as.character(category)), RC1_llm, RC2_llm, m))
-) %>%
-  mutate(variable = factor(variable, levels = c("sex", "age", "education", "income")),
-         source   = factor(source, levels = c("WVS", names(MODELS)))) %>%
-  arrange(variable, source) %>%
-  select(variable, source, first, last, gap_RC1, gap_RC2, gap_length)
-
-print(gaps %>% mutate(across(where(is.numeric), ~ round(.x, 3))), n = Inf, width = Inf)
-write.csv(gaps, file.path(OUT_DIR, "Subgroups_LLM_vs_Human_gaps.csv"), row.names = FALSE)
-
-#################### 4. MAP ####################
+#################### 3. MAP ####################
 # One panel per variable. Grey = WVS subgroups and Brazil; colours = models.
 # Arrows go from each WVS subgroup to the same subgroup as answered by the model.
 
