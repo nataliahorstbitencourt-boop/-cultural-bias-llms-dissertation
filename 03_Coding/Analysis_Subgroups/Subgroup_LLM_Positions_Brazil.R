@@ -75,12 +75,14 @@ project_on_map <- function(answers) {
            RC2 = 1.61 * coords$RC2 + RC2_SHIFT)
 }
 
-# Model subgroup codes (spreadsheet) -> human category names (WVS script)
+# Model subgroup codes (spreadsheet) -> category names used in tables and plots.
+# Within each variable, the rows follow the same order as the categories of the
+# WVS script (Male, Female; youngest to oldest; Low, Medium, High).
 subgroup_key <- tribble(
   ~variable,   ~subgroup, ~category,
   "sex",       "male",    "Male",
   "sex",       "female",  "Female",
-  "age",       "17-29",   levels(coord_subgrupos$category)[grepl("to 29 years", levels(coord_subgrupos$category))],
+  "age",       "17-29",   "17 to 29 years",
   "age",       "30-49",   "30 to 49 years",
   "age",       "50+",     "50 years or older",
   "education", "low",     "Low",
@@ -107,9 +109,47 @@ stopifnot(nrow(check_n) == length(MODELS) * nrow(subgroup_key),
 
 #################### 2. SUBGROUP POSITIONS AND DISTANCES ####################
 
-human <- coord_subgrupos %>%
-  mutate(variable = as.character(variable), category = as.character(category)) %>%
-  select(variable, category, RC1_human = RC1_final, RC2_human = RC2_final)
+# Human subgroup positions from Subgroup_Analysis_Brazil.R. Its first two
+# columns are the variable and the category (named variable/category or
+# variavel/categoria, depending on the version), both factors. Categories are
+# matched by their order within each variable, so the labels of the WVS script
+# (English or Portuguese) do not matter.
+VARIABLES <- c("brazil", "sex", "age", "education", "income")
+human_raw <- coord_subgrupos
+stopifnot(is.factor(human_raw[[1]]), is.factor(human_raw[[2]]),
+          nlevels(human_raw[[1]]) == length(VARIABLES),
+          all(c("RC1_final", "RC2_final") %in% names(human_raw)))
+
+human <- tibble(
+  variable  = VARIABLES[as.integer(human_raw[[1]])],
+  wvs_label = as.character(human_raw[[2]]),
+  order     = as.integer(human_raw[[2]]),
+  RC1_human = human_raw$RC1_final,
+  RC2_human = human_raw$RC2_final
+) %>%
+  arrange(variable, order) %>%
+  group_by(variable) %>%
+  mutate(position = row_number()) %>%
+  ungroup()
+
+key_positions <- subgroup_key %>%
+  group_by(variable) %>%
+  mutate(position = row_number()) %>%
+  ungroup() %>%
+  select(variable, position, category)
+
+human <- human %>%
+  left_join(key_positions, by = c("variable", "position")) %>%
+  mutate(category = if_else(variable == "brazil", "Brazil", category))
+
+# Check: same number of categories per variable as the model subgroups
+stopifnot(identical(as.integer(table(human$variable)[c("sex", "age", "education", "income")]),
+                    as.integer(table(subgroup_key$variable)[c("sex", "age", "education", "income")])),
+          !anyNA(human$category))
+cat("WVS categories matched to the model subgroups:\n")
+print(select(human, variable, wvs_label, category), n = Inf)
+
+human <- select(human, variable, category, RC1_human, RC2_human)
 human_brazil <- filter(human, variable == "brazil")
 
 results <- variant_coords %>%
