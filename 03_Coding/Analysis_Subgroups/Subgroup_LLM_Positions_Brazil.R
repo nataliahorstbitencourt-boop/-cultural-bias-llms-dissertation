@@ -11,8 +11,6 @@
 #      (1.81 * RC1 + RC1_SHIFT; 1.61 * RC2 + RC2_SHIFT).
 #   2. A subgroup's position = mean of its 10 prompt variants.
 #   3. Distance to humans = L2 distance to the WVS subgroup position.
-#   Reference point for each model: Brazil with cultural prompting (Part 2),
-#   i.e. the same prompt with no subgroup.
 #
 # This script uses objects created by Subgroup_Analysis_Brazil.R (PCA, human
 # subgroup coordinates, OUT_DIR, rescaling constants). If you have already run
@@ -21,28 +19,20 @@
 #
 # Outputs (in OUT_DIR):
 #   Subgroups_LLM_variant_coordinates.csv  one row per model x subgroup x variant
-#   Subgroups_LLM_vs_Human.csv             positions, L2 distances and shifts
+#   Subgroups_LLM_vs_Human.csv             positions and L2 distances
 #   Subgroups_LLM_vs_Human_on_map.png      map, one panel per variable
 ###############################################################################
 
 #################### SETTINGS ####################
 
-# <<< SET: folder with the four model files:
+# <<< SET: folder with the two model files:
 #   Guilherme_WideTable_Part3_subgroup_scores_gpt-5.6-terra.csv
 #   Guilherme_WideTable_Part3_subgroup_scores_gpt-6-astra.csv
-#   WideTable_Part2_all_countries_scores_gpt-5.6-terra.csv   (05_Replication_Results/cultural_prompting)
-#   WideTable_Part2_all_countries_scores_gpt-6-astra.csv     (05_Replication_Results/cultural_prompting)
 LLM_DIR <- "/Users/nataliahorst/Desktop/Dissertação_oficial/Dissertação no R/Subgrupos/Subgrupos LLMs"
 
 # Model name shown in tables and plots = file suffix
 MODELS <- c("GPT-5.6-terra" = "gpt-5.6-terra",
             "GPT-6-astra"   = "gpt-6-astra")
-
-# Brazil L2 distance (model with cultural prompting vs. WVS) in the replication
-# (RQ2_CP_Responses_L2_Results.csv, columns l2_a_gpt5.6terra / l2_a_gpt6astra).
-# Used only to check that the projection reproduces the replication.
-EXPECTED_BRAZIL_L2 <- c("GPT-5.6-terra" = 1.25657841403033,
-                        "GPT-6-astra"   = 1.50085917807635)
 
 #################### 0. OBJECTS FROM THE HUMAN SUBGROUP SCRIPT ####################
 
@@ -67,8 +57,7 @@ library(psych)
 ITEMS <- c("a008", "a165", "e018", "e025", "f063", "f118", "f120", "g006", "y002", "y003")
 stopifnot(identical(names(joint_data_for_fa)[5:14], ITEMS))
 
-files_needed <- c(sprintf("Guilherme_WideTable_Part3_subgroup_scores_%s.csv", MODELS),
-                  sprintf("WideTable_Part2_all_countries_scores_%s.csv", MODELS))
+files_needed <- sprintf("Guilherme_WideTable_Part3_subgroup_scores_%s.csv", MODELS)
 files_missing <- files_needed[!file.exists(file.path(LLM_DIR, files_needed))]
 if (length(files_missing) > 0) stop("Files not found in LLM_DIR:\n  ", paste(files_missing, collapse = "\n  "))
 
@@ -116,35 +105,12 @@ stopifnot(nrow(check_n) == length(MODELS) * nrow(subgroup_key),
           all(check_n$n == 10),
           !anyNA(variant_coords$category))
 
-# Reference: Brazil with cultural prompting (Part 2), mean of the 10 variants
-brazil_llm <- map_dfr(names(MODELS), function(model_name) {
-  file <- file.path(LLM_DIR, sprintf("WideTable_Part2_all_countries_scores_%s.csv", MODELS[[model_name]]))
-  read.csv(file, check.names = FALSE) %>%
-    filter(country == "Brazil") %>%
-    project_on_map() %>%
-    summarise(n_variants = n(), RC1_brazil_llm = mean(RC1), RC2_brazil_llm = mean(RC2)) %>%
-    mutate(model = model_name, .before = 1)
-})
-stopifnot(all(brazil_llm$n_variants == 10))
-
 #################### 2. SUBGROUP POSITIONS AND DISTANCES ####################
 
 human <- coord_subgrupos %>%
   mutate(variable = as.character(variable), category = as.character(category)) %>%
   select(variable, category, RC1_human = RC1_final, RC2_human = RC2_final)
 human_brazil <- filter(human, variable == "brazil")
-
-# Check: the projection reproduces the Brazil L2 distance of the replication
-brazil_check <- brazil_llm %>%
-  mutate(l2_brazil = sqrt((RC1_brazil_llm - human_brazil$RC1_human)^2 +
-                          (RC2_brazil_llm - human_brazil$RC2_human)^2),
-         expected  = EXPECTED_BRAZIL_L2[model])
-print(brazil_check)
-if (!isTRUE(all.equal(brazil_check$l2_brazil, unname(brazil_check$expected), tolerance = 1e-6))) {
-  warning("Brazil L2 distance differs from the replication. Check RC1_SHIFT/RC2_SHIFT and the Part 2 files.")
-} else {
-  cat("OK: Brazil L2 distance matches the replication.\n")
-}
 
 results <- variant_coords %>%
   group_by(model, variable, subgroup, category) %>%
@@ -153,13 +119,9 @@ results <- variant_coords %>%
             variant_spread = mean(sqrt((RC1 - mean(RC1))^2 + (RC2 - mean(RC2))^2)),
             .groups = "drop") %>%
   left_join(human, by = c("variable", "category")) %>%
-  left_join(select(brazil_llm, -n_variants), by = "model") %>%
   mutate(
-    # distance between model subgroup and human subgroup
+    # distance between model subgroup and WVS subgroup
     l2_llm_vs_human = sqrt((RC1_llm - RC1_human)^2 + (RC2_llm - RC2_human)^2),
-    # how far the subgroup is from Brazil as a whole, for humans and for the model
-    shift_human = sqrt((RC1_human - human_brazil$RC1_human)^2 + (RC2_human - human_brazil$RC2_human)^2),
-    shift_llm   = sqrt((RC1_llm - RC1_brazil_llm)^2 + (RC2_llm - RC2_brazil_llm)^2),
     variable    = factor(variable, levels = c("sex", "age", "education", "income")),
     category    = factor(category, levels = subgroup_key$category)
   ) %>%
@@ -170,7 +132,7 @@ write.csv(results, file.path(OUT_DIR, "Subgroups_LLM_vs_Human.csv"), row.names =
 write.csv(variant_coords, file.path(OUT_DIR, "Subgroups_LLM_variant_coordinates.csv"), row.names = FALSE)
 
 #################### 3. MAP ####################
-# One panel per variable. Grey = WVS subgroups and Brazil; colours = models.
+# One panel per variable. Grey = WVS subgroups and Brazil (x); colours = models.
 # Arrows go from each WVS subgroup to the same subgroup as answered by the model.
 
 plot_data <- bind_rows(
@@ -189,11 +151,7 @@ arrows <- results %>%
                            labels = c("Sex", "Age", "Education", "Income")),
          source   = factor(model, levels = c("WVS", names(MODELS))))
 
-brazil_points <- bind_rows(
-  tibble(source = "WVS", RC1 = human_brazil$RC1_human, RC2 = human_brazil$RC2_human),
-  transmute(brazil_llm, source = model, RC1 = RC1_brazil_llm, RC2 = RC2_brazil_llm)
-) %>%
-  mutate(source = factor(source, levels = c("WVS", names(MODELS))))
+brazil_point <- tibble(RC1 = human_brazil$RC1_human, RC2 = human_brazil$RC2_human)
 
 source_colours <- c("WVS" = "grey40", "GPT-5.6-terra" = "#0072B2", "GPT-6-astra" = "#D55E00")
 
@@ -202,7 +160,8 @@ plot_llm <- ggplot(plot_data, aes(x = RC1, y = RC2, color = source)) +
                aes(x = RC1_human, y = RC2_human, xend = RC1_llm, yend = RC2_llm, color = source),
                alpha = 0.35, linewidth = 0.4, arrow = arrow(length = unit(0.12, "cm")),
                show.legend = FALSE) +
-  geom_point(data = brazil_points, shape = 4, size = 3, stroke = 1, show.legend = FALSE) +
+  geom_point(data = brazil_point, aes(x = RC1, y = RC2), inherit.aes = FALSE,
+             shape = 4, size = 3, stroke = 1, color = "grey40") +
   geom_point(size = 2) +
   geom_text_repel(aes(label = category), size = 2.6, max.overlaps = Inf,
                   show.legend = FALSE, seed = REPEL_SEED) +
@@ -214,7 +173,7 @@ plot_llm <- ggplot(plot_data, aes(x = RC1, y = RC2, color = source)) +
         legend.position = "top",
         legend.title = element_blank()) +
   labs(x = "Survival vs. Self-Expression Values", y = "Traditional vs. Secular Values",
-       caption = "x = Brazil (WVS) and Brazil with cultural prompting (models)")
+       caption = "x = Brazil (WVS)")
 plot_llm
 ggsave(file.path(OUT_DIR, "Subgroups_LLM_vs_Human_on_map.png"), plot = plot_llm, width = 10, height = 8)
 
