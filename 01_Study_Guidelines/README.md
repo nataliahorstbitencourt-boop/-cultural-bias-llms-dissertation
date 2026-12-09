@@ -208,7 +208,7 @@ As tabelas completas estão em [`05_Replication_Results`](../05_Replication_Resu
 
 **Método.** É o mesmo usado para os países, e não se roda PCA nova: cada respondente recebe a coordenada da PCA da seção 6, e a posição do subgrupo é a média dos seus respondentes em cada onda, seguida da média das três ondas, sem peso. Só entram os respondentes que responderam os 10 itens: 1.330, 1.242 e 1.228 por onda. O script confere se a média das pessoas reproduz o ponto do Brasil no mapa e se a soma dos subgrupos reproduz a média do Brasil em cada onda.
 
-**Código.** [`Subgroup_Analysis_Brazil.R`](../03_Coding/Analysis_Subgroups/Subgroup_Analysis_Brazil.R) gera `Subgroups_n_one_variable.csv`, `Subgroups_coordinates_one_variable.csv` e `Subgroups_Brazil_on_map.png` (em [`06_Subgroups/Subgroup_Result_Analysis`](../06_Subgroups/Subgroup_Result_Analysis/)).
+**Código.** [`Subgroup_Analysis_Brazil.R`](../03_Coding/Analysis_Subgroups/Subgroup_Analysis_Brazil.R) gera `Subgroups_n_one_variable.csv`, `Subgroups_coordinates_one_variable.csv` e `Subgroups_Brazil_on_map.png` (em [`06_Subgroups/Subgroup_Results`](../06_Subgroups/Subgroup_Results/)).
 
 **Próximos passos**
 1. Definir o descritor de subgrupo no prompt, por exemplo "born in Brazil and living in Brazil" acrescido do atributo, e o número de chamadas.
