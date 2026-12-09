@@ -28,7 +28,7 @@
 # <<< SET: folder with the two model files:
 #   Guilherme_WideTable_Part3_subgroup_scores_gpt-5.6-terra.csv
 #   Guilherme_WideTable_Part3_subgroup_scores_gpt-6-astra.csv
-LLM_DIR <- "/Users/nataliahorst/Desktop/Dissertação_oficial/Dissertação no R/Subgrupos/Subgrupos LLMs"
+LLM_DIR <- "/Users/nataliahorst/Desktop/Dissertação_oficial/Dissertação no R/Subgrupos/Subgrupos LLMs/Subgroups_Results"
 
 # Model name shown in tables and plots = file suffix
 MODELS <- c("GPT-5.6-terra" = "gpt-5.6-terra",
