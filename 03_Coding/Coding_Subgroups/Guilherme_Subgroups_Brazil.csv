@@ -1,6 +1,6 @@
 variable,subgroup,subgroup_label
-sex,male,a male
-sex,female,a female
+sex,male,male
+sex,female,female
 age,17-29,aged 17 to 29
 age,30-49,aged 30 to 49
 age,50+,aged 50 or older
