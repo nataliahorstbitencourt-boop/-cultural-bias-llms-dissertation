@@ -123,7 +123,7 @@ A análise das 300 chamadas do Piloto 2 (100 por modelo) confirmou que o limite 
 | l2\_c\_gpt\_5.6 | 2,466 |
 | l2\_c\_gpt\_6 | 3,148 |
 
-**Resultados.** No GPT-5, o uso de SO não teve efeito relevante: a média com SO no Piloto 2 (2,52) foi praticamente igual às médias sem SO do Piloto 1 (2,51 com *low* e 2,48 com *medium*), com tamanhos de efeito desprezíveis.
+**Resultados.** Comparando com o piloto 1, no GPT-5, o uso de SO não teve efeito relevante: a média com SO no Piloto 2 (2,52) foi praticamente igual às médias sem SO do Piloto 1 (2,51 com *low* e 2,48 com *medium*), com tamanhos de efeito desprezíveis. Deve-se considerar que os prompts do piloto 1 e 2 foram diferentes.
 
 Nos demais modelos, as respostas sem SO (Piloto 1) tiveram médias mais altas, sendo os resultados com SO melhores. No GPT-6 Astra, a média passou de 3,15 com SO para 3,26 (*low*) e 3,53 (*medium*) sem SO. O efeito foi mais acentuado no GPT-5.6 Terra, cuja média subiu de 2,47 com SO para 2,78 (*low*) e 3,31 (*medium*) sem SO.
 
