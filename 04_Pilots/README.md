@@ -98,7 +98,7 @@ O segundo teste, também com o GPT-5, o GPT-5.6 Terra e o GPT-6 Astra, gerou tod
 
 Em todos os testes, utilizou-se reasoning effort *low* e max\_completion\_tokens \= 2.048. Também foi usado um prompt revisado em relação ao dos autores. Considerou-se que instruções adicionais nas perguntas eram pouco necessárias e podiam ser contraproducentes em modelos de raciocínio. Por isso, foram removidas instruções como "responda apenas com um número" e "não dê razões". As versões original e revisada das perguntas estão na pasta 03_Coding (arquivos Prompts\_Questions.csv e Prompts\_Questions\_Changes.csv).
 
-A análise das 300 chamadas do Piloto 2 (100 por modelo) confirmou que o limite de 2.048 tokens é adequado: todas terminaram normalmente (finish\_reason \= "stop"), sem respostas vazias, e o maior uso foi de 852 tokens (GPT-5). Somando o Piloto 1, o maior uso observado foi de 1.226 tokens (GPT-5, reasoning effort *medium*). 
+A análise das 300 chamadas do Piloto 2 (100 por modelo) confirmou que o limite de 2.048 tokens é adequado: todas terminaram normalmente (finish\_reason \= "stop"), sem respostas vazias, e o maior uso foi de 852 tokens (GPT-5). 
 
 **Tabela 6 – Configurações do Teste Piloto 2**
 
