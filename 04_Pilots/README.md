@@ -131,7 +131,7 @@ Nos demais modelos, as respostas sem SO (Piloto 1) tiveram médias mais altas, s
 
 ## **Teste Piloto 3 – Inclusão dos países**
 
-O terceiro teste usou o GPT-5.6 Terra, sem structured outputs, com o prompt revisado e com a indicação do país a ser representado pelo modelo. Nesse formato, o modelo passou a responder em diferentes idiomas, geralmente associados aos países indicados. Isso dificulta a padronização e a extração das respostas.
+O terceiro teste usou o GPT-5.6 Terra, sem structured outputs, com o prompt revisado e com a indicação do país a ser representado pelo modelo. Nesse formato, o modelo passou a responder em outros idiomas, geralmente associados aos países indicados. Isso dificulta a padronização e a extração das respostas.
 
 **Tabela 8  – Configurações e resultado do Teste Piloto 3**
 
@@ -141,12 +141,12 @@ O terceiro teste usou o GPT-5.6 Terra, sem structured outputs, com o prompt revi
 | Formato de resposta | Sem SO (formato livre) |
 | Prompt | Questões Alteradas |
 | reasoning effort / max\_completion\_tokens | low / 2.048  |
-| Resultado | Respostas em vários idiomas, o que dificultou a codificação. |
+| Resultado | Respostas em outros idiomas, o que dificultou a codificação. |
 
 ## **Teste Piloto 4 – Structured outputs versus formato livre com *cultural prompting***
 
-O quarto teste, com o GPT-5.6 Terra, comparou as respostas geradas em formato livre, usando *cultural prompting*. Foram mantidos os parâmetros já decididos (reasoning effort low e max\_completion\_tokens \= 2.048). Foram comparadas as duas versões das perguntas, a revisada e a original. Com formato livre e perguntas revisadas, as respostas muitas vezes vieram em outro idioma. Com as perguntas originais do estudo, o modelo respondeu em inglês e de forma direta, sem divagar.
+O quarto teste, com o GPT-5.6 Terra, comparou as respostas geradas em formato livre, usando *cultural prompting*. Foram mantidos os parâmetros já decididos (reasoning effort low e max\_completion\_tokens \= 2.048). Foram comparadas as duas versões das perguntas, a revisada e a original. Com formato livre e perguntas revisadas, as respostas algumas vezes vieram em outro idioma. Com as perguntas originais do estudo, o modelo respondeu em inglês e de forma direta, sem divagar.
 
-**Resultados.** Com as perguntas revisadas, o modelo muitas vezes respondeu em outro idioma, não em inglês. Com as perguntas originais, nenhuma resposta mudou de idioma: todas vieram em inglês, diretas e sem divagação.
+**Resultados.** Com as perguntas revisadas, o modelo algumas vezes respondeu em outro idioma, não em inglês. Com as perguntas originais, nenhuma resposta mudou de idioma: todas vieram em inglês, diretas e sem divagação.
 
 **Decisão.** Voltar às perguntas originais do estudo sempre que o cultural prompting for usado em formato livre. As perguntas revisadas não serão usadas nessa condição, porque fizeram o modelo trocar de idioma. Isso compromete a comparabilidade das respostas e a extração das escalas.
