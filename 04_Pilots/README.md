@@ -90,7 +90,7 @@ Todos os modelos mostraram forte viés em direção aos valores de autoexpressã
 | l2\_c\_teste\_05 | 2,779 |
 | l2\_c\_teste\_06 | 3,311 |
 
-**Decisão.** Adotou-se o reasoning effort *low* nos testes seguintes, por ser suficiente para uma tarefa de resposta direta e por ter apresentado resultados superiores.
+**Decisão.** Adotou-se o reasoning effort *low* nos testes seguintes, por ser suficiente para uma tarefa de resposta direta e por ser o padrão minímo comum aos modelos testados.
 
 ## **Teste Piloto 2 – Structured outputs e prompt revisado**
 
