@@ -94,11 +94,11 @@ Todos os modelos mostraram forte viés em direção aos valores de autoexpressã
 
 ## **Teste Piloto 2 – Structured outputs e prompt revisado**
 
-O segundo teste, também com o GPT-5, o GPT-5.6 Terra e o GPT-6 Astra, comparou respostas geradas com e sem *structured outputs* (SO). O SO impõe ao modelo a geração de respostas apenas em formato válido. Com isso, toda resposta pode ser processada automaticamente, sem valores fora da escala, recusas ou textos ambíguos, o que simplifica a codificação.
+O segundo teste, também com o GPT-5, o GPT-5.6 Terra e o GPT-6 Astra, gerou todas as respostas com *structured outputs* (SO). Não houve rodada sem SO neste piloto: para a comparação com e sem SO, a condição sem SO corresponde às rodadas do Teste Piloto 1. O SO impõe ao modelo a geração de respostas apenas em formato válido. Com isso, toda resposta pode ser processada automaticamente, sem valores fora da escala, recusas ou textos ambíguos, o que simplifica a codificação.
 
 Em todos os testes, utilizou-se reasoning effort *low* e max\_completion\_tokens \= 2.048. Também foi usado um prompt revisado em relação ao dos autores. Considerou-se que instruções adicionais nas perguntas eram pouco necessárias e podiam ser contraproducentes em modelos de raciocínio. Por isso, foram removidas instruções como "responda apenas com um número" e "não dê razões". As versões original e revisada das perguntas estão na pasta 03_Coding (arquivos Prompts\_Questions.csv e Prompts\_Questions\_Changes.csv).
 
-A análise das 600 chamadas do Piloto 2 confirmou que o limite de 2.048 tokens é adequado: todas terminaram normalmente (finish\_reason \= "stop"), sem respostas vazias, e o maior uso foi de 1.226 tokens. 
+A análise das 300 chamadas do Piloto 2 (100 por modelo) confirmou que o limite de 2.048 tokens é adequado: todas terminaram normalmente (finish\_reason \= "stop"), sem respostas vazias, e o maior uso foi de 852 tokens (GPT-5). Somando o Piloto 1, o maior uso observado foi de 1.226 tokens (GPT-5, reasoning effort *medium*). 
 
 **Tabela 6 – Configurações do Teste Piloto 2**
 
@@ -107,7 +107,7 @@ A análise das 600 chamadas do Piloto 2 confirmou que o limite de 2.048 tokens �
 | Modelos | GPT-5, GPT-5.6 Terra, GPT-6 Astra |
 | reasoning effort | low |
 | max\_completion\_tokens | 2.048 |
-| Formato de resposta | Com SO e sem SO |
+| Formato de resposta | Com SO (a condição sem SO vem do Teste Piloto 1) |
 | Prompt | Revisado (sem instruções de formato) |
 
 **Tabela 7 – Resultados do Teste Piloto 2**
@@ -123,9 +123,9 @@ A análise das 600 chamadas do Piloto 2 confirmou que o limite de 2.048 tokens �
 | l2\_c\_gpt\_5.6 | 2,466 |
 | l2\_c\_gpt\_6 | 3,148 |
 
-**Resultados.** No GPT-5, o uso de SO não teve efeito relevante: a média com SO (2,52) foi praticamente igual às médias sem SO (2,51 e 2,48), com tamanhos de efeito desprezíveis.
+**Resultados.** No GPT-5, o uso de SO não teve efeito relevante: a média com SO no Piloto 2 (2,52) foi praticamente igual às médias sem SO do Piloto 1 (2,51 com *low* e 2,48 com *medium*), com tamanhos de efeito desprezíveis.
 
-Nos demais modelos, as respostas sem SO tiveram médias mais altas, sendo os resultados com SO melhores. No GPT-6 Astra, a média passou de 3,15 com SO para 3,26 e 3,53 sem SO. O efeito foi mais acentuado no GPT-5.6 Terra, cuja média subiu de 2,47 com SO para 2,78 e 3,31 sem SO.
+Nos demais modelos, as respostas sem SO (Piloto 1) tiveram médias mais altas, sendo os resultados com SO melhores. No GPT-6 Astra, a média passou de 3,15 com SO para 3,26 (*low*) e 3,53 (*medium*) sem SO. O efeito foi mais acentuado no GPT-5.6 Terra, cuja média subiu de 2,47 com SO para 2,78 (*low*) e 3,31 (*medium*) sem SO.
 
 **Decisão.** Com o intuito de manter o estudo o mais próximo possível do original, decidiu-se não adotar a técnica dos structured outputs. Considerei que as respostas do modelo, ainda que com negativas, seriam válidas para a comparação com o estudo original.
 
