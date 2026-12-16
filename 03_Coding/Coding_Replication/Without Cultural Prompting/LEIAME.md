@@ -22,18 +22,18 @@ O trabalho acontece em duas etapas:
 ## 2. Arquivos que compõem o pacote
 
 **Código e configuração (precisa enviar todos):**
-- `Guilherme_Config.py` — configurações centrais (qual modelo usar, etc.)
-- `Guilherme_Part1_Generation.py` — Etapa A (geração)
-- `Guilherme_Part1_Scoring.py` — Etapa B (pontuação)
+- `Config.py` — configurações centrais (qual modelo usar, etc.)
+- `Part1_Generation.py` — Etapa A (geração)
+- `Part1_Scoring.py` — Etapa B (pontuação)
 - `requirements.txt` — lista das bibliotecas a instalar
 
 **Dados de entrada (precisa enviar todos):**
-- `Guilherme_Prompts_Questions.csv` — as 10 perguntas
+- `Prompts_Questions.csv` — as 10 perguntas
 - `Prompts_Respondent_Descriptors_General.csv` — as 10 personas ("ser humano médio" etc.)
 
 **Documentação (recomendado enviar):**
-- `Guilherme_Decisoes_de_Projeto.md` — registro das decisões metodológicas
-- `Guilherme_LEIAME.md` — este guia
+- `Decisoes_de_Projeto.md` — registro das decisões metodológicas
+- `LEIAME.md` — este guia
 
 > **Importante:** mantenha todos esses arquivos **na mesma pasta**.
 
@@ -105,7 +105,7 @@ $env:OPENAI_API_KEY="cole-a-sua-chave-aqui"
 
 **Etapa A — gerar as respostas (consome créditos):**
 ```
-python Guilherme_Part1_Generation.py
+python Part1_Generation.py
 ```
 Vai aparecer o progresso (`[1/100] ...`) e, ao final, o custo real gasto.
 Se cair a internet no meio, é só rodar o mesmo comando de novo: ele **continua
@@ -113,7 +113,7 @@ de onde parou**.
 
 **Etapa B — pontuar (custo zero):**
 ```
-python Guilherme_Part1_Scoring.py
+python Part1_Scoring.py
 ```
 
 ---
@@ -130,7 +130,7 @@ Na mesma pasta, com o nome do modelo embutido:
 
 ## 8. Trocar de modelo de IA
 
-Para testar outro modelo, abra o `Guilherme_Config.py` num editor de texto e
+Para testar outro modelo, abra o `Config.py` num editor de texto e
 mude **apenas** a linha:
 ```
 MODEL = "gpt-5-2025-08-07"

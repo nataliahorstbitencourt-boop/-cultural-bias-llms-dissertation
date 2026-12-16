@@ -10,7 +10,7 @@ braços anteriores (mesmas 10 perguntas/escalas e índices WVS — definições 
 a diferença é a "camada de subgrupo": em vez de varrer países, varre 11 subgrupos
 sociodemográficos brasileiros (sexo, faixa etária, educação e renda).
 
-Decisões herdadas (ver without_cultural_prompting/Guilherme_Decisoes_de_Projeto.md):
+Decisões herdadas (ver without_cultural_prompting/Decisoes_de_Projeto.md):
   - D1  reasoning_effort = "low"
   - D2  max_completion_tokens = 2048
   - D3/D4  schemas moram aqui, mapeados por `scale`

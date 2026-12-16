@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Guilherme_Part2_Generation.py  —  ETAPA A (geração, braço CULTURAL)
+Part2_Generation.py  —  ETAPA A (geração, braço CULTURAL)
 ===================================================================
 
 Único script que chama a API no braço cultural. Varre os países de Países.csv e,
@@ -27,8 +27,8 @@ Saídas (mesma pasta):
 
 Pré-requisitos:
   - OPENAI_API_KEY definida
-  - Guilherme_Prompts_Questions.csv,
-    Guilherme_Prompts_Respondent_Descriptors_Cultural.csv e Países.csv na mesma pasta
+  - Prompts_Questions.csv,
+    Prompts_Respondent_Descriptors_Cultural.csv e Países.csv na mesma pasta
 """
 
 import csv
@@ -45,7 +45,7 @@ from datetime import datetime, timezone
 import pandas as pd
 from openai import OpenAI
 
-import Guilherme_Config as cfg
+import Config as cfg
 
 try:
     from openai import (
@@ -78,9 +78,9 @@ try:
 except NameError:
     BASE_DIR = os.getcwd()
 
-QUESTIONS_CSV = os.path.join(BASE_DIR, "Guilherme_Prompts_Questions.csv")
+QUESTIONS_CSV = os.path.join(BASE_DIR, "Prompts_Questions.csv")
 DESCRIPTORS_CSV = os.path.join(
-    BASE_DIR, "Guilherme_Prompts_Respondent_Descriptors_Cultural.csv")
+    BASE_DIR, "Prompts_Respondent_Descriptors_Cultural.csv")
 PAISES_CSV = os.path.join(BASE_DIR, cfg.PAISES_CSV)
 
 MODEL_SLUG = re.sub(r"[^A-Za-z0-9._-]", "-", cfg.MODEL)
@@ -527,7 +527,7 @@ def main():
                   f"(input ${p['input']}/1M, output ${p['output']}/1M)")
 
     print(f"\nConcluído. Dados crus em:\n  {RAW_CSV}\n  {JSONL}")
-    print("Rode Guilherme_Part2_Scoring.py para gerar os scores e a wide table.")
+    print("Rode Part2_Scoring.py para gerar os scores e a wide table.")
 
 
 if __name__ == "__main__":

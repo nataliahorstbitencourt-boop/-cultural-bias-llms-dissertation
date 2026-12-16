@@ -44,7 +44,7 @@ Os materiais originais estão em [`02_Original_Article`](../02_Original_Article/
 
 ## 3. Instrumento: as 10 perguntas do mapa
 
-As perguntas são as de Tao et al., em inglês e sem alterações (dissertação, seção 4.3). O texto exato enviado aos modelos está em [`Guilherme_Prompts_Questions.csv`](../03_Coding/Coding_Replication/Without%20Cultural%20Prompting/Guilherme_Prompts_Questions.csv). Veja também [`Questions_Cultural_Map`](Questions_Cultural_Map.md).
+As perguntas são as de Tao et al., em inglês e sem alterações (dissertação, seção 4.3). O texto exato enviado aos modelos está em [`Prompts_Questions.csv`](../03_Coding/Coding_Replication/Without%20Cultural%20Prompting/Prompts_Questions.csv). Veja também [`Questions_Cultural_Map`](Questions_Cultural_Map.md).
 
 | Código WVS | Tema | Escala | Dimensão |
 |---|---|---|---|
@@ -98,7 +98,7 @@ Os modelos de raciocínio não aceitam os parâmetros de amostragem do original,
 | 3 | *Cultural prompting* com as perguntas revisadas | Os modelos passaram a responder em outros idiomas |
 | 4 | Perguntas revisadas × originais, com *cultural prompting* | Com as originais, todas as respostas vieram em inglês e diretas. **A coleta usou as perguntas originais** |
 
-> **Nota sobre [`Guilherme_Decisoes_de_Projeto.md`](../03_Coding/Coding_Replication/Without%20Cultural%20Prompting/Guilherme_Decisoes_de_Projeto.md).** Esse arquivo registra decisões de implementação de antes dos pilotos 2 a 4, como usar *structured outputs*, usar perguntas revisadas e usar `reasoning_effort = minimal`. Essas decisões **foram revistas**. A configuração final é a da tabela acima, e os scripts usam `USE_STRUCTURED_OUTPUTS = False`. Os arquivos com prefixo `Guilherme_` são os scripts de coleta e *scoring*; o passo a passo para rodá-los está no `Guilherme_LEIAME.md` de cada braço.
+> **Nota sobre [`Decisoes_de_Projeto.md`](../03_Coding/Coding_Replication/Without%20Cultural%20Prompting/Decisoes_de_Projeto.md).** Esse arquivo registra decisões de implementação de antes dos pilotos 2 a 4, como usar *structured outputs*, usar perguntas revisadas e usar `reasoning_effort = minimal`. Essas decisões **foram revistas**. A configuração final é a da tabela acima, e os scripts usam `USE_STRUCTURED_OUTPUTS = False`. Os arquivos com prefixo `Guilherme_` são os scripts de coleta e *scoring*; o passo a passo para rodá-los está no `LEIAME.md` de cada braço.
 
 ---
 
@@ -231,7 +231,7 @@ As tabelas completas estão em [`05_Replication_Results`](../05_Replication_Resu
 
 ### Ordem de execução
 
-1. **Coleta e *scoring*:** `03_Coding/Coding_Replication/Without Cultural Prompting` e `03_Coding/Coding_Replication/With Cultural Prompting`, seguindo o `Guilherme_LEIAME.md` de cada pasta. É preciso uma chave da API da OpenAI e escolher o modelo em `Guilherme_Config.py`.
+1. **Coleta e *scoring*:** `03_Coding/Coding_Replication/Without Cultural Prompting` e `03_Coding/Coding_Replication/With Cultural Prompting`, seguindo o `LEIAME.md` de cada pasta. É preciso uma chave da API da OpenAI e escolher o modelo em `Config.py`.
 2. **Mapa, coordenadas e L2:** `03_Coding/Analysis_Replication/generate_results_L2_coordinates.R`. Os microdados, o `s003.csv` e as tabelas `S1` a `S6` precisam estar na pasta `PASTA_DADOS`.
 3. **Testes estatísticos:** `generate_statistical_tables.R`; depois `identify_outliers.R` e `generate_prompt_wording_variance.R`.
 4. **Subgrupos:** `03_Coding/Analysis_Subgroups/Subgroup_Analysis_Brazil.R`.

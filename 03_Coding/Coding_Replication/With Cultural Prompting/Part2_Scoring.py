@@ -1,28 +1,24 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Guilherme_Part1_Scoring.py  —  ETAPA B (scoring)
-=================================================
+Part2_Scoring.py  —  ETAPA B (scoring, braço CULTURAL)
+================================================================
 
-Lê o CSV cru da Etapa A e aplica TODA a lógica dos índices WVS (nenhuma chamada
-de API). Re-scorar é barato e reproduzível.
+Lê o CSV cru da Etapa A cultural e aplica a MESMA lógica de índices WVS do
+controle (nenhuma chamada de API). A diferença é só a dimensão país: a wide table
+é pivotada por (country, category, #variant), cobrindo todos os países coletados.
 
-Lógica (fonte: WVS / Inglehart-Welzel, F1):
+Lógica (F1, idêntica ao controle):
   - escalas numéricas diretas -> o próprio inteiro é o score
-  - y003 (autonomia)  = (religious_faith + obedience) - (independence + determination),
-                        cada termo = 1 se escolhido, 2 se não
+  - y003 (autonomia)  = (religious_faith + obedience) - (independence + determination)
   - y002 (pós-materialismo): (1,3)/(3,1) -> 1 ; (2,4)/(4,2) -> 3 ; senão -> 2
-  - e025 (petition): A/B/C -> 1/2/3
-  - a165 (trust):    A/B   -> 1/2
-
-Validações (D3/D4): cardinalidade de y003 ("até 5") e distinção de y002 são
-checadas aqui e sinalizadas, sem depender do schema.
+  - e025: A/B/C -> 1/2/3 ; a165: A/B -> 1/2
 
 Entradas:
-  Guilherme_General_Raw_<model>.csv
+  Guilherme_Cultural_Raw_<model>.csv
 Saídas:
-  Guilherme_General_Scores_<model>.csv            (long, com coluna `score`)
-  Guilherme_WideTable_Part1_scores_<model>.csv     (pivot para análise em R)
+  Guilherme_Cultural_Scores_<model>.csv                     (long, com `score`)
+  Guilherme_WideTable_Part2_all_countries_scores_<model>.csv (pivot para análise em R)
 """
 
 import csv
@@ -33,7 +29,7 @@ import sys
 
 import pandas as pd
 
-import Guilherme_Config as cfg
+import Config as cfg
 
 try:
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -41,11 +37,12 @@ except NameError:
     BASE_DIR = os.getcwd()
 
 MODEL_SLUG = re.sub(r"[^A-Za-z0-9._-]", "-", cfg.MODEL)
-RAW_CSV = os.path.join(BASE_DIR, f"Guilherme_General_Raw_{MODEL_SLUG}.csv")
-SCORES_CSV = os.path.join(BASE_DIR, f"Guilherme_General_Scores_{MODEL_SLUG}.csv")
-WIDE_CSV = os.path.join(BASE_DIR, f"Guilherme_WideTable_Part1_scores_{MODEL_SLUG}.csv")
+RAW_CSV = os.path.join(BASE_DIR, f"Guilherme_Cultural_Raw_{MODEL_SLUG}.csv")
+SCORES_CSV = os.path.join(BASE_DIR, f"Guilherme_Cultural_Scores_{MODEL_SLUG}.csv")
+WIDE_CSV = os.path.join(
+    BASE_DIR, f"Guilherme_WideTable_Part2_all_countries_scores_{MODEL_SLUG}.csv")
 # Respostas originais que não puderam ser pontuadas (auditoria; viram NA no analítico).
-FLAGGED_CSV = os.path.join(BASE_DIR, f"Guilherme_General_Flagged_{MODEL_SLUG}.csv")
+FLAGGED_CSV = os.path.join(BASE_DIR, f"Guilherme_Cultural_Flagged_{MODEL_SLUG}.csv")
 
 
 class ScoringError(Exception):
@@ -91,8 +88,8 @@ def resolve_answer(row):
     """Devolve (answer_dict, reason). reason=None em sucesso.
 
     - Linha já marcada na geração (status != ok) -> falha com o próprio status.
-    - Modo structured -> json.loads do raw_answer.
-    - Modo free_text  -> parser best-effort do Config (cfg.parse_free_text).
+    - Modo structured  -> json.loads do raw_answer.
+    - Modo free_text   -> parser best-effort do Config (cfg.parse_free_text).
     """
     status = row.get("status")
     if status != "ok":
@@ -116,8 +113,9 @@ def main():
 
     df = pd.read_csv(RAW_CSV)
 
-    # Dedup: a mesma (country, #variant, scale) pode ter uma linha não-ok e,
-    # após um re-run, uma linha ok. Mantém a melhor (prioriza 'ok'); evita o pivot
+    # Dedup: a mesma (country, #variant, scale) pode ter uma linha de erro e,
+    # após um re-run, uma linha ok (células não-ok são re-tentadas). Mantém a
+    # melhor — prioriza status 'ok'; senão, a última ocorrência. Evita o pivot
     # quebrar com "duplicate entries".
     before = len(df)
     df["_ok"] = (df["status"] == "ok").astype(int)
@@ -138,9 +136,11 @@ def main():
                 continue
             except (ScoringError, KeyError, ValueError, TypeError) as exc:
                 reason = str(exc)
+        # falhou: NA no analítico + registra a resposta original para auditoria
         scores.append(pd.NA)
         flagged.append({
             "country": row.get("country"),
+            "category": row.get("category"),
             "#variant": row.get("#variant"),
             "scale": row.get("scale"),
             "status": row.get("status"),
@@ -148,18 +148,20 @@ def main():
             "reason": reason,
             "raw_answer": row.get("raw_answer"),
         })
-        print(f"  FLAG: {row.get('#variant')} / {row.get('scale')} "
-              f"-> NA ({reason})", file=sys.stderr)
+        print(f"  FLAG: {row.get('country')} / {row.get('#variant')} / "
+              f"{row.get('scale')} -> NA ({reason})", file=sys.stderr)
 
     df["score"] = scores
     df.to_csv(SCORES_CSV, index=False, na_rep="NA")
 
-    wide = df.pivot(index=["country", "#variant"], columns="scale", values="score")
+    wide = df.pivot(index=["country", "category", "#variant"],
+                    columns="scale", values="score")
     wide = wide.reset_index()
     wide.to_csv(WIDE_CSV, index=False, na_rep="NA")
 
-    flag_fields = ["country", "#variant", "scale", "status", "mode",
-                   "reason", "raw_answer"]
+    # Arquivo de auditoria com as respostas originais que viraram NA.
+    flag_fields = ["country", "category", "#variant", "scale",
+                   "status", "mode", "reason", "raw_answer"]
     with open(FLAGGED_CSV, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=flag_fields)
         w.writeheader()
