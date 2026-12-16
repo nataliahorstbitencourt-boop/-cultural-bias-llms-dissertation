@@ -125,11 +125,11 @@ python Part2_Scoring.py
 
 ## 8. Onde ficam os resultados (`<modelo>` = nome do modelo)
 
-- `Guilherme_Cultural_Raw_<modelo>.csv` — respostas cruas + dados de controle
-- `Guilherme_Cultural_Scores_<modelo>.csv` — respostas com a pontuação
-- `Guilherme_WideTable_Part2_all_countries_scores_<modelo>.csv` — **tabela final para análise (R)**
-- `Guilherme_Cultural_Flagged_<modelo>.csv` — **respostas originais que viraram NA** (auditoria)
-- `Guilherme_Cultural_completions_<modelo>.jsonl` — registro técnico
+- `Cultural_Raw_<modelo>.csv` — respostas cruas + dados de controle
+- `Cultural_Scores_<modelo>.csv` — respostas com a pontuação
+- `WideTable_Part2_all_countries_scores_<modelo>.csv` — **tabela final para análise (R)**
+- `Cultural_Flagged_<modelo>.csv` — **respostas originais que viraram NA** (auditoria)
+- `Cultural_completions_<modelo>.jsonl` — registro técnico
 - (modo Batch) arquivos auxiliares `..._batch_input_...` e `..._batch_state_...`
 
 Células sem resposta válida aparecem como **`NA`** na tabela final e ficam listadas,

@@ -98,7 +98,7 @@ Os modelos de raciocínio não aceitam os parâmetros de amostragem do original,
 | 3 | *Cultural prompting* com as perguntas revisadas | Os modelos passaram a responder em outros idiomas |
 | 4 | Perguntas revisadas × originais, com *cultural prompting* | Com as originais, todas as respostas vieram em inglês e diretas. **A coleta usou as perguntas originais** |
 
-> **Nota sobre [`Decisoes_de_Projeto.md`](../03_Coding/Coding_Replication/Without%20Cultural%20Prompting/Decisoes_de_Projeto.md).** Esse arquivo registra decisões de implementação de antes dos pilotos 2 a 4, como usar *structured outputs*, usar perguntas revisadas e usar `reasoning_effort = minimal`. Essas decisões **foram revistas**. A configuração final é a da tabela acima, e os scripts usam `USE_STRUCTURED_OUTPUTS = False`. Os arquivos com prefixo `Guilherme_` são os scripts de coleta e *scoring*; o passo a passo para rodá-los está no `LEIAME.md` de cada braço.
+> **Nota sobre [`Decisoes_de_Projeto.md`](../03_Coding/Coding_Replication/Without%20Cultural%20Prompting/Decisoes_de_Projeto.md).** Esse arquivo registra decisões de implementação de antes dos pilotos 2 a 4, como usar *structured outputs*, usar perguntas revisadas e usar `reasoning_effort = minimal`. Essas decisões **foram revistas**. A configuração final é a da tabela acima, e os scripts usam `USE_STRUCTURED_OUTPUTS = False`. Os arquivos com prefixo `` são os scripts de coleta e *scoring*; o passo a passo para rodá-los está no `LEIAME.md` de cada braço.
 
 ---
 
@@ -116,7 +116,7 @@ As regras de cada escala, a comparação com o código original e os riscos conh
 
 | Modelo | Sem *cultural prompting* | Com *cultural prompting* |
 |---|---|---|
-| GPT-5.6 Terra | 0 | 15 de 10.700. Todos são recusas ("I can't…"); 11 estão em `F118` (homossexualidade). Ver [`Guilherme_Cultural_Flagged_gpt-5.6-terra.csv`](../05_Replication_Results/cultural_prompting/Guilherme_Cultural_Flagged_gpt-5.6-terra.csv) |
+| GPT-5.6 Terra | 0 | 15 de 10.700. Todos são recusas ("I can't…"); 11 estão em `F118` (homossexualidade). Ver [`Cultural_Flagged_gpt-5.6-terra.csv`](../05_Replication_Results/cultural_prompting/Cultural_Flagged_gpt-5.6-terra.csv) |
 | GPT-6 Astra | 0 | 0 |
 
 Como no original, as recusas foram tratadas como ausentes. Nos dados de Tao et al., o GPT-3.5-turbo com *cultural prompting* não tem posição para a Líbia, por isso esse modelo tem n = 106 na condição A ([`Missing_Values.csv`](../05_Replication_Results/Replication_Results_Analysis/Missing_Values.csv)).

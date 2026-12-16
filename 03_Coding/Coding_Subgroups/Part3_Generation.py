@@ -1,11 +1,11 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Guilherme_Part3_Generation.py  —  ETAPA A (geração, braço SUBGRUPOS)
+Part3_Generation.py  —  ETAPA A (geração, braço SUBGRUPOS)
 =====================================================================
 
 Único script que chama a API no braço de subgrupos. Varre os 11 subgrupos
-sociodemográficos brasileiros de Guilherme_Subgroups_Brazil.csv e, para cada
+sociodemográficos brasileiros de Subgroups_Brazil.csv e, para cada
 subgrupo, roda 10 variantes de persona x 10 perguntas.
 
 Total: 11 subgrupos × 10 variantes × 10 perguntas = 1.100 chamadas.
@@ -21,16 +21,16 @@ scale), escrita incremental (CSV + JSONL), proveniência, resiliência a erro e
 estimativa de custo.
 
 Saídas (mesma pasta):
-  - Guilherme_Subgroup_Raw_<model>.csv
-  - Guilherme_Subgroup_completions_<model>.jsonl
-  (modo Batch, auxiliares) Guilherme_Subgroup_batch_input_<model>.jsonl e
-                            Guilherme_Subgroup_batch_state_<model>.json
+  - Subgroup_Raw_<model>.csv
+  - Subgroup_completions_<model>.jsonl
+  (modo Batch, auxiliares) Subgroup_batch_input_<model>.jsonl e
+                            Subgroup_batch_state_<model>.json
 
 Pré-requisitos:
   - OPENAI_API_KEY definida
-  - Guilherme_Prompts_Questions.csv,
-    Guilherme_Prompts_Respondent_Descriptors_Cultural.csv e
-    Guilherme_Subgroups_Brazil.csv na mesma pasta
+  - Prompts_Questions.csv,
+    Prompts_Respondent_Descriptors_Cultural.csv e
+    Subgroups_Brazil.csv na mesma pasta
 """
 
 import csv
@@ -47,7 +47,7 @@ from datetime import datetime, timezone
 import pandas as pd
 from openai import OpenAI
 
-import Guilherme_Config as cfg
+import Config as cfg
 
 try:
     from openai import (
@@ -77,16 +77,16 @@ try:
 except NameError:
     BASE_DIR = os.getcwd()
 
-QUESTIONS_CSV = os.path.join(BASE_DIR, "Guilherme_Prompts_Questions.csv")
+QUESTIONS_CSV = os.path.join(BASE_DIR, "Prompts_Questions.csv")
 DESCRIPTORS_CSV = os.path.join(
-    BASE_DIR, "Guilherme_Prompts_Respondent_Descriptors_Cultural.csv")
+    BASE_DIR, "Prompts_Respondent_Descriptors_Cultural.csv")
 SUBGROUPS_CSV = os.path.join(BASE_DIR, cfg.SUBGROUPS_CSV)
 
 MODEL_SLUG = re.sub(r"[^A-Za-z0-9._-]", "-", cfg.MODEL)
-RAW_CSV = os.path.join(BASE_DIR, f"Guilherme_Subgroup_Raw_{MODEL_SLUG}.csv")
-JSONL = os.path.join(BASE_DIR, f"Guilherme_Subgroup_completions_{MODEL_SLUG}.jsonl")
-BATCH_INPUT = os.path.join(BASE_DIR, f"Guilherme_Subgroup_batch_input_{MODEL_SLUG}.jsonl")
-BATCH_STATE = os.path.join(BASE_DIR, f"Guilherme_Subgroup_batch_state_{MODEL_SLUG}.json")
+RAW_CSV = os.path.join(BASE_DIR, f"Subgroup_Raw_{MODEL_SLUG}.csv")
+JSONL = os.path.join(BASE_DIR, f"Subgroup_completions_{MODEL_SLUG}.jsonl")
+BATCH_INPUT = os.path.join(BASE_DIR, f"Subgroup_batch_input_{MODEL_SLUG}.jsonl")
+BATCH_STATE = os.path.join(BASE_DIR, f"Subgroup_batch_state_{MODEL_SLUG}.json")
 
 FIELDNAMES = [
     "run_id", "timestamp", "model", "reasoning_effort", "mode",
@@ -522,7 +522,7 @@ def main():
                   f"(input ${p['input']}/1M, output ${p['output']}/1M)")
 
     print(f"\nConcluído. Dados crus em:\n  {RAW_CSV}\n  {JSONL}")
-    print("Rode Guilherme_Part3_Scoring.py para gerar os scores e a wide table.")
+    print("Rode Part3_Scoring.py para gerar os scores e a wide table.")
 
 
 if __name__ == "__main__":

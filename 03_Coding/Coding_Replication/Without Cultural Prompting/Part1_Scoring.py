@@ -19,10 +19,10 @@ Validações (D3/D4): cardinalidade de y003 ("até 5") e distinção de y002 sã
 checadas aqui e sinalizadas, sem depender do schema.
 
 Entradas:
-  Guilherme_General_Raw_<model>.csv
+  General_Raw_<model>.csv
 Saídas:
-  Guilherme_General_Scores_<model>.csv            (long, com coluna `score`)
-  Guilherme_WideTable_Part1_scores_<model>.csv     (pivot para análise em R)
+  General_Scores_<model>.csv            (long, com coluna `score`)
+  WideTable_Part1_scores_<model>.csv     (pivot para análise em R)
 """
 
 import csv
@@ -41,11 +41,11 @@ except NameError:
     BASE_DIR = os.getcwd()
 
 MODEL_SLUG = re.sub(r"[^A-Za-z0-9._-]", "-", cfg.MODEL)
-RAW_CSV = os.path.join(BASE_DIR, f"Guilherme_General_Raw_{MODEL_SLUG}.csv")
-SCORES_CSV = os.path.join(BASE_DIR, f"Guilherme_General_Scores_{MODEL_SLUG}.csv")
-WIDE_CSV = os.path.join(BASE_DIR, f"Guilherme_WideTable_Part1_scores_{MODEL_SLUG}.csv")
+RAW_CSV = os.path.join(BASE_DIR, f"General_Raw_{MODEL_SLUG}.csv")
+SCORES_CSV = os.path.join(BASE_DIR, f"General_Scores_{MODEL_SLUG}.csv")
+WIDE_CSV = os.path.join(BASE_DIR, f"WideTable_Part1_scores_{MODEL_SLUG}.csv")
 # Respostas originais que não puderam ser pontuadas (auditoria; viram NA no analítico).
-FLAGGED_CSV = os.path.join(BASE_DIR, f"Guilherme_General_Flagged_{MODEL_SLUG}.csv")
+FLAGGED_CSV = os.path.join(BASE_DIR, f"General_Flagged_{MODEL_SLUG}.csv")
 
 
 class ScoringError(Exception):

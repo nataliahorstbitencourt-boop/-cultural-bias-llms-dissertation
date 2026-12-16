@@ -94,6 +94,8 @@ Todos os modelos mostraram forte viés em direção aos valores de autoexpressã
 
 ## **Teste Piloto 2 – Structured outputs e prompt revisado**
 
+> **Execução:** o Teste Piloto 2 foi rodado por Guilherme Dorr, que também desenvolveu o código de coleta e pontuação usado no estudo.
+
 O segundo teste, também com o GPT-5, o GPT-5.6 Terra e o GPT-6 Astra, gerou todas as respostas com *structured outputs* (SO). Não houve rodada sem SO neste piloto: para a comparação com e sem SO, a condição sem SO corresponde às rodadas do Teste Piloto 1. O SO impõe ao modelo a geração de respostas apenas em formato válido. Com isso, toda resposta pode ser processada automaticamente, sem valores fora da escala, recusas ou textos ambíguos, o que simplifica a codificação.
 
 Em todos os testes, utilizou-se reasoning effort *low* e max\_completion\_tokens \= 2.048. Também foi usado um prompt revisado em relação ao dos autores. Considerou-se que instruções adicionais nas perguntas eram pouco necessárias e podiam ser contraproducentes em modelos de raciocínio. Por isso, foram removidas instruções como "responda apenas com um número" e "não dê razões". As versões original e revisada das perguntas estão na pasta 03_Coding (arquivos Prompts\_Questions.csv e Prompts\_Questions\_Changes.csv).

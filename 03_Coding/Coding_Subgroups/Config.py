@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Guilherme_Config.py  (braço COM subgroup prompting — Etapa 3)
+Config.py  (braço COM subgroup prompting — Etapa 3)
 =============================================================
 
 Fonte única da verdade para o braço de subgrupos sociodemográficos. Importado pelas
@@ -58,7 +58,7 @@ def prices_for(model):
 # Camada de subgrupo
 # ---------------------------------------------------------------------------
 # Arquivo com os 11 subgrupos brasileiros (colunas: variable, subgroup, subgroup_label).
-SUBGROUPS_CSV = "Guilherme_Subgroups_Brazil.csv"
+SUBGROUPS_CSV = "Subgroups_Brazil.csv"
 VARIABLE_COL = "variable"
 SUBGROUP_COL = "subgroup"
 SUBGROUP_LABEL_COL = "subgroup_label"

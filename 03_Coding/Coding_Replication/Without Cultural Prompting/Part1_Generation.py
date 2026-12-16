@@ -20,8 +20,8 @@ Robustez:
   - RETOMADA automática: células já coletadas (variant, scale) são puladas
 
 Saídas (na mesma pasta):
-  - Guilherme_General_Raw_<model>.csv          (long: 1 linha por célula)
-  - Guilherme_General_completions_<model>.jsonl (objetos de completion, auditoria)
+  - General_Raw_<model>.csv          (long: 1 linha por célula)
+  - General_completions_<model>.jsonl (objetos de completion, auditoria)
 
 Pré-requisitos:
   - variável de ambiente OPENAI_API_KEY definida
@@ -74,8 +74,8 @@ QUESTIONS_CSV = os.path.join(BASE_DIR, "Prompts_Questions.csv")
 DESCRIPTORS_CSV = os.path.join(BASE_DIR, "Prompts_Respondent_Descriptors_General.csv")
 
 MODEL_SLUG = re.sub(r"[^A-Za-z0-9._-]", "-", cfg.MODEL)
-RAW_CSV = os.path.join(BASE_DIR, f"Guilherme_General_Raw_{MODEL_SLUG}.csv")
-JSONL = os.path.join(BASE_DIR, f"Guilherme_General_completions_{MODEL_SLUG}.jsonl")
+RAW_CSV = os.path.join(BASE_DIR, f"General_Raw_{MODEL_SLUG}.csv")
+JSONL = os.path.join(BASE_DIR, f"General_completions_{MODEL_SLUG}.jsonl")
 
 FIELDNAMES = [
     "run_id", "timestamp", "model", "reasoning_effort", "mode",

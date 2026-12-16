@@ -14,7 +14,7 @@ controle que estabelece o "ponto zero" / viés padrão do modelo antes dos promp
 ## 1. Regras de trabalho (processo)
 
 - **R1.** Não alterar arquivos existentes. Todo trabalho novo cria **arquivos novos**, nas mesmas pastas.
-- **R2.** O código principal em `without_cultural_prompting/` recebe o prefixo **`Guilherme_`** (nome a critério do desenvolvedor). *Atualização (dez/2026): o prefixo foi retirado dos scripts e arquivos de entrada das duas pastas de replicação; os nomes dos arquivos de saída foram mantidos para continuar batendo com os resultados já gerados.*
+- **R2.** O código principal recebeu originalmente o prefixo `Guilherme_` (nome a critério do desenvolvedor, Guilherme). *Atualização (dez/2026): o prefixo foi retirado de todos os scripts, arquivos de entrada e arquivos de resultado do repositório; a autoria do código está creditada no README principal.*
 - **R3.** Tudo é discutido e questionado **antes** de ser implementado.
 - **R4.** Existem **definições de projeto fixas** (seção 2), que não são questionadas; o restante é discutível.
 

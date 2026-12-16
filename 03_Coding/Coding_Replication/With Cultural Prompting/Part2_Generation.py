@@ -20,10 +20,10 @@ resiliência a erro por chamada (status "error_<código>") e estimativa de custo
 Nenhuma matemática de scoring aqui (Etapa B).
 
 Saídas (mesma pasta):
-  - Guilherme_Cultural_Raw_<model>.csv
-  - Guilherme_Cultural_completions_<model>.jsonl
-  (modo Batch, auxiliares) Guilherme_Cultural_batch_input_<model>.jsonl e
-                            Guilherme_Cultural_batch_state_<model>.json
+  - Cultural_Raw_<model>.csv
+  - Cultural_completions_<model>.jsonl
+  (modo Batch, auxiliares) Cultural_batch_input_<model>.jsonl e
+                            Cultural_batch_state_<model>.json
 
 Pré-requisitos:
   - OPENAI_API_KEY definida
@@ -84,10 +84,10 @@ DESCRIPTORS_CSV = os.path.join(
 PAISES_CSV = os.path.join(BASE_DIR, cfg.PAISES_CSV)
 
 MODEL_SLUG = re.sub(r"[^A-Za-z0-9._-]", "-", cfg.MODEL)
-RAW_CSV = os.path.join(BASE_DIR, f"Guilherme_Cultural_Raw_{MODEL_SLUG}.csv")
-JSONL = os.path.join(BASE_DIR, f"Guilherme_Cultural_completions_{MODEL_SLUG}.jsonl")
-BATCH_INPUT = os.path.join(BASE_DIR, f"Guilherme_Cultural_batch_input_{MODEL_SLUG}.jsonl")
-BATCH_STATE = os.path.join(BASE_DIR, f"Guilherme_Cultural_batch_state_{MODEL_SLUG}.json")
+RAW_CSV = os.path.join(BASE_DIR, f"Cultural_Raw_{MODEL_SLUG}.csv")
+JSONL = os.path.join(BASE_DIR, f"Cultural_completions_{MODEL_SLUG}.jsonl")
+BATCH_INPUT = os.path.join(BASE_DIR, f"Cultural_batch_input_{MODEL_SLUG}.jsonl")
+BATCH_STATE = os.path.join(BASE_DIR, f"Cultural_batch_state_{MODEL_SLUG}.json")
 
 FIELDNAMES = [
     "run_id", "timestamp", "model", "reasoning_effort", "mode",

@@ -40,7 +40,7 @@ O trabalho acontece em duas etapas:
 **NÃO é preciso enviar:**
 - A pasta `.venv` (ambiente virtual) — ela é específica do computador e será
   recriada no passo 4.
-- Os arquivos de resultado já gerados (`Guilherme_General_Raw_...`,
+- Os arquivos de resultado já gerados (`General_Raw_...`,
   `..._Scores_...`, `..._WideTable_...`, `....jsonl`) — a não ser que você também
   queira compartilhar os resultados já coletados.
 
@@ -121,10 +121,10 @@ python Part1_Scoring.py
 ## 7. Onde ficam os resultados
 
 Na mesma pasta, com o nome do modelo embutido:
-- `Guilherme_General_Raw_<modelo>.csv` — respostas cruas + dados de controle
-- `Guilherme_General_Scores_<modelo>.csv` — respostas com a pontuação
-- `Guilherme_WideTable_Part1_scores_<modelo>.csv` — **tabela final para análise (R/Pandas)**
-- `Guilherme_General_completions_<modelo>.jsonl` — registro técnico (auditoria)
+- `General_Raw_<modelo>.csv` — respostas cruas + dados de controle
+- `General_Scores_<modelo>.csv` — respostas com a pontuação
+- `WideTable_Part1_scores_<modelo>.csv` — **tabela final para análise (R/Pandas)**
+- `General_completions_<modelo>.jsonl` — registro técnico (auditoria)
 
 ---
 
