@@ -31,4 +31,4 @@ As comparações par a par entre modelos, o L2 de cada país, os valores ausente
 | [without_cultural_prompting/](without_cultural_prompting/) | Respostas brutas, sinalizadas e pontuações sem prompting cultural (GPT-5.6-terra, GPT-6-astra) |
 | [cultural_prompting/](cultural_prompting/) | Respostas brutas, sinalizadas e pontuações com prompting cultural (GPT-5.6-terra, GPT-6-astra) |
 
-> **Nota:** os arquivos `Guilherme_Cultural_batch_input_*.jsonl` contêm apenas o último lote enviado à API (o script sobrescreve o arquivo a cada envio). As respostas completas dos 107 países estão nos arquivos `Raw`, `Scores` e `completions`.
+> **Nota:** os arquivos `Cultural_batch_input_*.jsonl` contêm apenas o último lote enviado à API (o script sobrescreve o arquivo a cada envio). As respostas completas dos 107 países estão nos arquivos `Raw`, `Scores` e `completions`.

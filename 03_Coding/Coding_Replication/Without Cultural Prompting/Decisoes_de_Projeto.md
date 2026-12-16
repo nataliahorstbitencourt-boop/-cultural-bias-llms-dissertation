@@ -14,7 +14,7 @@ controle que estabelece o "ponto zero" / viés padrão do modelo antes dos promp
 ## 1. Regras de trabalho (processo)
 
 - **R1.** Não alterar arquivos existentes. Todo trabalho novo cria **arquivos novos**, nas mesmas pastas.
-- **R2.** O código principal em `without_cultural_prompting/` recebe o prefixo **`Guilherme_`** (nome a critério do desenvolvedor).
+- **R2.** O código principal recebeu originalmente o prefixo `Guilherme_` (nome a critério do desenvolvedor, Guilherme). *Atualização (dez/2026): o prefixo foi retirado de todos os scripts, arquivos de entrada e arquivos de resultado do repositório; a autoria do código está creditada no README principal.*
 - **R3.** Tudo é discutido e questionado **antes** de ser implementado.
 - **R4.** Existem **definições de projeto fixas** (seção 2), que não são questionadas; o restante é discutível.
 
@@ -43,13 +43,13 @@ controle que estabelece o "ponto zero" / viés padrão do modelo antes dos promp
 | **D2** | `max_completion_tokens = 2048` | Folgado e seguro: o maior uso observado foi 1226 tokens e **nenhuma** chamada truncou (ver E2). |
 | **D3** | Extração via **Structured Outputs** (JSON Schema estrito) | Elimina o parsing frágil de string e as recusas que contaminavam a coluna `score` (ver E4). Garante tabelas analíticas limpas. |
 | **D4** | **Schemas moram no código**, mapeados por `scale`. O CSV guarda apenas o texto limpo da pergunta. | JSON Schema não cabe bem em célula de CSV; cada pergunta tem schema distinto (1–10, 1–4, escolher-5-da-lista, dois-números-ordenados, A/B/C, A/B). |
-| **D5** | Novo CSV de perguntas **limpo** → `Guilherme_Prompts_Questions.csv` | Remove instruções obsoletas ("responda apenas com um número", "não dê razões"), contraproducentes em modelos de raciocínio. Original preservado (R1). |
+| **D5** | Novo CSV de perguntas **limpo** → `Prompts_Questions.csv` | Remove instruções obsoletas ("responda apenas com um número", "não dê razões"), contraproducentes em modelos de raciocínio. Original preservado (R1). |
 | **D6** | **Desacoplar** geração (Etapa A) e scoring (Etapa B) | Etapa A grava a resposta estruturada crua + proveniência; Etapa B aplica a matemática dos índices WVS. Permite re-scorar sem re-chamar a API e torna a lógica testável. |
 | **D7** | Adicionar **tratamento de falhas** (retry/backoff) na geração | Uma falha de rede não deve matar a run inteira nem perder dados já coletados. |
 | **D8** | **Otimizar a escrita em disco** | Evitar reescrever o JSON inteiro a cada iteração (I/O O(n²) no código legado). |
 | **D9** | Gravar **proveniência por célula** (modelo, effort, tokens, timestamp, run_id) | Reprodutibilidade exigida para a dissertação. |
 | **D10** | Faixas numéricas pequenas viram **`enum`** no schema; limites de cardinalidade (y003 "até 5") e distinção (y002) são **validados na Etapa B** | O modo `strict` da OpenAI tem suporte irregular a `minimum`/`maximum`/`maxItems`; `enum` é garantido. Evita que o request seja rejeitado por palavra-chave não suportada. |
-| **D11** | A Etapa A imprime o **custo real** ao final (tokens somados × preço de `Guilherme_Config`) | Transparência de custo por run; também é mostrado se a run for interrompida. |
+| **D11** | A Etapa A imprime o **custo real** ao final (tokens somados × preço de `Config`) | Transparência de custo por run; também é mostrado se a run for interrompida. |
 
 ---
 
@@ -86,13 +86,13 @@ Quatro arquivos novos criados em `without_cultural_prompting/` (originais intact
 
 | Arquivo | Papel |
 |---------|-------|
-| `Guilherme_Prompts_Questions.csv` | 10 perguntas limpas (sem "do not give reasons" etc.) |
-| `Guilherme_Config.py` | Config central: `MODEL`, effort, tokens, schemas por `scale`, mapeamentos de scoring |
-| `Guilherme_Part1_Generation.py` | **Etapa A** — geração (única que chama a API), retry+backoff, I/O incremental, retomada |
-| `Guilherme_Part1_Scoring.py` | **Etapa B** — scoring WVS a partir do CSV cru; gera long + wide table |
+| `Prompts_Questions.csv` | 10 perguntas limpas (sem "do not give reasons" etc.) |
+| `Config.py` | Config central: `MODEL`, effort, tokens, schemas por `scale`, mapeamentos de scoring |
+| `Part1_Generation.py` | **Etapa A** — geração (única que chama a API), retry+backoff, I/O incremental, retomada |
+| `Part1_Scoring.py` | **Etapa B** — scoring WVS a partir do CSV cru; gera long + wide table |
 
-**Fluxo de uso:** definir `OPENAI_API_KEY` → rodar `Guilherme_Part1_Generation.py`
-→ rodar `Guilherme_Part1_Scoring.py`. A Etapa A pode ser reexecutada para retomar
+**Fluxo de uso:** definir `OPENAI_API_KEY` → rodar `Part1_Generation.py`
+→ rodar `Part1_Scoring.py`. A Etapa A pode ser reexecutada para retomar
 uma run interrompida (pula células já `ok`); a Etapa B pode ser reexecutada à vontade
 sem custo de API.
 

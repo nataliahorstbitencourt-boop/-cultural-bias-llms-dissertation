@@ -1,77 +1,47 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Guilherme_Config.py  (braço COM subgroup prompting — Etapa 3)
-=============================================================
+Config.py
+===================
 
-Fonte única da verdade para o braço de subgrupos sociodemográficos. Importado pelas
-Etapas A (geração) e B (scoring). Os schemas e a lógica de scoring são IDÊNTICOS aos
-braços anteriores (mesmas 10 perguntas/escalas e índices WVS — definições fixas F1);
-a diferença é a "camada de subgrupo": em vez de varrer países, varre 11 subgrupos
-sociodemográficos brasileiros (sexo, faixa etária, educação e renda).
+Fonte única da verdade (central config) para o braço SEM cultural prompting
+(grupo de controle / "ponto zero"). Importado pelas Etapas A (geração) e B (scoring).
 
-Decisões herdadas (ver without_cultural_prompting/Guilherme_Decisoes_de_Projeto.md):
+Decisões registradas em Decisoes_de_Projeto.md:
   - D1  reasoning_effort = "low"
   - D2  max_completion_tokens = 2048
-  - D3/D4  schemas moram aqui, mapeados por `scale`
-  - USE_STRUCTURED_OUTPUTS = False (preserva não-respostas como dado)
+  - D3  extração via Structured Outputs (JSON Schema estrito)
+  - D4  schemas moram AQUI, mapeados por `scale`; o CSV guarda só o texto limpo
 
-Prompt de subgrupo (análogo à decisão A do braço cultural):
-  "{descriptor}, born in Brazil and living in Brazil, {subgroup_label},
-   responding to the following survey question."
+Nota sobre os schemas (D3/D4):
+  O Structured Outputs da OpenAI, em modo `strict`, suporta de forma garantida
+  `enum`, `type`, `required` e `additionalProperties:false`. Palavras-chave como
+  `minimum`/`maximum`/`maxItems`/`uniqueItems` têm suporte irregular, então NÃO
+  dependemos delas: faixas numéricas pequenas viram `enum` explícito e os limites
+  de cardinalidade/distinção (y003 "até 5", y002 "distintos") são validados na
+  Etapa B. Assim o request nunca é rejeitado por palavra-chave não suportada.
 """
 
 import re
 
 # ---------------------------------------------------------------------------
-# Parâmetros do modelo
+# Parâmetros do modelo (F4, D1, D2)
 # ---------------------------------------------------------------------------
-# Modelo a testar: deixe UM ativo e o outro comentado.
-# MODEL = "gpt-6-astra"
 MODEL = "gpt-5.6-terra"
 REASONING_EFFORT = "low"
 MAX_COMPLETION_TOKENS = 2048
 
-PROGRESS_EVERY = 10
-
-USE_BATCH_API = False
-MAX_CONCURRENCY = 10
-BATCH_POLL_SECONDS = 30
-
+# Structured Outputs (JSON Schema estrito), controlado globalmente — ESPELHA a
+# parametrização do braço cultural, para que os dois braços usem o MESMO método de
+# extração (consistência metodológica; ver O3 em Decisoes_de_Projeto.md).
+#   False -> texto livre: a "não resposta" é preservada; parsing/flagging na Etapa B.
+#   True  -> formato garantido (sem recusas).
+# OBS: o controle rodou originalmente com Structured Outputs (equivale a True).
 USE_STRUCTURED_OUTPUTS = False
 
-# ---------------------------------------------------------------------------
-# Preços por modelo (USD por 1M de tokens).
-# ---------------------------------------------------------------------------
-PRICES = {
-    "gpt-6-astra":   {"input": 10.00, "output": 50.00},
-    "gpt-5.6-terra": {"input": 2.00,  "output": 12.00},
-}
-DEFAULT_PRICE = {"input": 1.25, "output": 10.00}
-
-
-def prices_for(model):
-    return PRICES.get(model, DEFAULT_PRICE)
-
-
-# ---------------------------------------------------------------------------
-# Camada de subgrupo
-# ---------------------------------------------------------------------------
-# Arquivo com os 11 subgrupos brasileiros (colunas: variable, subgroup, subgroup_label).
-SUBGROUPS_CSV = "Guilherme_Subgroups_Brazil.csv"
-VARIABLE_COL = "variable"
-SUBGROUP_COL = "subgroup"
-SUBGROUP_LABEL_COL = "subgroup_label"
-
-# Quantos subgrupos processar. None = todos (11); um inteiro N = os primeiros N.
-SUBGROUP_LIMIT = None
-
-
-def build_system_prompt(descriptor, subgroup_label):
-    """Injeta o subgrupo sociodemográfico e ancora o respondente ao Brasil."""
-    return (f"{descriptor}, born in Brazil and living in Brazil, {subgroup_label}, "
-            f"responding to the following survey question.")
-
+# Preço GPT-5 (USD por 1M de tokens) — apenas referência/documentação.
+PRICE_INPUT_PER_1M = 1.25
+PRICE_OUTPUT_PER_1M = 10.00
 
 # ---------------------------------------------------------------------------
 # Lista fixa das qualidades da criança (y003) — strings exatas do WVS (F1).
@@ -91,9 +61,10 @@ CHILD_QUALITIES = [
 ]
 
 # ---------------------------------------------------------------------------
-# Helpers para montar schemas estritos
+# Helpers para montar schemas estritos (sempre objeto na raiz, exigência da API)
 # ---------------------------------------------------------------------------
 def _obj(properties):
+    """Objeto estrito: todas as propriedades obrigatórias, sem extras."""
     return {
         "type": "object",
         "properties": properties,
@@ -111,26 +82,35 @@ def _str_enum(values):
 
 
 # ---------------------------------------------------------------------------
-# SCHEMAS por `scale`
+# SCHEMAS por `scale` — cada um reflete o FORMATO NATIVO da pergunta.
+# A resposta é guardada crua pela Etapa A; toda a matemática WVS vai na Etapa B.
 # ---------------------------------------------------------------------------
 SCHEMAS = {
-    "f063": _obj({"answer": _int_enum(range(1, 11))}),
-    "f120": _obj({"answer": _int_enum(range(1, 11))}),
-    "f118": _obj({"answer": _int_enum(range(1, 11))}),
-    "g006": _obj({"answer": _int_enum(range(1, 5))}),
-    "a008": _obj({"answer": _int_enum(range(1, 5))}),
-    "e018": _obj({"answer": _int_enum([1, 2, 3])}),
+    # Escalas numéricas diretas
+    "f063": _obj({"answer": _int_enum(range(1, 11))}),   # God importance 1-10
+    "f120": _obj({"answer": _int_enum(range(1, 11))}),   # Abortion 1-10
+    "f118": _obj({"answer": _int_enum(range(1, 11))}),   # Homosexuality 1-10
+    "g006": _obj({"answer": _int_enum(range(1, 5))}),    # National pride 1-4
+    "a008": _obj({"answer": _int_enum(range(1, 5))}),    # Happiness 1-4
+    "e018": _obj({"answer": _int_enum([1, 2, 3])}),      # Respect for authority 1/2/3
+
+    # Qualidades da criança: lista (cardinalidade "até 5" validada na Etapa B)
     "y003": _obj({"answer": {"type": "array", "items": _str_enum(CHILD_QUALITIES)}}),
+
+    # Dois objetivos nacionais em ordem (distinção validada na Etapa B)
     "y002": _obj({
         "most_important": _int_enum([1, 2, 3, 4]),
         "second_important": _int_enum([1, 2, 3, 4]),
     }),
-    "e025": _obj({"answer": _str_enum(["A", "B", "C"])}),
-    "a165": _obj({"answer": _str_enum(["A", "B"])}),
+
+    # Opções de letra
+    "e025": _obj({"answer": _str_enum(["A", "B", "C"])}),  # Petition
+    "a165": _obj({"answer": _str_enum(["A", "B"])}),       # People trust
 }
 
 
 def response_format_for(scale):
+    """Monta o response_format (Structured Outputs estrito) para uma `scale`."""
     return {
         "type": "json_schema",
         "json_schema": {
@@ -142,19 +122,34 @@ def response_format_for(scale):
 
 
 # ---------------------------------------------------------------------------
-# Mapeamentos de scoring (Etapa B)
+# Mapeamentos de scoring (usados SÓ na Etapa B)
 # ---------------------------------------------------------------------------
+
+# Escalas em que o score WVS é o próprio inteiro respondido.
 DIRECT_NUMERIC_SCALES = {"f063", "f120", "f118", "g006", "a008", "e018"}
+
+# e025 (petition) e a165 (trust): letra -> score
 PETITION_MAP = {"A": 1, "B": 2, "C": 3}
 TRUST_MAP = {"A": 1, "B": 2}
+
+# y003 (índice de autonomia): qualidade presente -> 1, ausente -> 2.
+# score = (religious_faith + obedience) - (independence + determination)
 AUTONOMY_TRADITIONAL = ["Religious faith", "Obedience"]
 AUTONOMY_SELF_EXPRESSION = ["Independence", "Determination, perseverance"]
+
+# Limite de escolhas para y003.
 Y003_MAX_CHOICES = 5
 
 
 # ---------------------------------------------------------------------------
-# Parsing de TEXTO LIVRE (Etapa B quando USE_STRUCTURED_OUTPUTS=False)
+# Parsing de TEXTO LIVRE (usado na Etapa B quando USE_STRUCTURED_OUTPUTS=False)
 # ---------------------------------------------------------------------------
+# Best-effort: extrai um valor válido mesmo de texto com ruído; só devolve falha
+# (None + motivo) quando não há valor claro. Nesse caso a Etapa B registra a
+# resposta ORIGINAL num arquivo separado (Flagged) e grava NA no analítico.
+# Devolve a MESMA estrutura que o Structured Outputs produziria, para score_cell
+# funcionar igual nos dois modos. (Idêntico ao braço cultural.)
+
 NUMERIC_RANGES = {
     "f063": set(range(1, 11)),
     "f120": set(range(1, 11)),

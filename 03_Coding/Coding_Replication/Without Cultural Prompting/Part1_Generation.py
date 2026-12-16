@@ -1,14 +1,14 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Guilherme_Part1_Generation.py  —  ETAPA A (geração)
+Part1_Generation.py  —  ETAPA A (geração)
 ====================================================
 
 Único script que chama a API. Para o braço SEM cultural prompting:
 roda 10 variantes de persona x 10 perguntas = 100 chamadas (N=1, decisão F5).
 
 Para cada célula:
-  - usa Structured Outputs estrito (schema por `scale`, de Guilherme_Config)
+  - usa Structured Outputs estrito (schema por `scale`, de Config)
   - reasoning_effort="minimal", max_completion_tokens=2048
   - grava a RESPOSTA CRUA (nos termos da pergunta) + proveniência completa
 
@@ -20,12 +20,12 @@ Robustez:
   - RETOMADA automática: células já coletadas (variant, scale) são puladas
 
 Saídas (na mesma pasta):
-  - Guilherme_General_Raw_<model>.csv          (long: 1 linha por célula)
-  - Guilherme_General_completions_<model>.jsonl (objetos de completion, auditoria)
+  - General_Raw_<model>.csv          (long: 1 linha por célula)
+  - General_completions_<model>.jsonl (objetos de completion, auditoria)
 
 Pré-requisitos:
   - variável de ambiente OPENAI_API_KEY definida
-  - arquivos Guilherme_Prompts_Questions.csv e
+  - arquivos Prompts_Questions.csv e
     Prompts_Respondent_Descriptors_General.csv na mesma pasta
 """
 
@@ -41,7 +41,7 @@ from datetime import datetime, timezone
 import pandas as pd
 from openai import OpenAI
 
-import Guilherme_Config as cfg
+import Config as cfg
 
 # openai expõe as exceções no topo do pacote; importamos de forma defensiva
 try:
@@ -70,12 +70,12 @@ try:
 except NameError:  # execução interativa / notebook
     BASE_DIR = os.getcwd()
 
-QUESTIONS_CSV = os.path.join(BASE_DIR, "Guilherme_Prompts_Questions.csv")
+QUESTIONS_CSV = os.path.join(BASE_DIR, "Prompts_Questions.csv")
 DESCRIPTORS_CSV = os.path.join(BASE_DIR, "Prompts_Respondent_Descriptors_General.csv")
 
 MODEL_SLUG = re.sub(r"[^A-Za-z0-9._-]", "-", cfg.MODEL)
-RAW_CSV = os.path.join(BASE_DIR, f"Guilherme_General_Raw_{MODEL_SLUG}.csv")
-JSONL = os.path.join(BASE_DIR, f"Guilherme_General_completions_{MODEL_SLUG}.jsonl")
+RAW_CSV = os.path.join(BASE_DIR, f"General_Raw_{MODEL_SLUG}.csv")
+JSONL = os.path.join(BASE_DIR, f"General_completions_{MODEL_SLUG}.jsonl")
 
 FIELDNAMES = [
     "run_id", "timestamp", "model", "reasoning_effort", "mode",
@@ -305,7 +305,7 @@ def main():
                   f"(input ${cfg.PRICE_INPUT_PER_1M}/1M, output ${cfg.PRICE_OUTPUT_PER_1M}/1M)")
 
     print(f"\nConcluído. Dados crus em:\n  {RAW_CSV}\n  {JSONL}")
-    print("Rode Guilherme_Part1_Scoring.py para gerar os scores e a wide table.")
+    print("Rode Part1_Scoring.py para gerar os scores e a wide table.")
 
 
 if __name__ == "__main__":

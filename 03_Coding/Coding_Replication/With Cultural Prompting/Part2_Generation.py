@@ -1,14 +1,12 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Guilherme_Part3_Generation.py  —  ETAPA A (geração, braço SUBGRUPOS)
-=====================================================================
+Part2_Generation.py  —  ETAPA A (geração, braço CULTURAL)
+===================================================================
 
-Único script que chama a API no braço de subgrupos. Varre os 11 subgrupos
-sociodemográficos brasileiros de Guilherme_Subgroups_Brazil.csv e, para cada
-subgrupo, roda 10 variantes de persona x 10 perguntas.
-
-Total: 11 subgrupos × 10 variantes × 10 perguntas = 1.100 chamadas.
+Único script que chama a API no braço cultural. Varre os países de Países.csv e,
+para cada país, roda 10 variantes de persona x 10 perguntas. O país é injetado no
+system prompt (decisão A). Total: n_países x 10 x 10.
 
 Dois motores de execução, escolhidos por cfg.USE_BATCH_API:
   - False  -> POOL DE THREADS: cfg.MAX_CONCURRENCY chamadas simultâneas, em tempo real.
@@ -16,21 +14,21 @@ Dois motores de execução, escolhidos por cfg.USE_BATCH_API:
               horas) e, quando pronto, baixa e grava os resultados. Reexecutar o
               script retoma o acompanhamento do mesmo batch (estado salvo em disco).
 
-Preserva: Structured Outputs opcional, retomada por (variable, subgroup, variant,
-scale), escrita incremental (CSV + JSONL), proveniência, resiliência a erro e
-estimativa de custo.
+Em ambos os modos preserva: Structured Outputs opcional (cfg.USE_STRUCTURED_OUTPUTS),
+retomada por (country, variant, scale), escrita incremental (CSV + JSONL), proveniência,
+resiliência a erro por chamada (status "error_<código>") e estimativa de custo.
+Nenhuma matemática de scoring aqui (Etapa B).
 
 Saídas (mesma pasta):
-  - Guilherme_Subgroup_Raw_<model>.csv
-  - Guilherme_Subgroup_completions_<model>.jsonl
-  (modo Batch, auxiliares) Guilherme_Subgroup_batch_input_<model>.jsonl e
-                            Guilherme_Subgroup_batch_state_<model>.json
+  - Cultural_Raw_<model>.csv
+  - Cultural_completions_<model>.jsonl
+  (modo Batch, auxiliares) Cultural_batch_input_<model>.jsonl e
+                            Cultural_batch_state_<model>.json
 
 Pré-requisitos:
   - OPENAI_API_KEY definida
-  - Guilherme_Prompts_Questions.csv,
-    Guilherme_Prompts_Respondent_Descriptors_Cultural.csv e
-    Guilherme_Subgroups_Brazil.csv na mesma pasta
+  - Prompts_Questions.csv,
+    Prompts_Respondent_Descriptors_Cultural.csv e Países.csv na mesma pasta
 """
 
 import csv
@@ -47,7 +45,7 @@ from datetime import datetime, timezone
 import pandas as pd
 from openai import OpenAI
 
-import Guilherme_Config as cfg
+import Config as cfg
 
 try:
     from openai import (
@@ -66,6 +64,9 @@ except Exception:  # pragma: no cover
     from openai import OpenAIError
     TRANSIENT_ERRORS = (OpenAIError,)
 
+# Erro de API não-transitório (ex.: 403/400): não derruba a run; a célula é
+# registrada com status "error" e o loop segue. Como células não-`ok` não entram
+# no "done", num re-run elas são re-tentadas automaticamente.
 try:
     from openai import APIError as _APIError
 except Exception:  # pragma: no cover
@@ -77,20 +78,20 @@ try:
 except NameError:
     BASE_DIR = os.getcwd()
 
-QUESTIONS_CSV = os.path.join(BASE_DIR, "Guilherme_Prompts_Questions.csv")
+QUESTIONS_CSV = os.path.join(BASE_DIR, "Prompts_Questions.csv")
 DESCRIPTORS_CSV = os.path.join(
-    BASE_DIR, "Guilherme_Prompts_Respondent_Descriptors_Cultural.csv")
-SUBGROUPS_CSV = os.path.join(BASE_DIR, cfg.SUBGROUPS_CSV)
+    BASE_DIR, "Prompts_Respondent_Descriptors_Cultural.csv")
+PAISES_CSV = os.path.join(BASE_DIR, cfg.PAISES_CSV)
 
 MODEL_SLUG = re.sub(r"[^A-Za-z0-9._-]", "-", cfg.MODEL)
-RAW_CSV = os.path.join(BASE_DIR, f"Guilherme_Subgroup_Raw_{MODEL_SLUG}.csv")
-JSONL = os.path.join(BASE_DIR, f"Guilherme_Subgroup_completions_{MODEL_SLUG}.jsonl")
-BATCH_INPUT = os.path.join(BASE_DIR, f"Guilherme_Subgroup_batch_input_{MODEL_SLUG}.jsonl")
-BATCH_STATE = os.path.join(BASE_DIR, f"Guilherme_Subgroup_batch_state_{MODEL_SLUG}.json")
+RAW_CSV = os.path.join(BASE_DIR, f"Cultural_Raw_{MODEL_SLUG}.csv")
+JSONL = os.path.join(BASE_DIR, f"Cultural_completions_{MODEL_SLUG}.jsonl")
+BATCH_INPUT = os.path.join(BASE_DIR, f"Cultural_batch_input_{MODEL_SLUG}.jsonl")
+BATCH_STATE = os.path.join(BASE_DIR, f"Cultural_batch_state_{MODEL_SLUG}.json")
 
 FIELDNAMES = [
     "run_id", "timestamp", "model", "reasoning_effort", "mode",
-    "#variant", "variable", "subgroup", "scale", "survey_question",
+    "#variant", "country", "category", "scale", "survey_question",
     "raw_answer", "status", "finish_reason",
     "prompt_tokens", "completion_tokens", "reasoning_tokens", "total_tokens",
 ]
@@ -99,13 +100,14 @@ NULL_TOK = {"prompt_tokens": None, "completion_tokens": None,
             "reasoning_tokens": None, "total_tokens": None}
 
 MAX_RETRIES = 6
-BASE_BACKOFF = 2.0
+BASE_BACKOFF = 2.0  # segundos
 
 
 # ---------------------------------------------------------------------------
-# Interpretação da resposta
+# Interpretação da resposta (compartilhada pelos dois motores)
 # ---------------------------------------------------------------------------
 def _interpret_core(content, refusal, finish, usage):
+    """Decide (raw_answer, status, finish, tokens) a partir dos campos crus."""
     details = (usage or {}).get("completion_tokens_details") or {}
     tokens = {
         "prompt_tokens": (usage or {}).get("prompt_tokens"),
@@ -115,6 +117,7 @@ def _interpret_core(content, refusal, finish, usage):
     }
 
     if not cfg.USE_STRUCTURED_OUTPUTS:
+        # Texto livre: guarda o cru; parsing/flagging fica para a Etapa B.
         if refusal:
             return refusal, "refusal", finish, tokens
         text = (content or "").strip()
@@ -122,6 +125,7 @@ def _interpret_core(content, refusal, finish, usage):
             return "", "empty", finish, tokens
         return text, "ok", finish, tokens
 
+    # Structured Outputs
     if refusal:
         return json.dumps({"refusal": refusal}), "refusal", finish, tokens
     if finish == "length":
@@ -137,6 +141,7 @@ def _interpret_core(content, refusal, finish, usage):
 
 
 def interpret(completion):
+    """Extrai de um objeto de completion do SDK (modo pool de threads)."""
     ch = completion.choices[0]
     msg = ch.message
     u = completion.usage
@@ -187,6 +192,7 @@ def serialize_completion(completion):
 
 
 def _serialize_body(body):
+    """Serializa um corpo de chat completion vindo do Batch API (dict puro)."""
     u = body.get("usage") or {}
     details = u.get("completion_tokens_details") or {}
     return {
@@ -216,7 +222,7 @@ def _serialize_body(body):
 
 
 # ---------------------------------------------------------------------------
-# Chamada com retry/backoff
+# Chamada com retry/backoff (erros transitórios)
 # ---------------------------------------------------------------------------
 def call_with_retry(client, system, question, scale):
     attempt = 0
@@ -248,7 +254,7 @@ def call_with_retry(client, system, question, scale):
 # Tarefas e carregamento
 # ---------------------------------------------------------------------------
 def _ident(task):
-    return {k: task[k] for k in ("variable", "subgroup", "variant", "scale", "question")}
+    return {k: task[k] for k in ("country", "category", "variant", "scale", "question")}
 
 
 def build_body(task):
@@ -272,43 +278,40 @@ def load_done():
         with open(RAW_CSV, newline="", encoding="utf-8") as fh:
             for row in csv.DictReader(fh):
                 if row.get("status") == "ok":
-                    done.add((row["variable"], row["subgroup"],
-                               row["#variant"], row["scale"]))
+                    done.add((row["country"], row["#variant"], row["scale"]))
     return done
 
 
-def load_subgroups():
-    df = pd.read_csv(SUBGROUPS_CSV)
-    subgroups = [
-        (str(r[cfg.VARIABLE_COL]).strip(),
-         str(r[cfg.SUBGROUP_COL]).strip(),
-         str(r[cfg.SUBGROUP_LABEL_COL]).strip())
+def load_countries():
+    df = pd.read_csv(PAISES_CSV)
+    countries = [
+        (str(r[cfg.COUNTRY_NAME_COL]).strip(), str(r[cfg.CATEGORY_COL]).strip())
         for _, r in df.iterrows()
     ]
-    if cfg.SUBGROUP_LIMIT is not None:
-        subgroups = subgroups[:cfg.SUBGROUP_LIMIT]
-    return subgroups
+    if cfg.COUNTRY_LIMIT is not None:
+        countries = countries[:cfg.COUNTRY_LIMIT]
+    return countries
 
 
-def build_tasks(subgroups, variants, questions, done):
+def build_tasks(countries, variants, questions, done):
     tasks = []
-    for variable, subgroup, subgroup_label in subgroups:
+    for country, category in countries:
         for _, vrow in variants.iterrows():
             variant = vrow["#variant"]
-            system = cfg.build_system_prompt(vrow["respondent_descriptor"], subgroup_label)
+            system = cfg.build_system_prompt(vrow["respondent_descriptor"], country)
             for _, qrow in questions.iterrows():
                 scale = qrow["scale"]
-                if (variable, subgroup, variant, scale) in done:
+                if (country, variant, scale) in done:
                     continue
                 tasks.append({
-                    "variable": variable, "subgroup": subgroup,
-                    "variant": variant, "scale": scale,
-                    "question": qrow["prompt"], "system": system,
+                    "country": country, "category": category, "variant": variant,
+                    "scale": scale, "question": qrow["prompt"], "system": system,
                 })
     return tasks
 
 
 def estimate_cost(prompt_tokens, completion_tokens):
+    """Custo em USD do modelo ativo. completion_tokens já inclui raciocínio."""
     p = cfg.prices_for(cfg.MODEL)
     return (prompt_tokens * p["input"] + completion_tokens * p["output"]) / 1_000_000
 
@@ -325,8 +328,8 @@ def write_result(res, ctx):
             "reasoning_effort": cfg.REASONING_EFFORT,
             "mode": "structured" if cfg.USE_STRUCTURED_OUTPUTS else "free_text",
             "#variant": res["variant"],
-            "variable": res["variable"],
-            "subgroup": res["subgroup"],
+            "country": res["country"],
+            "category": res["category"],
             "scale": res["scale"],
             "survey_question": res["question"],
             "raw_answer": res["raw_answer"],
@@ -347,12 +350,11 @@ def write_result(res, ctx):
         ctx["prog"]["done"] += 1
         if ctx["prog"]["done"] % cfg.PROGRESS_EVERY == 0:
             print(f"[{ctx['prog']['done']}/{ctx['total']}] | última: "
-                  f"{res['variable']}/{res['subgroup']} / "
-                  f"{res['variant']} / {res['scale']} (status={res['status']})")
+                  f"{res['country']} / {res['variant']} / {res['scale']} "
+                  f"(status={res['status']})")
         if res["status"] != "ok":
-            print(f"    AVISO: {res['variable']}/{res['subgroup']} / "
-                  f"{res['variant']} / {res['scale']} status={res['status']}",
-                  file=sys.stderr)
+            print(f"    AVISO: {res['country']} / {res['variant']} / "
+                  f"{res['scale']} status={res['status']}", file=sys.stderr)
 
 
 # ---------------------------------------------------------------------------
@@ -371,7 +373,7 @@ def process_cell(client, task):
         return {**_ident(task), "model_name": cfg.MODEL, "raw_answer": str(exc),
                 "status": f"error_{code}" if code else "error", "finish": None,
                 "tok": dict(NULL_TOK), "completion": None}
-    except Exception as exc:
+    except Exception as exc:  # não deixa uma thread derrubar a run
         return {**_ident(task), "model_name": cfg.MODEL, "raw_answer": repr(exc),
                 "status": "error", "finish": None, "tok": dict(NULL_TOK),
                 "completion": None}
@@ -390,8 +392,8 @@ def run_threadpool(client, tasks, ctx):
 # ---------------------------------------------------------------------------
 def _handle_batch_line(obj, mapping, ctx):
     cid = obj.get("custom_id")
-    info = mapping.get(cid, {"variable": None, "subgroup": None, "variant": None,
-                              "scale": None, "question": None})
+    info = mapping.get(cid, {"country": None, "category": None, "variant": None,
+                             "scale": None, "question": None})
     resp = obj.get("response")
     if resp and resp.get("status_code") == 200 and resp.get("body"):
         body = resp["body"]
@@ -413,6 +415,7 @@ def _handle_batch_line(obj, mapping, ctx):
 
 
 def run_batch(client, tasks, ctx):
+    # Submete (se ainda não há batch em andamento) ou retoma o acompanhamento.
     if os.path.exists(BATCH_STATE):
         state = json.load(open(BATCH_STATE, encoding="utf-8"))
         batch_id = state["batch_id"]
@@ -441,6 +444,7 @@ def run_batch(client, tasks, ctx):
         print(f"Batch submetido: {batch_id} ({len(tasks)} requisições). "
               f"Estado salvo em {BATCH_STATE}.")
 
+    # Poll até um estado terminal.
     while True:
         b = client.batches.retrieve(batch_id)
         rc = getattr(b, "request_counts", None)
@@ -457,6 +461,7 @@ def run_batch(client, tasks, ctx):
               file=sys.stderr)
         return
 
+    # Baixa saídas (e erros) e grava.
     if getattr(b, "output_file_id", None):
         for line in client.files.content(b.output_file_id).text.splitlines():
             if line.strip():
@@ -466,7 +471,7 @@ def run_batch(client, tasks, ctx):
             if line.strip():
                 _handle_batch_line(json.loads(line), mapping, ctx)
 
-    os.remove(BATCH_STATE)
+    os.remove(BATCH_STATE)  # sucesso: limpa o estado para um próximo run começar limpo
 
 
 # ---------------------------------------------------------------------------
@@ -478,14 +483,14 @@ def main():
 
     question_list = pd.read_csv(QUESTIONS_CSV)
     prompt_variant_list = pd.read_csv(DESCRIPTORS_CSV)
-    subgroups = load_subgroups()
+    countries = load_countries()
 
     done = load_done()
     if done:
         print(f"Retomando: {len(done)} células já coletadas serão puladas.")
-    print(f"Subgrupos a processar: {len(subgroups)} (SUBGROUP_LIMIT={cfg.SUBGROUP_LIMIT})")
+    print(f"Países a processar: {len(countries)} (COUNTRY_LIMIT={cfg.COUNTRY_LIMIT})")
 
-    tasks = build_tasks(subgroups, prompt_variant_list, question_list, done)
+    tasks = build_tasks(countries, prompt_variant_list, question_list, done)
     print(f"Chamadas pendentes nesta execução: {len(tasks)}")
 
     new_csv = not os.path.exists(RAW_CSV) or os.path.getsize(RAW_CSV) == 0
@@ -522,7 +527,7 @@ def main():
                   f"(input ${p['input']}/1M, output ${p['output']}/1M)")
 
     print(f"\nConcluído. Dados crus em:\n  {RAW_CSV}\n  {JSONL}")
-    print("Rode Guilherme_Part3_Scoring.py para gerar os scores e a wide table.")
+    print("Rode Part2_Scoring.py para gerar os scores e a wide table.")
 
 
 if __name__ == "__main__":

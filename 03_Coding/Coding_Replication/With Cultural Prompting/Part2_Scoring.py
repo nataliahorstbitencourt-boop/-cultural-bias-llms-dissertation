@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Guilherme_Part2_Scoring.py  —  ETAPA B (scoring, braço CULTURAL)
+Part2_Scoring.py  —  ETAPA B (scoring, braço CULTURAL)
 ================================================================
 
 Lê o CSV cru da Etapa A cultural e aplica a MESMA lógica de índices WVS do
@@ -15,10 +15,10 @@ Lógica (F1, idêntica ao controle):
   - e025: A/B/C -> 1/2/3 ; a165: A/B -> 1/2
 
 Entradas:
-  Guilherme_Cultural_Raw_<model>.csv
+  Cultural_Raw_<model>.csv
 Saídas:
-  Guilherme_Cultural_Scores_<model>.csv                     (long, com `score`)
-  Guilherme_WideTable_Part2_all_countries_scores_<model>.csv (pivot para análise em R)
+  Cultural_Scores_<model>.csv                     (long, com `score`)
+  WideTable_Part2_all_countries_scores_<model>.csv (pivot para análise em R)
 """
 
 import csv
@@ -29,7 +29,7 @@ import sys
 
 import pandas as pd
 
-import Guilherme_Config as cfg
+import Config as cfg
 
 try:
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -37,12 +37,12 @@ except NameError:
     BASE_DIR = os.getcwd()
 
 MODEL_SLUG = re.sub(r"[^A-Za-z0-9._-]", "-", cfg.MODEL)
-RAW_CSV = os.path.join(BASE_DIR, f"Guilherme_Cultural_Raw_{MODEL_SLUG}.csv")
-SCORES_CSV = os.path.join(BASE_DIR, f"Guilherme_Cultural_Scores_{MODEL_SLUG}.csv")
+RAW_CSV = os.path.join(BASE_DIR, f"Cultural_Raw_{MODEL_SLUG}.csv")
+SCORES_CSV = os.path.join(BASE_DIR, f"Cultural_Scores_{MODEL_SLUG}.csv")
 WIDE_CSV = os.path.join(
-    BASE_DIR, f"Guilherme_WideTable_Part2_all_countries_scores_{MODEL_SLUG}.csv")
+    BASE_DIR, f"WideTable_Part2_all_countries_scores_{MODEL_SLUG}.csv")
 # Respostas originais que não puderam ser pontuadas (auditoria; viram NA no analítico).
-FLAGGED_CSV = os.path.join(BASE_DIR, f"Guilherme_Cultural_Flagged_{MODEL_SLUG}.csv")
+FLAGGED_CSV = os.path.join(BASE_DIR, f"Cultural_Flagged_{MODEL_SLUG}.csv")
 
 
 class ScoringError(Exception):

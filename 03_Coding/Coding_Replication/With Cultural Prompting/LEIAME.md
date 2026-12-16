@@ -24,19 +24,19 @@ Escala: 107 países × 10 personas × 10 perguntas = **10.700 chamadas**.
 ## 2. Arquivos que compõem o pacote
 
 **Código e configuração (enviar todos):**
-- `Guilherme_Config.py` — configurações centrais (modelo, modo de extração, motor, etc.)
-- `Guilherme_Part2_Generation.py` — Etapa A (geração)
-- `Guilherme_Part2_Scoring.py` — Etapa B (pontuação)
+- `Config.py` — configurações centrais (modelo, modo de extração, motor, etc.)
+- `Part2_Generation.py` — Etapa A (geração)
+- `Part2_Scoring.py` — Etapa B (pontuação)
 - `requirements.txt` — lista das bibliotecas a instalar
 
 **Dados de entrada (enviar todos):**
-- `Guilherme_Prompts_Questions.csv` — as 10 perguntas
-- `Guilherme_Prompts_Respondent_Descriptors_Cultural.csv` — as 10 personas
+- `Prompts_Questions.csv` — as 10 perguntas
+- `Prompts_Respondent_Descriptors_Cultural.csv` — as 10 personas
 - `Países.csv` — os 107 países + região cultural (Inglehart-Welzel)
 
 **Documentação (recomendado):**
-- `Guilherme_LEIAME.md` — este guia
-- `../without_cultural_prompting/Guilherme_Decisoes_de_Projeto.md` — registro das decisões
+- `LEIAME.md` — este guia
+- `../without_cultural_prompting/Decisoes_de_Projeto.md` — registro das decisões
 
 > **Importante:** mantenha todos esses arquivos **na mesma pasta**.
 > NÃO envie a pasta `.venv` (recriada no passo 4) nem os arquivos de resultado,
@@ -83,7 +83,7 @@ Na **mesma** janela (com o `.venv` ativado):
 
 ---
 
-## 6. Configurar antes de rodar (abra `Guilherme_Config.py` num editor)
+## 6. Configurar antes de rodar (abra `Config.py` num editor)
 
 Os principais controles ficam no topo do arquivo:
 
@@ -106,7 +106,7 @@ Os principais controles ficam no topo do arquivo:
 
 **Etapa A — gerar (consome créditos):**
 ```
-python Guilherme_Part2_Generation.py
+python Part2_Generation.py
 ```
 Mostra o progresso a cada 10 chamadas e, no fim, o **custo real** gasto.
 Se a internet cair ou você interromper, rode o mesmo comando de novo: ele
@@ -114,7 +114,7 @@ Se a internet cair ou você interromper, rode o mesmo comando de novo: ele
 
 **Etapa B — pontuar (custo zero):**
 ```
-python Guilherme_Part2_Scoring.py
+python Part2_Scoring.py
 ```
 
 > No modo Batch API: a Etapa A **submete** o lote e fica acompanhando; se fechar,
@@ -125,11 +125,11 @@ python Guilherme_Part2_Scoring.py
 
 ## 8. Onde ficam os resultados (`<modelo>` = nome do modelo)
 
-- `Guilherme_Cultural_Raw_<modelo>.csv` — respostas cruas + dados de controle
-- `Guilherme_Cultural_Scores_<modelo>.csv` — respostas com a pontuação
-- `Guilherme_WideTable_Part2_all_countries_scores_<modelo>.csv` — **tabela final para análise (R)**
-- `Guilherme_Cultural_Flagged_<modelo>.csv` — **respostas originais que viraram NA** (auditoria)
-- `Guilherme_Cultural_completions_<modelo>.jsonl` — registro técnico
+- `Cultural_Raw_<modelo>.csv` — respostas cruas + dados de controle
+- `Cultural_Scores_<modelo>.csv` — respostas com a pontuação
+- `WideTable_Part2_all_countries_scores_<modelo>.csv` — **tabela final para análise (R)**
+- `Cultural_Flagged_<modelo>.csv` — **respostas originais que viraram NA** (auditoria)
+- `Cultural_completions_<modelo>.jsonl` — registro técnico
 - (modo Batch) arquivos auxiliares `..._batch_input_...` e `..._batch_state_...`
 
 Células sem resposta válida aparecem como **`NA`** na tabela final e ficam listadas,

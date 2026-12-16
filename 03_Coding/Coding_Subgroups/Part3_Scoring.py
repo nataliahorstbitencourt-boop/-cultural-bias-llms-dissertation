@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Guilherme_Part3_Scoring.py  —  ETAPA B (scoring, braço SUBGRUPOS)
+Part3_Scoring.py  —  ETAPA B (scoring, braço SUBGRUPOS)
 =================================================================
 
 Lê o CSV cru da Etapa A de subgrupos e aplica a MESMA lógica de índices WVS dos
@@ -15,11 +15,11 @@ Lógica (F1, idêntica aos braços anteriores):
   - e025: A/B/C -> 1/2/3 ; a165: A/B -> 1/2
 
 Entradas:
-  Guilherme_Subgroup_Raw_<model>.csv
+  Subgroup_Raw_<model>.csv
 Saídas:
-  Guilherme_Subgroup_Scores_<model>.csv                  (long, com `score`)
-  Guilherme_WideTable_Part3_subgroup_scores_<model>.csv  (pivot para análise em R)
-  Guilherme_Subgroup_Flagged_<model>.csv                 (respostas que viraram NA)
+  Subgroup_Scores_<model>.csv                  (long, com `score`)
+  WideTable_Part3_subgroup_scores_<model>.csv  (pivot para análise em R)
+  Subgroup_Flagged_<model>.csv                 (respostas que viraram NA)
 """
 
 import csv
@@ -30,7 +30,7 @@ import sys
 
 import pandas as pd
 
-import Guilherme_Config as cfg
+import Config as cfg
 
 try:
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -38,11 +38,11 @@ except NameError:
     BASE_DIR = os.getcwd()
 
 MODEL_SLUG = re.sub(r"[^A-Za-z0-9._-]", "-", cfg.MODEL)
-RAW_CSV = os.path.join(BASE_DIR, f"Guilherme_Subgroup_Raw_{MODEL_SLUG}.csv")
-SCORES_CSV = os.path.join(BASE_DIR, f"Guilherme_Subgroup_Scores_{MODEL_SLUG}.csv")
+RAW_CSV = os.path.join(BASE_DIR, f"Subgroup_Raw_{MODEL_SLUG}.csv")
+SCORES_CSV = os.path.join(BASE_DIR, f"Subgroup_Scores_{MODEL_SLUG}.csv")
 WIDE_CSV = os.path.join(
-    BASE_DIR, f"Guilherme_WideTable_Part3_subgroup_scores_{MODEL_SLUG}.csv")
-FLAGGED_CSV = os.path.join(BASE_DIR, f"Guilherme_Subgroup_Flagged_{MODEL_SLUG}.csv")
+    BASE_DIR, f"WideTable_Part3_subgroup_scores_{MODEL_SLUG}.csv")
+FLAGGED_CSV = os.path.join(BASE_DIR, f"Subgroup_Flagged_{MODEL_SLUG}.csv")
 
 
 class ScoringError(Exception):

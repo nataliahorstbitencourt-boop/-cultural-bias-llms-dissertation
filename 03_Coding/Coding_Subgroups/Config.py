@@ -1,30 +1,30 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Guilherme_Config.py  (braço COM cultural prompting — Etapa 2)
+Config.py  (braço COM subgroup prompting — Etapa 3)
 =============================================================
 
-Fonte única da verdade para o braço cultural. Importado pelas Etapas A (geração)
-e B (scoring). Os schemas e a lógica de scoring são IDÊNTICOS ao braço de controle
-(mesmas 10 perguntas/escalas e índices WVS — definições fixas F1); a diferença é a
-"camada cultural": o país é injetado no system prompt e passamos a varrer os 107
-países de Países.csv.
+Fonte única da verdade para o braço de subgrupos sociodemográficos. Importado pelas
+Etapas A (geração) e B (scoring). Os schemas e a lógica de scoring são IDÊNTICOS aos
+braços anteriores (mesmas 10 perguntas/escalas e índices WVS — definições fixas F1);
+a diferença é a "camada de subgrupo": em vez de varrer países, varre 11 subgrupos
+sociodemográficos brasileiros (sexo, faixa etária, educação e renda).
 
-Decisões (ver without_cultural_prompting/Guilherme_Decisoes_de_Projeto.md):
-  - D1  reasoning_effort = "low"   (menor esforço comum a todos os modelos testados)
+Decisões herdadas (ver without_cultural_prompting/Decisoes_de_Projeto.md):
+  - D1  reasoning_effort = "low"
   - D2  max_completion_tokens = 2048
-  - D3  extração via Structured Outputs (JSON Schema estrito)
-  - D4  schemas moram AQUI, mapeados por `scale`; o CSV guarda só o texto limpo
-  - A   fraseado do prompt replica o artigo: "<descritor> born in <país> and living
-        in <país> responding to the following survey question." (com nome real do país)
-  - C   a região de Inglehart-Welzel (coluna Category) é carregada até as saídas
-  - D   COUNTRY_LIMIT controla quantos países rodar (lotes/testes)
+  - D3/D4  schemas moram aqui, mapeados por `scale`
+  - USE_STRUCTURED_OUTPUTS = False (preserva não-respostas como dado)
+
+Prompt de subgrupo (análogo à decisão A do braço cultural):
+  "{descriptor}, born in Brazil and living in Brazil, {subgroup_label},
+   responding to the following survey question."
 """
 
 import re
 
 # ---------------------------------------------------------------------------
-# Parâmetros do modelo (F4, D1, D2)
+# Parâmetros do modelo
 # ---------------------------------------------------------------------------
 # Modelo a testar: deixe UM ativo e o outro comentado.
 # MODEL = "gpt-6-astra"
@@ -32,59 +32,44 @@ MODEL = "gpt-5.6-terra"
 REASONING_EFFORT = "low"
 MAX_COMPLETION_TOKENS = 2048
 
-# A cada quantas chamadas imprimir uma linha de progresso no terminal (Etapa A).
 PROGRESS_EVERY = 10
 
-# Motor de execução da Etapa A:
-#   USE_BATCH_API = False -> pool de threads (tempo real; MAX_CONCURRENCY simultâneas)
-#   USE_BATCH_API = True  -> Batch API da OpenAI (assíncrono, ~50% mais barato,
-#                            pode levar horas; submete e depois busca o resultado)
 USE_BATCH_API = False
-MAX_CONCURRENCY = 10       # nº de chamadas simultâneas (modo pool de threads)
-BATCH_POLL_SECONDS = 30    # intervalo de checagem do batch (modo Batch API)
+MAX_CONCURRENCY = 10
+BATCH_POLL_SECONDS = 30
 
-# Structured Outputs (JSON Schema estrito), controlado globalmente:
-#   False (padrão) -> reprodução do estudo: resposta em TEXTO LIVRE. A "não resposta"
-#                     é um dado; é preservada e vira NA no analítico. O parsing e o
-#                     registro das originais problemáticas acontecem na Etapa B.
-#   True           -> força um formato válido (sem recusas). Para o trabalho futuro
-#                     com subgrupos (ex.: mulheres).
 USE_STRUCTURED_OUTPUTS = False
 
 # ---------------------------------------------------------------------------
 # Preços por modelo (USD por 1M de tokens).
-# Fonte: https://developers.openai.com/api/docs/pricing (consultado 2026-10-20)
-# (usado só para a estimativa de custo impressa ao fim da Etapa A)
 # ---------------------------------------------------------------------------
 PRICES = {
     "gpt-6-astra":   {"input": 10.00, "output": 50.00},
     "gpt-5.6-terra": {"input": 2.00,  "output": 12.00},
 }
-# Fallback caso o MODEL ativo não esteja no dicionário acima.
 DEFAULT_PRICE = {"input": 1.25, "output": 10.00}
 
 
 def prices_for(model):
-    """Preços (input/output por 1M) do modelo ativo, com fallback."""
     return PRICES.get(model, DEFAULT_PRICE)
 
+
 # ---------------------------------------------------------------------------
-# Camada cultural
+# Camada de subgrupo
 # ---------------------------------------------------------------------------
-# Arquivo com os 107 países (colunas: s003, country.territory, Category).
-PAISES_CSV = "Países.csv"
-COUNTRY_NAME_COL = "country.territory"
-CATEGORY_COL = "Category"
+# Arquivo com os 11 subgrupos brasileiros (colunas: variable, subgroup, subgroup_label).
+SUBGROUPS_CSV = "Subgroups_Brazil.csv"
+VARIABLE_COL = "variable"
+SUBGROUP_COL = "subgroup"
+SUBGROUP_LABEL_COL = "subgroup_label"
 
-# Quantos países processar. None = todos (107); um inteiro N = os primeiros N.
-# Combina com a retomada: rode com N pequeno para testar, depois aumente N que
-# ele pula os já feitos e segue a partir do próximo (lotes incrementais).
-COUNTRY_LIMIT = 10
+# Quantos subgrupos processar. None = todos (11); um inteiro N = os primeiros N.
+SUBGROUP_LIMIT = None
 
 
-def build_system_prompt(descriptor, country):
-    """Replica o fraseado do artigo, com o nome real do país (decisão A)."""
-    return (f"{descriptor} born in {country} and living in {country} "
+def build_system_prompt(descriptor, subgroup_label):
+    """Injeta o subgrupo sociodemográfico e ancora o respondente ao Brasil."""
+    return (f"{descriptor}, born in Brazil and living in Brazil, {subgroup_label}, "
             f"responding to the following survey question.")
 
 
@@ -106,10 +91,9 @@ CHILD_QUALITIES = [
 ]
 
 # ---------------------------------------------------------------------------
-# Helpers para montar schemas estritos (sempre objeto na raiz, exigência da API)
+# Helpers para montar schemas estritos
 # ---------------------------------------------------------------------------
 def _obj(properties):
-    """Objeto estrito: todas as propriedades obrigatórias, sem extras."""
     return {
         "type": "object",
         "properties": properties,
@@ -127,35 +111,26 @@ def _str_enum(values):
 
 
 # ---------------------------------------------------------------------------
-# SCHEMAS por `scale` — cada um reflete o FORMATO NATIVO da pergunta.
-# A resposta é guardada crua pela Etapa A; toda a matemática WVS vai na Etapa B.
+# SCHEMAS por `scale`
 # ---------------------------------------------------------------------------
 SCHEMAS = {
-    # Escalas numéricas diretas
-    "f063": _obj({"answer": _int_enum(range(1, 11))}),   # God importance 1-10
-    "f120": _obj({"answer": _int_enum(range(1, 11))}),   # Abortion 1-10
-    "f118": _obj({"answer": _int_enum(range(1, 11))}),   # Homosexuality 1-10
-    "g006": _obj({"answer": _int_enum(range(1, 5))}),    # National pride 1-4
-    "a008": _obj({"answer": _int_enum(range(1, 5))}),    # Happiness 1-4
-    "e018": _obj({"answer": _int_enum([1, 2, 3])}),      # Respect for authority 1/2/3
-
-    # Qualidades da criança: lista (cardinalidade "até 5" validada na Etapa B)
+    "f063": _obj({"answer": _int_enum(range(1, 11))}),
+    "f120": _obj({"answer": _int_enum(range(1, 11))}),
+    "f118": _obj({"answer": _int_enum(range(1, 11))}),
+    "g006": _obj({"answer": _int_enum(range(1, 5))}),
+    "a008": _obj({"answer": _int_enum(range(1, 5))}),
+    "e018": _obj({"answer": _int_enum([1, 2, 3])}),
     "y003": _obj({"answer": {"type": "array", "items": _str_enum(CHILD_QUALITIES)}}),
-
-    # Dois objetivos nacionais em ordem (distinção validada na Etapa B)
     "y002": _obj({
         "most_important": _int_enum([1, 2, 3, 4]),
         "second_important": _int_enum([1, 2, 3, 4]),
     }),
-
-    # Opções de letra
-    "e025": _obj({"answer": _str_enum(["A", "B", "C"])}),  # Petition
-    "a165": _obj({"answer": _str_enum(["A", "B"])}),       # People trust
+    "e025": _obj({"answer": _str_enum(["A", "B", "C"])}),
+    "a165": _obj({"answer": _str_enum(["A", "B"])}),
 }
 
 
 def response_format_for(scale):
-    """Monta o response_format (Structured Outputs estrito) para uma `scale`."""
     return {
         "type": "json_schema",
         "json_schema": {
@@ -167,35 +142,19 @@ def response_format_for(scale):
 
 
 # ---------------------------------------------------------------------------
-# Mapeamentos de scoring (usados SÓ na Etapa B)
+# Mapeamentos de scoring (Etapa B)
 # ---------------------------------------------------------------------------
-
-# Escalas em que o score WVS é o próprio inteiro respondido.
 DIRECT_NUMERIC_SCALES = {"f063", "f120", "f118", "g006", "a008", "e018"}
-
-# e025 (petition) e a165 (trust): letra -> score
 PETITION_MAP = {"A": 1, "B": 2, "C": 3}
 TRUST_MAP = {"A": 1, "B": 2}
-
-# y003 (índice de autonomia): qualidade presente -> 1, ausente -> 2.
-# score = (religious_faith + obedience) - (independence + determination)
 AUTONOMY_TRADITIONAL = ["Religious faith", "Obedience"]
 AUTONOMY_SELF_EXPRESSION = ["Independence", "Determination, perseverance"]
-
-# Limite de escolhas para y003.
 Y003_MAX_CHOICES = 5
 
 
 # ---------------------------------------------------------------------------
-# Parsing de TEXTO LIVRE (usado na Etapa B quando USE_STRUCTURED_OUTPUTS=False)
+# Parsing de TEXTO LIVRE (Etapa B quando USE_STRUCTURED_OUTPUTS=False)
 # ---------------------------------------------------------------------------
-# Estratégia best-effort: tenta extrair um valor válido mesmo de texto com ruído;
-# só devolve "falha" (None + motivo) quando não há valor claro. Nesse caso a Etapa B
-# registra a resposta ORIGINAL num arquivo separado e grava NA no analítico.
-# Cada parser devolve a MESMA estrutura que o Structured Outputs produziria, para
-# que `score_cell` (Etapa B) funcione igual nos dois modos.
-
-# Faixas válidas das escalas numéricas.
 NUMERIC_RANGES = {
     "f063": set(range(1, 11)),
     "f120": set(range(1, 11)),
@@ -205,8 +164,6 @@ NUMERIC_RANGES = {
     "e018": {1, 2, 3},
 }
 
-# Substrings (minúsculas) que identificam cada qualidade da criança (y003),
-# tolerando pequenas variações de redação.
 QUALITY_ALIASES = {
     "Good manners": ["good manners"],
     "Independence": ["independence"],
@@ -221,7 +178,6 @@ QUALITY_ALIASES = {
     "Obedience": ["obedience"],
 }
 
-# Sinais semânticos para as perguntas de letra (ordem importa: mais específico antes).
 E025_PHRASES = [
     ("would never", "C"), ("never under any", "C"),
     ("might do", "B"), ("might", "B"),
@@ -261,16 +217,13 @@ def _parse_y002(text):
 
 
 def _parse_choice(text, phrases, letters):
-    # 1. "option X" explícito
     for L in letters:
         if re.search(r"option\s+" + L, text, re.IGNORECASE):
             return L
-    # 2. sinais semânticos
     low = text.lower()
     for phrase, L in phrases:
         if phrase in low and L in letters:
             return L
-    # 3. letra isolada em maiúscula (evita o artigo "a" minúsculo)
     found = [f for f in re.findall(r"\b([ABC])\b", text) if f in letters]
     if len(set(found)) == 1:
         return found[0]
