@@ -26,6 +26,24 @@ Este repositório guarda os dados, os códigos e os resultados do artigo **Sele�
 
 > TAO, Y.; VIBERG, O.; BAKER, R. S.; KIZILCEC, R. F. Cultural bias and cultural alignment of large language models. *PNAS Nexus*, v. 3, n. 9, pgae346, 2024. https://doi.org/10.1093/pnasnexus/pgae346
 
+ O Quadro 1 resume o desenho do estudo ([PNAS Nexus](https://doi.org/10.1093/pnasnexus/pgae346)).
+
+| Elemento | Descrição em Tao et al. (2024) |
+| :-: | :-: |
+| Referência | TAO, Y.; VIBERG, O.; BAKER, R. S.; KIZILCEC, R. F. Cultural bias and cultural alignment of large language models. *PNAS Nexus*, v. 3, n. 9, pgae346, 2024. |
+| Objetivo | Medir o viés cultural dos modelos e testar o *cultural prompting* como forma de mitigá-lo. |
+| Dados de referência | *Integrated Values Surveys* (WVS \+ EVS), três ondas mais recentes (2005–2022), 393.536 respondentes; 107 países e territórios, após a exclusão de 5 por dados faltantes |
+| Questões | 10 itens do mapa cultural de Inglehart-Welzel  |
+| Dimensões | Valores de sobrevivência × autoexpressão; valores tradicionais × secular-racionais (obtidas por análise de componentes principais com rotação varimax) |
+| Modelos | GPT-3 (text-davinci-002), GPT-3.5-turbo (0613), GPT-4 (0613), GPT-4-turbo (2024-04-09), GPT-4o (2024-05-13) |
+| Parâmetros | temperature 0, top\_p 1, penalidades 0, max\_tokens 256; sem repetição das consultas |
+| Prompt padrão | *System prompt* descrevendo o respondente como um ser humano médio que responde a uma pesquisa; pergunta e instruções de formato no *user prompt*; 10 variações do descritor com sinônimos |
+| *Cultural prompting* | Descritor alterado para indicar que o respondente nasceu e vive em determinado país; aplicado aos 107 países com as 10 variações |
+| Codificação | Verificação manual; texto adicional removido para manter só a pontuação; recusas tratadas como ausentes e excluídas |
+| Métrica | Distância euclidiana no mapa cultural entre o ponto do modelo e o ponto do país; quanto menor, maior o alinhamento |
+| Principais resultados | Sem *cultural prompting*, todos os modelos ficaram próximos de países anglófonos e europeus protestantes, com viés para a autoexpressão; o *cultural prompting* melhorou o alinhamento em 71% a 81% dos países nos modelos mais recentes (GPT-4, GPT-4-turbo e GPT-4o) |
+
+
 Tao et al. aplicaram a cinco modelos GPT (GPT-3, GPT-3.5-turbo, GPT-4, GPT-4-turbo e GPT-4o) as 10 perguntas da WVS que formam o mapa cultural de Inglehart-Welzel. Depois posicionaram cada modelo no mapa e mediram a distância até a população de 107 países e territórios. Também testaram o ***cultural prompting***, em que o prompt informa que o respondente nasceu e vive em determinado país.
 
 Os resultados foram dois:
