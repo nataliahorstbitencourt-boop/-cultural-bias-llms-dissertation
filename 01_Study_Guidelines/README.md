@@ -1,4 +1,4 @@
-# Guia do estudo (EU VOU MUDAR AQUI AINDA, ESSE O CLAUDE QUE FEZ).
+# Guia do estudo
 
 
 
