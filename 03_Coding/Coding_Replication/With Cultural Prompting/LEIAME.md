@@ -89,13 +89,13 @@ Os principais controles ficam no topo do arquivo:
 
 - `MODEL` — qual IA usar. Há **duas linhas**, uma comentada (começa com `#`). Deixe
   ativa a do modelo que você vai testar (ex.: `gpt-5.6-terra`).
-- `COUNTRY_LIMIT` — **quantos países** processar. Comece com um número **pequeno**
-  (ex.: `2`) para testar; `None` roda os 107. Combina com a retomada: aumentar o
+- `COUNTRY_LIMIT` — **quantos países** processar. Vem como `None` (os 107, como na
+  coleta). Para testar, use um número **pequeno** (ex.: `2`). Combina com a retomada: aumentar o
   número depois continua de onde parou.
 - `USE_STRUCTURED_OUTPUTS` — `False` (padrão) = resposta em texto livre (reprodução
   do estudo). `True` = formato garantido (uso futuro, ex.: subgrupos).
-- `USE_BATCH_API` — `False` (padrão) = **pool de threads** (tempo real, rápido).
-  `True` = **Batch API** (assíncrono, ~50% mais barato, pode levar horas).
+- `USE_BATCH_API` — `True` (padrão, usado na coleta) = **Batch API** (assíncrono,
+  ~50% mais barato, pode levar horas). `False` = **pool de threads** (tempo real, rápido).
 - `MAX_CONCURRENCY` — nº de chamadas simultâneas no modo threads (padrão `10`).
 
 > Não precisa mexer em `REASONING_EFFORT` (fica `low`, aceito por todos os modelos).

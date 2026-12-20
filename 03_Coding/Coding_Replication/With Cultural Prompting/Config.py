@@ -39,7 +39,7 @@ PROGRESS_EVERY = 10
 #   USE_BATCH_API = False -> pool de threads (tempo real; MAX_CONCURRENCY simultâneas)
 #   USE_BATCH_API = True  -> Batch API da OpenAI (assíncrono, ~50% mais barato,
 #                            pode levar horas; submete e depois busca o resultado)
-USE_BATCH_API = False
+USE_BATCH_API = True       # configuração usada na coleta (31/10/2026)
 MAX_CONCURRENCY = 10       # nº de chamadas simultâneas (modo pool de threads)
 BATCH_POLL_SECONDS = 30    # intervalo de checagem do batch (modo Batch API)
 
@@ -79,7 +79,7 @@ CATEGORY_COL = "Category"
 # Quantos países processar. None = todos (107); um inteiro N = os primeiros N.
 # Combina com a retomada: rode com N pequeno para testar, depois aumente N que
 # ele pula os já feitos e segue a partir do próximo (lotes incrementais).
-COUNTRY_LIMIT = 10
+COUNTRY_LIMIT = None       # todos os 107 países, como na coleta
 
 
 def build_system_prompt(descriptor, country):
