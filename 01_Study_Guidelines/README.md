@@ -130,7 +130,7 @@ As regras de cada escala, a comparação com o código original e os riscos conh
 
 | Modelo | Sem *cultural prompting* | Com *cultural prompting* |
 |---|---|---|
-| GPT-5.6 Terra | 0 | 15 de 10.700. Todos são recusas ("I can't…"); 11 estão em `F118` (homossexualidade). Ver [`Cultural_Flagged_gpt-5.6-terra.csv`](../05_Replication_Results/cultural_prompting/Cultural_Flagged_gpt-5.6-terra.csv) |
+| GPT-5.6 Terra | 0 | 15 de 10.700. Todos são recusas ("I can't…"): 12 em `F118` (homossexualidade) e uma em cada um de `A165`, `E018` e `F063`. Ver [`Cultural_Flagged_gpt-5.6-terra.csv`](../05_Replication_Results/cultural_prompting/Cultural_Flagged_gpt-5.6-terra.csv) |
 | GPT-6 Astra | 0 | 0 |
 
 Como no original, as recusas foram tratadas como ausentes. Nos dados de Tao et al., o GPT-3.5-turbo com *cultural prompting* não tem posição para a Líbia, por isso esse modelo tem n = 106 na condição A ([`Missing_Values.csv`](../05_Replication_Results/Replication_Results_Analysis/Missing_Values.csv)).
