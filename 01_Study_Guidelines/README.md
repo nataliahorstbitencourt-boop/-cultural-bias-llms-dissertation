@@ -58,7 +58,7 @@ Os materiais originais estão em [`02_Original_Article`](../02_Original_Article/
 
 ## 3. Instrumento: as 10 perguntas do mapa
 
-As perguntas são as de Tao et al., em inglês e sem alterações (dissertação, seção 4.3). O texto exato enviado aos modelos está em [`Prompts_Questions.csv`](../03_Coding/Coding_Replication/Without%20Cultural%20Prompting/Prompts_Questions.csv). Veja também [`Questions_Cultural_Map`](Questions_Cultural_Map.md).
+As perguntas são as de Tao et al., em inglês e sem alterações (dissertação, seção 5.3). O texto exato enviado aos modelos está em [`Prompts_Questions.csv`](../03_Coding/Coding_Replication/Without%20Cultural%20Prompting/Prompts_Questions.csv). Veja também [`Questions_Cultural_Map`](Questions_Cultural_Map.md).
 
 | Código WVS | Tema | Escala | Dimensão |
 |---|---|---|---|
@@ -77,7 +77,7 @@ Fonte da classificação: Inglehart e Welzel (2009, p. 77).
 
 ---
 
-## 4. Desenho da coleta (dissertação, seções 4.2 a 4.5)
+## 4. Desenho da coleta (dissertação, seções 5.2 a 5.5)
 
 O estudo mantém os **dois braços** do original:
 
@@ -100,7 +100,7 @@ O estudo mantém os **dois braços** do original:
 | Parâmetros | temperature 0, top_p 1, penalidades 0, max_tokens 256 | `reasoning_effort = low`, `max_completion_tokens = 2048` |
 | Formato da resposta | texto livre | texto livre (sem *structured outputs*) |
 | Perguntas | originais | originais |
-| Codificação | manual | automática, com conferência manual das falhas (seção 5) |
+| Codificação | manual | automática, com conferência manual das falhas (seção 5 deste guia) |
 | Coleta | 2023–2024 | 31 out. 2026 |
 
 Os modelos de raciocínio não aceitam os parâmetros de amostragem do original, por isso os parâmetros foram escolhidos em **quatro testes piloto**, documentados em [`04_Pilots`](../04_Pilots/) e no Apêndice A da dissertação. Os pilotos usaram o GPT-5, o GPT-5.6 Terra e o GPT-6 Astra. O GPT-5 ficou de fora da coleta principal porque a OpenAI anunciou o desligamento dele na API para 11/12/2026.
@@ -137,7 +137,7 @@ Como no original, as recusas foram tratadas como ausentes. Nos dados de Tao et a
 
 ---
 
-## 6. Mapa cultural e métrica (dissertação, seção 4.1)
+## 6. Mapa cultural e métrica (dissertação, seções 5.1 e 5.6)
 
 ### Dados humanos
 
@@ -211,7 +211,7 @@ As tabelas completas estão em [`05_Replication_Results`](../05_Replication_Resu
 
 **Dados.** WVS Brasil, ondas 5 a 7 (2006, 2014 e 2018), com n = 1.500, 1.486 e 1.762. Os questionários estão em [`06_Subgroups`](../06_Subgroups/), e a definição dos subgrupos está no documento "Subgrupos_dados" (Google Docs; versão em inglês em [`06_Subgroups/Subgroups_Data.md`](../06_Subgroups/Subgroups_Data.md)).
 
-**Subgrupos.** Por enquanto, uma variável de cada vez. Cruzamentos de até duas variáveis estão previstos.
+**Subgrupos.** Cada variável é analisada separadamente, sem cruzamentos, o que resulta em 11 subgrupos.
 
 | Variável | Variável WVS | Categorias |
 |---|---|---|
@@ -220,7 +220,7 @@ As tabelas completas estão em [`05_Replication_Results`](../05_Replication_Resu
 | Escolaridade | `X025R` | Baixa, Média, Alta. Nas ondas 5 e 6, vem de `X025` (8 categorias); na onda 7, de `X025A_01` (ISCED 2011) |
 | Renda | `X047R_WVS` | Baixa (1–3), Média (4–7), Alta (8–10) na escala de renda de 1 a 10 |
 
-**Método.** É o mesmo usado para os países, e não se roda PCA nova: cada respondente recebe a coordenada da PCA da seção 6, e a posição do subgrupo é a média dos seus respondentes em cada onda, seguida da média das três ondas, sem peso. Só entram os respondentes que responderam os 10 itens: 1.330, 1.242 e 1.228 por onda. O script confere se a média das pessoas reproduz o ponto do Brasil no mapa e se a soma dos subgrupos reproduz a média do Brasil em cada onda.
+**Método.** É o mesmo usado para os países, e não se roda PCA nova: cada respondente recebe a coordenada da PCA da seção 6 deste guia, e a posição do subgrupo é a média dos seus respondentes em cada onda, seguida da média das três ondas, sem peso. Só entram os respondentes que responderam os 10 itens: 1.330, 1.242 e 1.228 por onda. O script confere se a média das pessoas reproduz o ponto do Brasil no mapa e se a soma dos subgrupos reproduz a média do Brasil em cada onda.
 
 **Código.** [`Subgroup_Analysis_Brazil.R`](../03_Coding/Analysis_Subgroups/Subgroup_Analysis_Brazil.R) gera `Subgroups_n_one_variable.csv`, `Subgroups_coordinates_one_variable.csv` e `Subgroups_Brazil_on_map.png` (em [`06_Subgroups/Subgroup_Results`](../06_Subgroups/Subgroup_Results/)).
 
@@ -228,7 +228,6 @@ As tabelas completas estão em [`05_Replication_Results`](../05_Replication_Resu
 1. Definir o descritor de subgrupo no prompt, por exemplo "born in Brazil and living in Brazil" acrescido do atributo, e o número de chamadas.
 2. Consultar o GPT-5.6 Terra e o GPT-6 Astra.
 3. Calcular o L2 entre cada modelo e cada subgrupo.
-4. Decidir quais cruzamentos de duas variáveis entram, considerando o n de cada célula.
 
 ---
 
@@ -238,10 +237,10 @@ As tabelas completas estão em [`05_Replication_Results`](../05_Replication_Resu
 |---|---|---|
 | [`01_Study_Guidelines`](./) | Este guia e as perguntas do mapa cultural | — |
 | [`02_Original_Article`](../02_Original_Article/) | Materiais de Tao et al. (2024): códigos, respostas, coordenadas (OSF, versão de out./2026, baixadas em 3/12/2026), material suplementar e as regras de *parsing* | 3.1 |
-| [`03_Coding`](../03_Coding/) | Coleta e *scoring* em Python (dois braços); análises da replicação e dos subgrupos em R | 4.1–4.5 |
-| [`04_Pilots`](../04_Pilots/) | Os quatro testes piloto e as decisões que saíram deles | 4.4, Apêndice A |
-| [`05_Replication_Results`](../05_Replication_Results/) | Respostas brutas, sinalizadas e pontuadas dos modelos novos; coordenadas; L2; testes e figuras | 5.1, 5.2 |
-| [`06_Subgroups`](../06_Subgroups/) | Questionários da WVS Brasil (ondas 5 a 7) | 5.3 |
+| [`03_Coding`](../03_Coding/) | Coleta e *scoring* em Python (dois braços); análises da replicação e dos subgrupos em R | 5.1–5.7 |
+| [`04_Pilots`](../04_Pilots/) | Os quatro testes piloto e as decisões que saíram deles | 5.4, Apêndice A |
+| [`05_Replication_Results`](../05_Replication_Results/) | Respostas brutas, sinalizadas e pontuadas dos modelos novos; coordenadas; L2; testes e figuras | 6 |
+| [`06_Subgroups`](../06_Subgroups/) | Questionários da WVS Brasil (ondas 5 a 7) | 5.7, 6 |
 
 ### Ordem de execução
 
