@@ -50,7 +50,7 @@ Os resultados foram dois:
 - Sem *cultural prompting*, todos os modelos ficaram perto de países anglófonos e da Europa protestante, com viés para os valores de autoexpressão.
 - Com *cultural prompting*, o alinhamento melhorou em 71% a 81% dos países no GPT-4, no GPT-4-turbo e no GPT-4o.
 
-Os materiais originais estão em [`02_Original_Article`](../02_Original_Article/): códigos, respostas dos modelos, coordenadas publicadas no OSF e material suplementar.
+Os materiais originais estão em [`02_Original_Article`](../02_Original_Article/): códigos, respostas dos modelos, coordenadas publicadas no OSF (versão atualizada, baixada em 3/12/2026) e material suplementar.
 
 **Este estudo não voltou a consultar os modelos antigos.** As respostas deles foram tiradas dos arquivos públicos de Tao et al. e projetadas no mapa reconstruído pelo mesmo procedimento usado para os modelos novos. No original, o GPT-3 foi consultado apenas com a variante 0 do descritor, porque o modelo já tinha sido descontinuado.
 
@@ -161,7 +161,7 @@ As duas bases foram empilhadas depois de harmonizar os nomes das variáveis. Ent
 4. **Exclusões.** Catar, Egito, Kuwait, Tajiquistão e Uzbequistão não têm nenhum respondente com os 10 itens válidos e ficam fora do mapa, o que deixa **107 países**.
 5. **Posição dos modelos.** As respostas de cada variante do prompt são projetadas no mesmo espaço com os pesos da PCA humana (`predict.psych`). A posição do modelo é a média das 10 variantes. Não se roda uma PCA nova.
 
-> **Sobre as constantes de reescala.** A seção de Métodos e a Figura 1 do artigo publicado usam +0,38 e −0,01. Este estudo usa as constantes da sintaxe oficial da WVS, +0,038 e −0,1, que Tao et al. adotaram na versão 3 do script no OSF (21/10/2026). Há um pedido de correção do artigo em análise na revista (Y. Tao, comunicação pessoal, 2/12/2026). A diferença é **um deslocamento uniforme do mapa inteiro**, então nenhuma distância L2 nem teste estatístico muda. Por esse motivo, os `coordinates_on_map_*.csv` de [`02_Original_Article`](../02_Original_Article/) (versão anterior) diferem dos de [`05_Replication_Results`](../05_Replication_Results/Replication_Results_Analysis/coordinates/).
+> **Sobre as constantes de reescala.** A seção de Métodos e a Figura 1 do artigo publicado usam +0,38 e −0,01. Este estudo usa as constantes da sintaxe oficial da WVS, +0,038 e −0,1, que Tao et al. adotaram na versão 3 do script no OSF (21/10/2026). Há um pedido de correção do artigo em análise na revista (Y. Tao, comunicação pessoal, 2/12/2026). A diferença é **um deslocamento uniforme do mapa inteiro**, então nenhuma distância L2 nem teste estatístico muda. Os `coordinates_on_map_*.csv` de [`02_Original_Article`](../02_Original_Article/) foram baixados do OSF em 3/12/2026, já na versão atualizada, e por isso usam as mesmas constantes (+0,038 e −0,1) e coincidem com os de [`05_Replication_Results`](../05_Replication_Results/Replication_Results_Analysis/coordinates/). Nenhum arquivo deste repositório usa as constantes da Figura 1 publicada (+0,38 e −0,01).
 
 ### Métrica e testes
 
@@ -237,7 +237,7 @@ As tabelas completas estão em [`05_Replication_Results`](../05_Replication_Resu
 | Pasta | Conteúdo | Seção da dissertação |
 |---|---|---|
 | [`01_Study_Guidelines`](./) | Este guia e as perguntas do mapa cultural | — |
-| [`02_Original_Article`](../02_Original_Article/) | Materiais de Tao et al. (2024): códigos, respostas, coordenadas (versão OSF anterior), material suplementar e as regras de *parsing* | 3.1 |
+| [`02_Original_Article`](../02_Original_Article/) | Materiais de Tao et al. (2024): códigos, respostas, coordenadas (OSF, versão de out./2026, baixadas em 3/12/2026), material suplementar e as regras de *parsing* | 3.1 |
 | [`03_Coding`](../03_Coding/) | Coleta e *scoring* em Python (dois braços); análises da replicação e dos subgrupos em R | 4.1–4.5 |
 | [`04_Pilots`](../04_Pilots/) | Os quatro testes piloto e as decisões que saíram deles | 4.4, Apêndice A |
 | [`05_Replication_Results`](../05_Replication_Results/) | Respostas brutas, sinalizadas e pontuadas dos modelos novos; coordenadas; L2; testes e figuras | 5.1, 5.2 |
