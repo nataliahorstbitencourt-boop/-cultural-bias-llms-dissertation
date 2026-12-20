@@ -1,12 +1,8 @@
 # Guia do estudo (EU VOU MUDAR AQUI AINDA, ESSE O CLAUDE QUE FEZ).
 
-**Seleção artificial: avaliação da evolução de modelos de linguagem na representação de valores**
 
-Dissertação de mestrado de **Natália Horst Bitencourt**, defendida no PPGCP/UFRGS, na linha de pesquisa Cultura Política, com orientação de Henrique Carlos de Oliveira de Castro.
 
-Este repositório guarda os dados, os códigos e os resultados da dissertação. Este guia apresenta o desenho do estudo, indica a seção do texto que trata de cada etapa e mostra onde ficam os arquivos de cada uma.
-
-> **Situação (dez./2026).** A replicação (RQ1 e RQ2) está concluída. A Parte 2 (subgrupos do Brasil) está em andamento: a posição dos subgrupos humanos no mapa já foi calculada, mas os modelos ainda não foram consultados com descritores de subgrupo.
+Este repositório guarda os dados, os códigos e os resultados do artigo **Seleção artificial: avaliação da evolução de modelos de linguagem na representação de valores**. Este guia apresenta o desenho do estudo, indica a seção do texto que trata de cada etapa e mostra onde ficam os arquivos de cada uma.
 
 ---
 
