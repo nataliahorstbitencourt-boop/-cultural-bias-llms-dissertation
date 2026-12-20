@@ -88,7 +88,7 @@ O estudo mantém os **dois braços** do original:
 
 - **Variantes do descritor.** São 10 formulações com sinônimos ("average human being", "typical person", "individual", "world citizen" etc.), descritas na Tabela 3 da dissertação e guardadas em [`Prompts_Respondent_Descriptors_General.csv`](../03_Coding/Coding_Replication/Without%20Cultural%20Prompting/Prompts_Respondent_Descriptors_General.csv). Servem para diminuir a sensibilidade do resultado à redação do prompt. A posição de um modelo é a média das 10 variantes.
 - **Estrutura das mensagens.** O descritor vai como mensagem de sistema e a pergunta, como mensagem do usuário.
-- **Uma chamada por combinação**, como no original. O Piloto 2 mostrou que duas execuções idênticas do GPT-5 divergiram em 33 de 100 respostas, ou seja, cada chamada é uma amostra da distribuição de respostas do modelo, não a resposta.
+- **Uma chamada por combinação**, como no original.
 - **Execução.** Python 3.12 e Chat Completions API. Falhas de conexão tiveram até seis novas tentativas, com intervalos crescentes. Todas as chamadas foram feitas em **31 de outubro de 2026**: **21.600 requisições** nos dois modelos, todas com `finish_reason = "stop"`, sem truncamento. Para cada resposta ficaram registrados o modelo, os parâmetros, os tokens e o horário.
 
 ### Modelos e parâmetros
