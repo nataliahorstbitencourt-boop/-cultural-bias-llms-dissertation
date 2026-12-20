@@ -57,8 +57,6 @@ controle que estabelece o "ponto zero" / viés padrão do modelo antes dos promp
 
 Base: pilotos em `results/without_cultural_prompting/Test_Pilot_2/` (gpt-5, gpt-6, gpt-5.6; 100 células cada).
 
-- **E1 — Não-determinismo confirmado.** Duas runs idênticas do gpt-5 (teste1 vs teste2) divergiram em
-  **33 de 100 respostas** (ex.: f120 `6`→`5`, f063 `7`→`8`, y002 `3,1`→`3,4`). Uma chamada única é um sorteio da distribuição, não "a" resposta. (Contexto para F5.)
 - **E2 — Sem truncamento.** Todas as 600 chamadas analisadas: `finish_reason="stop"`, zero respostas vazias. Uso máximo de 1226 tokens de conclusão.
 - **E3 — `minimal` é mais limpo.** Runs com esforço baixo usaram **4–73 tokens** por resposta, contra até 1226 no "medium". Menos divagação.
 - **E4 — Lixo na coluna `score`.** Apenas 4 das 10 escalas tinham parsing; as demais guardavam texto cru.
