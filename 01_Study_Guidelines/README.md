@@ -197,7 +197,7 @@ As tabelas completas estão em [`05_Replication_Results`](../05_Replication_Resu
 | **GPT-5.6 Terra** | **3,30** | **1,42** | **88,8%** | p < 0,001 |
 | **GPT-6 Astra** | **3,57** | **1,58** | **90,7%** | p < 0,001 |
 
-**O que os números mostram**
+
 - **A replicação reproduz o original.** Nos modelos antigos, a porcentagem de países que melhoram (71% a 81% no GPT-4, GPT-4-turbo e GPT-4o) é a mesma relatada por Tao et al.
 - **RQ1 (sem *cultural prompting*).** Os modelos novos ficam **mais longe** da média dos países do que o GPT-4o (Kruskal-Wallis entre GPT-4, GPT-4-turbo, GPT-4o, GPT-5.6 e GPT-6: H = 68,6; p < 0,001). Os países mais próximos deles são Japão, Alemanha, Suécia e Tchéquia; os mais próximos do GPT-4o são Finlândia, Andorra e Países Baixos. Nessa condição, **a hipótese não se confirma**.
 - **RQ2 (com *cultural prompting*).** O GPT-5.6 Terra tem a menor distância mediana de todos os modelos (1,38), e os dois modelos novos são os que mais melhoram com o *cultural prompting*. Depois da correção de Bonferroni, porém, o GPT-5.6 não difere significativamente do GPT-4o (p ajustado = 0,63) nem do GPT-4 (p ajustado = 0,0505). O GPT-6 Astra, por sua vez, não difere do GPT-4o (p ajustado = 1,00).
