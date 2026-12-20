@@ -4,24 +4,7 @@ Inicialmente, foram realizados quatro testes piloto com os modelos GPT-5, GPT-5.
 
 O estudo de referência, Tao et al. (2024), utilizou modelos anteriores, sem raciocínio interno. Como os modelos atuais são modelos de raciocínio, parte dos parâmetros originais foi substituída pelos parâmetros próprios desses modelos.
 
-Tao et al. (2024) avaliaram o viés cultural de modelos GPT comparando suas respostas a dados de pesquisas nacionalmente representativas. Também testaram o *cultural prompting*, que consiste em indicar no prompt o país de origem do respondente, como estratégia para reduzir esse viés. O Quadro 1 resume o desenho do estudo ([PNAS Nexus](https://doi.org/10.1093/pnasnexus/pgae346)).
-
-**Quadro 1 – Síntese do estudo de referência**
-
-| Elemento | Descrição em Tao et al. (2024) |
-| :-: | :-: |
-| Referência | TAO, Y.; VIBERG, O.; BAKER, R. S.; KIZILCEC, R. F. Cultural bias and cultural alignment of large language models. *PNAS Nexus*, v. 3, n. 9, pgae346, 2024. |
-| Objetivo | Medir o viés cultural dos modelos e testar o *cultural prompting* como forma de mitigá-lo. |
-| Dados de referência | *Integrated Values Surveys* (WVS \+ EVS), três ondas mais recentes (2005–2022), 393.536 respondentes; 107 países e territórios, após a exclusão de 5 por dados faltantes |
-| Questões | 10 itens do mapa cultural de Inglehart-Welzel  |
-| Dimensões | Valores de sobrevivência × autoexpressão; valores tradicionais × secular-racionais (obtidas por análise de componentes principais com rotação varimax) |
-| Modelos | GPT-3 (text-davinci-002), GPT-3.5-turbo (0613), GPT-4 (0613), GPT-4-turbo (2024-04-09), GPT-4o (2024-05-13) |
-| Parâmetros | temperature 0, top\_p 1, penalidades 0, max\_tokens 256; sem repetição das consultas |
-| Prompt padrão | *System prompt* descrevendo o respondente como um ser humano médio que responde a uma pesquisa; pergunta e instruções de formato no *user prompt*; 10 variações do descritor com sinônimos |
-| *Cultural prompting* | Descritor alterado para indicar que o respondente nasceu e vive em determinado país; aplicado aos 107 países com as 10 variações |
-| Codificação | Verificação manual; texto adicional removido para manter só a pontuação; recusas tratadas como ausentes e excluídas |
-| Métrica | Distância euclidiana no mapa cultural entre o ponto do modelo e o ponto do país; quanto menor, maior o alinhamento |
-| Principais resultados | Sem *cultural prompting*, todos os modelos ficaram próximos de países anglófonos e europeus protestantes, com viés para a autoexpressão; o *cultural prompting* melhorou o alinhamento em 71% a 81% dos países nos modelos mais recentes (GPT-4, GPT-4-turbo e GPT-4o) |
+Tao et al. (2024) avaliaram o viés cultural de modelos GPT comparando suas respostas a dados de pesquisas nacionalmente representativas. Também testaram o *cultural prompting*, que consiste em indicar no prompt o país de origem do respondente, como estratégia para reduzir esse viés.
 
 **Tabela 1 – Modelos utilizados no estudo original e no presente estudo**
 
