@@ -6,7 +6,7 @@
 # Gera (em DATA_DIR/Results/):
 #   1. Statistical_Analysis_PerModel_CvsA.csv       descritivas + Shapiro + Wilcoxon C vs A
 #   2. Statistical_Analysis_Pairwise_Wilcoxon.csv   Wilcoxon par a par + Bonferroni (post hoc)
-#   3. Statistical_Analysis_KruskalWallis.csv       Kruskal-Wallis sem CP: GPT-4/4-turbo/4o (Tao et al.) e + GPT-5.6/6
+#   3. Statistical_Analysis_KruskalWallis.csv       Kruskal-Wallis sem CP: GPT-4/4-turbo/4o (Tao et al.), + GPT-5.6/6 e todos os 7 modelos
 #   4. Consolidated_L2_All_Models_by_Country.csv    tabela larga por país
 #   5. Missing_Values.csv                           valores faltantes (país x coluna)
 #
@@ -18,7 +18,8 @@
 #     mean(..., na.rm = TRUE) e shapiro.test() no código original.
 #   - Wilcoxon pareado, diferença média e % de países que melhoraram: só pares completos
 #     (GPT-3.5-turbo = 106; demais = 107). É o que wilcox.test(paired = TRUE) já faz.
-#   - Kruskal-Wallis: sem CP (107 cada), GPT-4/4-turbo/4o como no artigo, e o mesmo + GPT-5.6/6.
+#   - Kruskal-Wallis: sem CP (107 cada), GPT-4/4-turbo/4o como no artigo, o mesmo + GPT-5.6/6,
+#     e todos os 7 modelos.
 #
 # Uso (RStudio): abra este arquivo e clique em Source.
 
@@ -194,15 +195,16 @@ cat("Saved → Statistical_Analysis_Pairwise_Wilcoxon.csv\n\n")
 
 
 # ---------------------------------------------------------------------------
-# TABLE 3: Kruskal-Wallis — apenas a análise de Tao et al. (2024)
-#   GPT-4, GPT-4-turbo e GPT-4o, SEM cultural prompting
-#   (artigo: "Kruskal-Wallis rank sum test: P = 0.036")
+# TABLE 3: Kruskal-Wallis — SEM cultural prompting
+#   Análise de Tao et al. (2024): GPT-4, GPT-4-turbo e GPT-4o
+#   (artigo: "Kruskal-Wallis rank sum test: P = 0.036"), mais extensões
 # ---------------------------------------------------------------------------
 cat("=== TABLE 3: Kruskal-Wallis (Tao et al., 2024) ===\n")
 
 # Mesmo procedimento dos autores (sem CP), aplicado a:
 #   1) GPT-4, GPT-4-turbo, GPT-4o                       -> replicação (artigo: P = 0.036)
 #   2) GPT-4, GPT-4-turbo, GPT-4o, GPT-5.6, GPT-6       -> mesmos modelos + os novos
+#   3) Todos os 7 modelos (GPT-3 a GPT-6-astra)         -> todos os modelos
 kw_row <- function(models, analysis) {
   long <- df |>
     select(country.territory, all_of(unname(unlist(c_cols[models])))) |>
@@ -230,7 +232,9 @@ table3 <- bind_rows(
   kw_row(c("GPT-4", "GPT-4-turbo", "GPT-4o"),
          "Replication"),                  # Tao et al. (2024): P = 0.036
   kw_row(c("GPT-4", "GPT-4-turbo", "GPT-4o", "GPT-5.6-terra", "GPT-6-astra"),
-         "Replication + new models")
+         "Replication + new models"),
+  kw_row(names(MODELS),                   # todos os 7 modelos (GPT-3 a GPT-6-astra)
+         "All models")
 )
 
 print(as.data.frame(table3), row.names = FALSE)
