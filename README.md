@@ -4,35 +4,28 @@ Dados, códigos e resultados da dissertação de mestrado de Natália Horst (PPG
 
 ## Organização do repositório
 
-```mermaid
-flowchart LR
-    R["cultural-bias-llms-dissertation"]
-
-    R --> G["01_Study_Guidelines<br/><i>guia do estudo e perguntas do mapa</i>"]
-    R --> O["02_Original_Article<br/><i>materiais de Tao et al. (2024)</i>"]
-    R --> C["03_Coding<br/><i>códigos de coleta e de análise</i>"]
-    R --> P["04_Pilots<br/><i>testes piloto</i>"]
-    R --> RR["05_Replication_Results<br/><i>resultados da replicação</i>"]
-    R --> S["06_Subgroups<br/><i>subgrupos do Brasil</i>"]
-
-    O --> O1["original_codes<br/><i>códigos Python e R do OSF</i>"]
-    O --> O2["Original_Results_Study<br/><i>respostas, coordenadas e material suplementar</i>"]
-
-    C --> C1["Coding_Replication<br/><i>coleta e scoring: sem e com cultural prompting</i>"]
-    C --> C2["Coding_Subgroups<br/><i>coleta e scoring dos subgrupos</i>"]
-    C --> C3["Analysis_Replication<br/><i>mapa, L2 e testes em R</i>"]
-    C --> C4["Analysis_Subgroups<br/><i>posições e L2 dos subgrupos em R</i>"]
-    C --> C5["coding_pilot_01<br/><i>código do Teste Piloto 1</i>"]
-
-    P --> P1["Pilot_test_1 a Pilot_test_4"]
-
-    RR --> RR1["without_cultural_prompting<br/><i>respostas sem cultural prompting</i>"]
-    RR --> RR2["cultural_prompting<br/><i>respostas com cultural prompting</i>"]
-    RR --> RR3["Replication_Results_Analysis<br/><i>coordenadas, L2, testes e figuras</i>"]
-
-    S --> S1["Documents WVS-EVS<br/><i>questionários e Variables Report</i>"]
-    S --> S2["Subgroup_Results<br/><i>respostas e pontuações dos modelos</i>"]
-    S --> S3["Results_Analysis<br/><i>posições no mapa e L2 por subgrupo</i>"]
+```
+cultural-bias-llms-dissertation/
+├── 01_Study_Guidelines/                  guia do estudo e perguntas do mapa cultural
+├── 02_Original_Article/                  materiais de Tao et al. (2024)
+│   ├── original_codes/                   códigos Python e R do OSF
+│   └── Original_Results_Study/           respostas, coordenadas e material suplementar
+├── 03_Coding/                            códigos de coleta e de análise
+│   ├── Coding_Replication/               coleta e scoring, sem e com cultural prompting
+│   ├── Coding_Subgroups/                 coleta e scoring dos subgrupos
+│   ├── Analysis_Replication/             mapa, L2 e testes estatísticos (R)
+│   ├── Analysis_Subgroups/               posições e L2 dos subgrupos (R)
+│   └── coding_pilot_01/                  código do Teste Piloto 1
+├── 04_Pilots/                            testes piloto
+│   └── Pilot_test_1/ … Pilot_test_4/
+├── 05_Replication_Results/               resultados da replicação
+│   ├── without_cultural_prompting/       respostas sem cultural prompting
+│   ├── cultural_prompting/               respostas com cultural prompting
+│   └── Replication_Results_Analysis/     coordenadas, L2, testes e figuras
+└── 06_Subgroups/                         subgrupos do Brasil
+    ├── Documents WVS-EVS/                questionários e Variables Report
+    ├── Subgroup_Results/                 respostas e pontuações dos modelos
+    └── Results_Analysis/                 posições no mapa e L2 por subgrupo
 ```
 
 | Pasta | Conteúdo | Seção da dissertação |
