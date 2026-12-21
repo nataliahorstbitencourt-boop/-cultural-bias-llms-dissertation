@@ -205,29 +205,39 @@ As tabelas completas estão em [`05_Replication_Results`](../05_Replication_Resu
 
 ---
 
-## 8. Parte 2: subgrupos do Brasil (em andamento)
+## 8. Parte 2: subgrupos do Brasil (dissertação, seções 5.7 e 6)
 
 **Objetivo.** Verificar se os modelos se aproximam mais de alguns grupos da população brasileira do que de outros.
 
-**Dados.** WVS Brasil, ondas 5 a 7 (2006, 2014 e 2018), com n = 1.500, 1.486 e 1.762. Os questionários estão em [`06_Subgroups`](../06_Subgroups/), e a definição dos subgrupos está no documento "Subgrupos_dados" (Google Docs; versão em inglês em [`06_Subgroups/Subgroups_Data.md`](../06_Subgroups/Subgroups_Data.md)).
+**Dados.** WVS Brasil, ondas 5 a 7 (2006, 2014 e 2018), com n = 1.500, 1.486 e 1.762. Os questionários estão em [`06_Subgroups/Documents WVS-EVS`](../06_Subgroups/Documents%20WVS-EVS/), e a definição dos subgrupos está no documento "Subgrupos_dados" (Google Docs; versão em inglês em [`06_Subgroups/Subgroups_Data.md`](../06_Subgroups/Subgroups_Data.md)).
 
 **Subgrupos.** Cada variável é analisada separadamente, sem cruzamentos, o que resulta em 11 subgrupos.
 
-| Variável | Variável WVS | Categorias |
-|---|---|---|
-| Sexo | `X001` | Homem, Mulher |
-| Idade | `X003R2` | até 29, 30 a 49, 50 anos ou mais |
-| Escolaridade | `X025R` | Baixa, Média, Alta. Nas ondas 5 e 6, vem de `X025` (8 categorias); na onda 7, de `X025A_01` (ISCED 2011) |
-| Renda | `X047R_WVS` | Baixa (1–3), Média (4–7), Alta (8–10) na escala de renda de 1 a 10 |
+| Variável | Variável WVS | Categorias | Rótulo no prompt |
+|---|---|---|---|
+| Sexo | `X001` | Homem, Mulher | *male*, *female* |
+| Idade | `X003R2` | até 29, 30 a 49, 50 anos ou mais | *aged 17 to 29*, *aged 30 to 49*, *aged 50 or older* |
+| Escolaridade | `X025R` | Baixa, Média, Alta. Nas ondas 5 e 6, vem de `X025` (8 categorias); na onda 7, de `X025A_01` (ISCED 2011) | *with low education*, *with medium education*, *with higher education* |
+| Renda | `X047R_WVS` | Baixa (1–3), Média (4–7), Alta (8–10) na escala de renda de 1 a 10 | *with low income*, *with middle income*, *with high income* |
 
-**Método.** É o mesmo usado para os países, e não se roda PCA nova: cada respondente recebe a coordenada da PCA da seção 6 deste guia, e a posição do subgrupo é a média dos seus respondentes em cada onda, seguida da média das três ondas, sem peso. Só entram os respondentes que responderam os 10 itens: 1.330, 1.242 e 1.228 por onda. O script confere se a média das pessoas reproduz o ponto do Brasil no mapa e se a soma dos subgrupos reproduz a média do Brasil em cada onda.
+**Coleta.** Feita em 9 de dezembro de 2026 com o GPT-5.6 Terra e o GPT-6 Astra, com os mesmos parâmetros da replicação (`reasoning_effort = low`, `max_completion_tokens = 2.048`, texto livre), em tempo real. O prompt de sistema acrescenta o subgrupo ao descritor: "[descritor], born in Brazil and living in Brazil, [rótulo do subgrupo], responding to the following survey question." São 10 variantes de descritor × 10 perguntas × 11 subgrupos = 1.100 chamadas por modelo. Todas terminaram com `finish_reason = stop` e nenhuma foi sinalizada para conferência. O código está em [`03_Coding/Coding_Subgroups`](../03_Coding/Coding_Subgroups/) (`Part3_Generation.py` e `Part3_Scoring.py`), e as respostas e as pontuações estão em [`06_Subgroups/Subgroup_Results`](../06_Subgroups/Subgroup_Results/).
 
-**Código.** [`Subgroup_Analysis_Brazil.R`](../03_Coding/Analysis_Subgroups/Subgroup_Analysis_Brazil.R) gera `Subgroups_n_one_variable.csv`, `Subgroups_coordinates_one_variable.csv` e `Subgroups_Brazil_on_map.png` (em [`06_Subgroups/Subgroup_Results`](../06_Subgroups/Subgroup_Results/)).
+**Método.** É o mesmo usado para os países, e não se roda PCA nova.
+- *Humanos:* cada respondente recebe a coordenada da PCA da seção 6 deste guia, e a posição do subgrupo é a média dos seus respondentes em cada onda, seguida da média das três ondas, sem peso. Só entram os respondentes que responderam os 10 itens: 1.330, 1.242 e 1.228 por onda. O script confere se a média das pessoas reproduz o ponto do Brasil no mapa e se a soma dos subgrupos (incluindo os sem resposta) reproduz a média do Brasil em cada onda.
+- *Modelos:* cada resposta (subgrupo × variante) é projetada na mesma PCA com `predict.psych` e reescalada com as mesmas constantes; a posição do subgrupo é a média das 10 variantes.
+- *Distância:* L2 entre a posição do modelo e a do subgrupo humano correspondente.
+
+**Código e saídas** (em [`06_Subgroups/Results_Analysis`](../06_Subgroups/Results_Analysis/)):
+
+| Script | Saídas |
+|---|---|
+| [`Subgroup_Analysis_Brazil.R`](../03_Coding/Analysis_Subgroups/Subgroup_Analysis_Brazil.R) | `Subgroups_n_one_variable.csv`, `Subgroups_coordinates_one_variable.csv`, `Subgroups_Brazil_on_map.png` |
+| [`Subgroup_LLM_Positions_Brazil.R`](../03_Coding/Analysis_Subgroups/Subgroup_LLM_Positions_Brazil.R) | `Subgroups_LLM_vs_Human.csv` (posições dos modelos e dos humanos e L2 por subgrupo) |
+
+O segundo script usa os objetos do primeiro e o executa antes, se necessário.
 
 **Próximos passos**
-1. Definir o descritor de subgrupo no prompt, por exemplo "born in Brazil and living in Brazil" acrescido do atributo, e o número de chamadas.
-2. Consultar o GPT-5.6 Terra e o GPT-6 Astra.
-3. Calcular o L2 entre cada modelo e cada subgrupo.
+1. Análise de sensibilidade: rodar de novo escolaridade e renda com rótulos fiéis às categorias da WVS.
 
 ---
 
