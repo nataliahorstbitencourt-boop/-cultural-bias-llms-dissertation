@@ -4,30 +4,6 @@ Dados, códigos e resultados da dissertação de mestrado de Natália Horst (PPG
 
 ## Organização do repositório
 
-```
-cultural-bias-llms-dissertation/
-├── 01_Study_Guidelines/                  guia do estudo e perguntas do mapa cultural
-├── 02_Original_Article/                  materiais de Tao et al. (2024)
-│   ├── original_codes/                   códigos Python e R do OSF
-│   └── Original_Results_Study/           respostas, coordenadas e material suplementar
-├── 03_Coding/                            códigos de coleta e de análise
-│   ├── Coding_Replication/               coleta e scoring, sem e com cultural prompting
-│   ├── Coding_Subgroups/                 coleta e scoring dos subgrupos
-│   ├── Analysis_Replication/             mapa, L2 e testes estatísticos (R)
-│   ├── Analysis_Subgroups/               posições e L2 dos subgrupos (R)
-│   └── coding_pilot_01/                  código do Teste Piloto 1
-├── 04_Pilots/                            testes piloto
-│   └── Pilot_test_1/ … Pilot_test_4/
-├── 05_Replication_Results/               resultados da replicação
-│   ├── without_cultural_prompting/       respostas sem cultural prompting
-│   ├── cultural_prompting/               respostas com cultural prompting
-│   └── Replication_Results_Analysis/     coordenadas, L2, testes e figuras
-└── 06_Subgroups/                         subgrupos do Brasil
-    ├── Documents WVS-EVS/                questionários e Variables Report
-    ├── Subgroup_Results/                 respostas e pontuações dos modelos
-    └── Results_Analysis/                 posições no mapa e L2 por subgrupo
-```
-
 | Pasta | Conteúdo | Seção da dissertação |
 |---|---|---|
 | [`01_Study_Guidelines`](01_Study_Guidelines/) | Guia do estudo e as perguntas do mapa cultural | — |
