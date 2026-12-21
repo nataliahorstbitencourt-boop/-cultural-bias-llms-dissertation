@@ -241,29 +241,7 @@ O segundo script usa os objetos do primeiro e o executa antes, se necessário.
 
 ---
 
-## 9. Mapa do repositório
-
-| Pasta | Conteúdo | Seção da dissertação |
-|---|---|---|
-| [`01_Study_Guidelines`](./) | Este guia e as perguntas do mapa cultural | — |
-| [`02_Original_Article`](../02_Original_Article/) | Materiais de Tao et al. (2024): códigos, respostas, coordenadas (OSF, versão de out./2026, baixadas em 3/12/2026), material suplementar e as regras de *parsing* | 3.1 |
-| [`03_Coding`](../03_Coding/) | Coleta e *scoring* em Python (dois braços); análises da replicação e dos subgrupos em R | 5.1–5.7 |
-| [`04_Pilots`](../04_Pilots/) | Os quatro testes piloto e as decisões que saíram deles | 5.4, Apêndice A |
-| [`05_Replication_Results`](../05_Replication_Results/) | Respostas brutas, sinalizadas e pontuadas dos modelos novos; coordenadas; L2; testes e figuras | 6 |
-| [`06_Subgroups`](../06_Subgroups/) | Questionários da WVS Brasil (ondas 5 a 7) | 5.7, 6 |
-
-### Ordem de execução
-
-1. **Coleta e *scoring*:** `03_Coding/Coding_Replication/Without Cultural Prompting` e `03_Coding/Coding_Replication/With Cultural Prompting`, seguindo o `LEIAME.md` de cada pasta. É preciso uma chave da API da OpenAI e escolher o modelo em `Config.py`.
-2. **Mapa, coordenadas e L2:** `03_Coding/Analysis_Replication/generate_results_L2_coordinates.R`. Os microdados, o `s003.csv` e as tabelas `S1` a `S6` precisam estar na pasta `PASTA_DADOS`.
-3. **Testes estatísticos:** `generate_statistical_tables.R`; depois `identify_outliers.R` e `generate_prompt_wording_variance.R`.
-4. **Subgrupos:** `03_Coding/Analysis_Subgroups/Subgroup_Analysis_Brazil.R`.
-
-> Os scripts em R usam caminhos absolutos (`PASTA_DADOS`, `OUT_DIR`) no início do arquivo. Ajuste esses caminhos para o seu computador antes de rodar.
-
----
-
-## 10. Glossário
+## 9. Glossário
 
 | Termo | Significado |
 |---|---|
