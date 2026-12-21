@@ -1,5 +1,5 @@
 ###############################################################################
-# SUBGROUP_LLM_POSITIONS_BRAZIL.R
+# Subgroup_LLM_Positions_Brazil.R
 #
 # Places the answers of GPT-5.6-terra and GPT-6-astra, prompted as Brazilian
 # sociodemographic subgroups, on the same cultural map as the WVS subgroups,
@@ -24,8 +24,8 @@
 #################### SETTINGS ####################
 
 # <<< SET: folder with the two model files:
-#   Guilherme_WideTable_Part3_subgroup_scores_gpt-5.6-terra.csv
-#   Guilherme_WideTable_Part3_subgroup_scores_gpt-6-astra.csv
+#   WideTable_Part3_subgroup_scores_gpt-5.6-terra.csv
+#   WideTable_Part3_subgroup_scores_gpt-6-astra.csv
 LLM_DIR <- "/Users/nataliahorst/Desktop/Dissertação_oficial/Dissertação no R/Subgrupos/Subgrupos LLMs/Subgroups_Results"
 
 # Model name shown in tables = file suffix
@@ -54,7 +54,7 @@ library(psych)
 ITEMS <- c("a008", "a165", "e018", "e025", "f063", "f118", "f120", "g006", "y002", "y003")
 stopifnot(identical(names(joint_data_for_fa)[5:14], ITEMS))
 
-files_needed <- sprintf("Guilherme_WideTable_Part3_subgroup_scores_%s.csv", MODELS)
+files_needed <- sprintf("WideTable_Part3_subgroup_scores_%s.csv", MODELS)
 files_missing <- files_needed[!file.exists(file.path(LLM_DIR, files_needed))]
 if (length(files_missing) > 0) stop("Files not found in LLM_DIR:\n  ", paste(files_missing, collapse = "\n  "))
 
@@ -91,7 +91,7 @@ subgroup_key <- tribble(
 )
 
 answer_coords <- map_dfr(names(MODELS), function(model_name) {
-  file <- file.path(LLM_DIR, sprintf("Guilherme_WideTable_Part3_subgroup_scores_%s.csv", MODELS[[model_name]]))
+  file <- file.path(LLM_DIR, sprintf("WideTable_Part3_subgroup_scores_%s.csv", MODELS[[model_name]]))
   read.csv(file, check.names = FALSE) %>%
     project_on_map() %>%
     mutate(model = model_name, .before = 1)
