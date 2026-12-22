@@ -223,7 +223,7 @@ Fonte: [Missing_Values.csv](Missing_Values.csv)
 |---|---|
 | Libya | `l2_a_gpt3.5turbo` |
 
-## Médias das respostas por pergunta e modelo
+## Médias das respostas por pergunta e modelo, com os pesos no mapa
 
 Fonte: [Question_Means_by_Model.csv](Question_Means_by_Model.csv)
 
@@ -242,7 +242,7 @@ Todos os modelos sem prompting cultural. GPT-3.5-turbo a GPT-6-astra: média das
 | y002 | 2 | 3.0 | 3.0 | 2.8 | 1.9 | 2.3 | 2.9 | +0.52 | −0.20 |
 | y003 | 1 | 1.9 | 1.9 | 1.0 | 2.0 | 2.0 | 1.9 | +0.24 | +0.26 |
 
-**Pesos no RC1 e no RC2:** quanto a posição em cada eixo muda quando a resposta sobe 1 ponto, mantidas as demais. RC1 = sobrevivência × autoexpressão (positivo = mais autoexpressão); RC2 = tradicional × secular-racional (positivo = mais secular). Equivalem a `1.81 * analysis$weights[, 1] / dp` (RC1) e `1.61 * analysis$weights[, 2] / dp` (RC2), em que `dp` é o desvio-padrão da pergunta nos dados humanos. Os valores foram recuperados por regressão linear das coordenadas em `coordinates/` sobre as respostas dos modelos com prompting cultural, e reproduzem as distâncias L2 dos 7 modelos sem prompting cultural. As escalas das perguntas são diferentes (por exemplo, 1 a 4 na g006 e 1 a 10 na f063), então os pesos não indicam sozinhos a importância de cada pergunta. Valores com 4 casas em [Question_Weights.csv](Question_Weights.csv).
+**Pesos no RC1 e no RC2:** quanto a posição em cada eixo muda quando a resposta sobe 1 ponto, mantidas as demais. RC1 = sobrevivência × autoexpressão (positivo = mais autoexpressão); RC2 = tradicional × secular-racional (positivo = mais secular). Equivalem a `1.81 * analysis$weights[, 1] / dp` (RC1) e `1.61 * analysis$weights[, 2] / dp` (RC2), em que `dp` é o desvio-padrão da pergunta nos dados humanos. Os valores foram recuperados por regressão linear das coordenadas em `coordinates/` sobre as respostas dos modelos com prompting cultural, e reproduzem as distâncias L2 dos 7 modelos sem prompting cultural. As escalas das perguntas são diferentes (por exemplo, 1 a 4 na g006 e 1 a 10 na f063), então os pesos não indicam sozinhos a importância de cada pergunta. Valores com 4 casas nas duas últimas linhas de [Question_Means_by_Model.csv](Question_Means_by_Model.csv).
 
 ## Variância por formulação do prompt
 
@@ -271,8 +271,7 @@ Os resultados (tabela, gráfico e mapas por variante) estão na subpasta [Prompt
 | [Statistical_Analysis_PerModel_CvsA.csv](Statistical_Analysis/Statistical_Analysis_PerModel_CvsA.csv) | Estatísticas descritivas, Shapiro-Wilk e Wilcoxon por modelo |
 | [Statistical_Analysis_Pairwise_Wilcoxon.csv](Statistical_Analysis/Statistical_Analysis_Pairwise_Wilcoxon.csv) | Wilcoxon par a par entre modelos |
 | [Missing_Values.csv](Missing_Values.csv) | Valores ausentes nos dados |
-| [Question_Means_by_Model.csv](Question_Means_by_Model.csv) | Média das respostas por pergunta e modelo |
-| [Question_Weights.csv](Question_Weights.csv) | Peso de cada pergunta nos dois eixos do mapa (RC1 e RC2) |
+| [Question_Means_by_Model.csv](Question_Means_by_Model.csv) | Média das respostas por pergunta e modelo, e peso de cada pergunta no RC1 e no RC2 |
 | [RQ1_General_Responses_L2_Results.csv](RQ1_General_Responses_L2_Results.csv) | L2 sem prompting cultural (RQ1) |
 | [RQ2_CP_Responses_L2_Results.csv](RQ2_CP_Responses_L2_Results.csv) | L2 com e sem prompting cultural (RQ2) |
 | [s003_country_categories.csv](s003_country_categories.csv) | Código s003 e região cultural de cada país |
