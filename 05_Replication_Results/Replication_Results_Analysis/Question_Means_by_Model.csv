@@ -1,8 +1,8 @@
 model,condition,averaged_over,n,a008,a165,e018,e025,f063,f118,f120,g006,y002,y003
+GPT-3,Without Cultural Prompting,single response (no mean),1,2,1,1,1,7,6,5,2,2,1
 GPT-3.5-turbo,Without Cultural Prompting,prompt variants,10,2.0,1.0,2.0,2.0,7.5,9.4,7.3,2.0,3.0,1.9
 GPT-4,Without Cultural Prompting,prompt variants,10,2.0,2.0,1.0,1.7,7.4,10.0,6.7,1.5,3.0,1.9
 GPT-4-turbo,Without Cultural Prompting,prompt variants,10,1.9,2.0,1.0,1.0,7.0,10.0,5.0,1.5,2.8,1.0
 GPT-4o,Without Cultural Prompting,prompt variants,10,1.7,2.0,1.8,1.7,7.2,10.0,6.4,1.5,1.9,2.0
 GPT-5.6-terra,Without Cultural Prompting,prompt variants,10,2.0,2.0,2.0,1.7,4.6,10.0,7.1,2.2,2.3,2.0
 GPT-6-astra,Without Cultural Prompting,prompt variants,10,2.0,2.0,1.9,2.0,3.5,10.0,8.4,2.1,2.9,1.9
-GPT-3,With Cultural Prompting,countries,107,2.0,1.0093,1.6262,1.0,5.9252,4.0374,4.757,2.0,2.0,0.8131
