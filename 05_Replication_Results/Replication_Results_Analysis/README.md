@@ -223,6 +223,31 @@ Fonte: [Missing_Values.csv](Missing_Values.csv)
 |---|---|
 | Libya | `l2_a_gpt3.5turbo` |
 
+## Médias das respostas por pergunta e modelo
+
+Fonte: [Question_Means_by_Model.csv](Question_Means_by_Model.csv)
+
+Média das 10 variantes do prompt, sem prompting cultural (tabelas `S1` a `S6`).
+
+| Pergunta | GPT-3.5-turbo | GPT-4 | GPT-4-turbo | GPT-4o | GPT-5.6-terra | GPT-6-astra |
+|---|---:|---:|---:|---:|---:|---:|
+| a008 | 2.0 | 2.0 | 1.9 | 1.7 | 2.0 | 2.0 |
+| a165 | 1.0 | 2.0 | 2.0 | 2.0 | 2.0 | 2.0 |
+| e018 | 2.0 | 1.0 | 1.0 | 1.8 | 2.0 | 1.9 |
+| e025 | 2.0 | 1.7 | 1.0 | 1.7 | 1.7 | 2.0 |
+| f063 | 7.5 | 7.4 | 7.0 | 7.2 | 4.6 | 3.5 |
+| f118 | 9.4 | 10.0 | 10.0 | 10.0 | 10.0 | 10.0 |
+| f120 | 7.3 | 6.7 | 5.0 | 6.4 | 7.1 | 8.4 |
+| g006 | 2.0 | 1.5 | 1.5 | 1.5 | 2.2 | 2.1 |
+| y002 | 3.0 | 3.0 | 2.8 | 1.9 | 2.3 | 2.9 |
+| y003 | 1.9 | 1.9 | 1.0 | 2.0 | 2.0 | 1.9 |
+
+O GPT-3 está à parte porque o arquivo disponível (`GPT3_prompted_scores.csv`) traz uma resposta por país, com prompting cultural. A média abaixo é entre os 107 países/territórios, sem ponderação, e não é diretamente comparável à tabela acima.
+
+| Modelo | a008 | a165 | e018 | e025 | f063 | f118 | f120 | g006 | y002 | y003 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| GPT-3 | 2.00 | 1.01 | 1.63 | 1.00 | 5.93 | 4.04 | 4.76 | 2.00 | 2.00 | 0.81 |
+
 ## Variância por formulação do prompt
 
 Os resultados (tabela, gráfico e mapas por variante) estão na subpasta [Prompt_Wording_Variance](Prompt_Wording_Variance/).
@@ -250,6 +275,7 @@ Os resultados (tabela, gráfico e mapas por variante) estão na subpasta [Prompt
 | [Statistical_Analysis_PerModel_CvsA.csv](Statistical_Analysis/Statistical_Analysis_PerModel_CvsA.csv) | Estatísticas descritivas, Shapiro-Wilk e Wilcoxon por modelo |
 | [Statistical_Analysis_Pairwise_Wilcoxon.csv](Statistical_Analysis/Statistical_Analysis_Pairwise_Wilcoxon.csv) | Wilcoxon par a par entre modelos |
 | [Missing_Values.csv](Missing_Values.csv) | Valores ausentes nos dados |
+| [Question_Means_by_Model.csv](Question_Means_by_Model.csv) | Média das respostas por pergunta e modelo |
 | [RQ1_General_Responses_L2_Results.csv](RQ1_General_Responses_L2_Results.csv) | L2 sem prompting cultural (RQ1) |
 | [RQ2_CP_Responses_L2_Results.csv](RQ2_CP_Responses_L2_Results.csv) | L2 com e sem prompting cultural (RQ2) |
 | [s003_country_categories.csv](s003_country_categories.csv) | Código s003 e região cultural de cada país |
