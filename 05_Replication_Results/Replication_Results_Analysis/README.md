@@ -254,10 +254,6 @@ Os resultados (tabela, gráfico e mapas por variante) estão na subpasta [Prompt
 
 ![RQ1 all GPT](RQ1_all_GPT_on_map.png)
 
-### RQ1 – Incluindo GPT-3
-
-![RQ1 incl GPT-3](RQ1_GPT_include_gpt3_on_map.png)
-
 ### RQ2 – Distância cultural com e sem prompting
 
 ![RQ2 boxplot](RQ2_Cultural_Distance_Boxplot.png)
