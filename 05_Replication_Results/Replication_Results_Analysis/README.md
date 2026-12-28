@@ -12,6 +12,7 @@ Fonte: [Statistical_Analysis_KruskalWallis.csv](Statistical_Analysis/Statistical
 |---|---|---|---|---:|---:|---:|---:|
 | Replication | Without Cultural Prompting | GPT-4, GPT-4-turbo, GPT-4o | 107/107/107 | 321 | 6.641 | 2 | 0.0361 |
 | Replication + new models | Without Cultural Prompting | GPT-4, GPT-4-turbo, GPT-4o, GPT-5.6-terra, GPT-6-astra | 107/107/107/107/107 | 535 | 68.584 | 4 | 4.52e-14 |
+| All models | Without Cultural Prompting | GPT-3, GPT-3.5-turbo, GPT-4, GPT-4-turbo, GPT-4o, GPT-5.6-terra, GPT-6-astra | 107/107/107/107/107/107/107 | 749 | 108.561 | 6 | 4.08e-21 |
 
 ## Por modelo: sem vs. com prompting cultural (Wilcoxon pareado)
 
