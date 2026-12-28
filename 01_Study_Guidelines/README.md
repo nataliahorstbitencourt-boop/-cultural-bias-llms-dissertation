@@ -112,7 +112,7 @@ Os modelos de raciocínio não aceitam os parâmetros de amostragem do original,
 | 3 | *Cultural prompting* com as perguntas revisadas | Os modelos passaram a responder em outros idiomas |
 | 4 | Perguntas revisadas × originais, com *cultural prompting* | Com as originais, todas as respostas vieram em inglês e diretas. **A coleta usou as perguntas originais** |
 
-> **Nota sobre [`Decisoes_de_Projeto.md`](../03_Coding/Coding_Replication/Without%20Cultural%20Prompting/Decisoes_de_Projeto.md).** Esse arquivo registra decisões de implementação de antes dos pilotos 2 a 4, como usar *structured outputs*, usar perguntas revisadas e usar `reasoning_effort = minimal`. Essas decisões **foram revistas**. A configuração final é a da tabela acima, e os scripts usam `USE_STRUCTURED_OUTPUTS = False`. Os arquivos com prefixo `` são os scripts de coleta e *scoring*; o passo a passo para rodá-los está no `LEIAME.md` de cada braço.
+> **Nota sobre [`Decisoes_de_Projeto.md`](../03_Coding/Coding_Replication/Without%20Cultural%20Prompting/Decisoes_de_Projeto.md).** Esse arquivo registra decisões de implementação de antes dos pilotos 2 a 4, como usar *structured outputs*, usar perguntas revisadas e usar `reasoning_effort = minimal`. Essas decisões **foram revistas**. A configuração final é a da tabela acima, e os scripts usam `USE_STRUCTURED_OUTPUTS = False`. Os arquivos `Part*_Generation.py` e `Part*_Scoring.py` são os scripts de coleta e *scoring*; o passo a passo para rodá-los está no `LEIAME.md` de cada braço.
 
 ---
 
