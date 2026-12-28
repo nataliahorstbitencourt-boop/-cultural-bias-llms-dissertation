@@ -8,7 +8,7 @@ Fonte única da verdade para o braço cultural. Importado pelas Etapas A (geraç
 e B (scoring). Os schemas e a lógica de scoring são IDÊNTICOS ao braço de controle
 (mesmas 10 perguntas/escalas e índices WVS — definições fixas F1); a diferença é a
 "camada cultural": o país é injetado no system prompt e passamos a varrer os 107
-países de Países.csv.
+países de Countries.csv.
 
 Decisões (ver without_cultural_prompting/Decisoes_de_Projeto.md):
   - D1  reasoning_effort = "low"   (menor esforço comum a todos os modelos testados)
@@ -72,7 +72,7 @@ def prices_for(model):
 # Camada cultural
 # ---------------------------------------------------------------------------
 # Arquivo com os 107 países (colunas: s003, country.territory, Category).
-PAISES_CSV = "Países.csv"
+PAISES_CSV = "Countries.csv"
 COUNTRY_NAME_COL = "country.territory"
 CATEGORY_COL = "Category"
 

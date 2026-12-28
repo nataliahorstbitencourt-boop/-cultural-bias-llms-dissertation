@@ -4,7 +4,7 @@
 Part2_Generation.py  —  ETAPA A (geração, braço CULTURAL)
 ===================================================================
 
-Único script que chama a API no braço cultural. Varre os países de Países.csv e,
+Único script que chama a API no braço cultural. Varre os países de Countries.csv e,
 para cada país, roda 10 variantes de persona x 10 perguntas. O país é injetado no
 system prompt (decisão A). Total: n_países x 10 x 10.
 
@@ -28,7 +28,7 @@ Saídas (mesma pasta):
 Pré-requisitos:
   - OPENAI_API_KEY definida
   - Prompts_Questions.csv,
-    Prompts_Respondent_Descriptors_Cultural.csv e Países.csv na mesma pasta
+    Prompts_Respondent_Descriptors_Cultural.csv e Countries.csv na mesma pasta
 """
 
 import csv

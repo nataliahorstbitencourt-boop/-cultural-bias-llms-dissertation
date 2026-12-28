@@ -32,7 +32,7 @@ Escala: 107 países × 10 personas × 10 perguntas = **10.700 chamadas**.
 **Dados de entrada (enviar todos):**
 - `Prompts_Questions.csv` — as 10 perguntas
 - `Prompts_Respondent_Descriptors_Cultural.csv` — as 10 personas
-- `Países.csv` — os 107 países + região cultural (Inglehart-Welzel)
+- `Countries.csv` — os 107 países + região cultural (Inglehart-Welzel)
 
 **Documentação (recomendado):**
 - `LEIAME.md` — este guia
