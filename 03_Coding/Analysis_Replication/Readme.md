@@ -11,6 +11,8 @@ Depende de: microdados `WVS_trends_3_0.rds` e `ZA7503_v3-0-0.dta`, `s003.csv` e 
 
 Gera em `OUT_DIR`: `RQ1_General_Responses_L2_Results.csv`, `RQ2_CP_Responses_L2_Results.csv`, `coordinates_on_map_<modelo>.csv` (7 arquivos), `RQ1_all_GPT_on_map.png`, `RQ1_GPT_include_gpt3_on_map.png` e `RQ2_Cultural_Distance_Boxplot.png`.
 
+> **Nomes das figuras:** o script salva o mapa com os 7 modelos como `RQ1_GPT_include_gpt3_on_map.png` e o mapa sem o GPT-3 como `RQ1_all_GPT_on_map.png`. Em `05_Replication_Results/Replication_Results_Analysis/` está publicado só o mapa com os 7 modelos, renomeado para `RQ1_all_GPT_on_map.png`. Ao atualizar as figuras, renomeie o arquivo `RQ1_GPT_include_gpt3_on_map.png` antes de subir.
+
 
 
 **generate_statistical_tables.R**
