@@ -79,7 +79,7 @@ CATEGORY_COL = "Category"
 # Quantos países processar. None = todos (107); um inteiro N = os primeiros N.
 # Combina com a retomada: rode com N pequeno para testar, depois aumente N que
 # ele pula os já feitos e segue a partir do próximo (lotes incrementais).
-COUNTRY_LIMIT = None       # todos os 107 países, como na coleta
+COUNTRY_LIMIT = 10
 
 
 def build_system_prompt(descriptor, country):
