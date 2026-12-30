@@ -17,7 +17,7 @@ Este repositório guarda os dados, os códigos e os resultados do artigo **Avali
 | # | Objetivo | Operacionalização | Resultados |
 |---|---|---|---|
 | 1 | Replicar Tao et al. (2024) com modelos mais recentes da OpenAI, documentando as mudanças entre as versões | Mesmas perguntas, prompts e métrica do original; parâmetros ajustados aos modelos de raciocínio | [`04_Pilots`](../04_Pilots/), [`03_Coding`](../03_Coding/) |
-| 2 | Comparar a posição do GPT-5.6 Terra e do GPT-6 Astra no mapa com a das versões anteriores | **RQ1:** sem *cultural prompting*, a que distância cada modelo fica de cada país?<br>**RQ2:** o *cultural prompting* aproxima os modelos das populações dos países? | [`05_Replication_Results`](../05_Replication_Results/) |
+| 2 | Comparar a posição do GPT-5.6 Terra e do GPT-6 Astra no mapa com a das versões anteriores | **Sem *cultural prompting*:** a que distância cada modelo fica de cada país?<br>**Com *cultural prompting*:** a instrução de país aproxima os modelos das populações dos países? | [`05_Replication_Results`](../05_Replication_Results/) |
 | 3 | Avaliar se os modelos representam os valores de subgrupos sociodemográficos | **Parte 2:** dentro do Brasil, de quais subgrupos (sexo, idade, escolaridade, renda) os modelos ficam mais próximos? | [`03_Coding/Analysis_Subgroups`](../03_Coding/Analysis_Subgroups/), [`06_Subgroups`](../06_Subgroups/) |
 
 ---
@@ -183,7 +183,7 @@ Todos foram rodados em R 4.5.2, a partir do script original de Tao et al., com a
 
 ---
 
-## 7. Resultados da replicação (RQ1 e RQ2)
+## 7. Resultados da replicação (sem e com *cultural prompting*)
 
 As tabelas completas estão em [`05_Replication_Results`](../05_Replication_Results/), e as comparações entre pares e o L2 de cada país estão em [`Replication_Results_Analysis`](../05_Replication_Results/Replication_Results_Analysis/).
 
@@ -199,8 +199,8 @@ As tabelas completas estão em [`05_Replication_Results`](../05_Replication_Resu
 
 
 - **A replicação reproduz o original.** Nos modelos antigos, a porcentagem de países que melhoram (71% a 81% no GPT-4, GPT-4-turbo e GPT-4o) é a mesma relatada por Tao et al.
-- **RQ1 (sem *cultural prompting*).** Os modelos novos ficam **mais longe** da média dos países do que o GPT-4o (Kruskal-Wallis entre GPT-4, GPT-4-turbo, GPT-4o, GPT-5.6 e GPT-6: H = 68,6; p < 0,001). Os países mais próximos deles são Japão, Alemanha, Suécia e Tchéquia; os mais próximos do GPT-4o são Finlândia, Andorra e Países Baixos. Nessa condição, **a hipótese não se confirma**.
-- **RQ2 (com *cultural prompting*).** O GPT-5.6 Terra tem a menor distância mediana de todos os modelos (1,38), e os dois modelos novos são os que mais melhoram com o *cultural prompting*. Depois da correção de Bonferroni, porém, o GPT-5.6 não difere significativamente do GPT-4o (p ajustado = 0,63) nem do GPT-4 (p ajustado = 0,0505). O GPT-6 Astra, por sua vez, não difere do GPT-4o (p ajustado = 1,00).
+- **Sem *cultural prompting*.** Os modelos novos ficam **mais longe** da média dos países do que o GPT-4o (Kruskal-Wallis entre GPT-4, GPT-4-turbo, GPT-4o, GPT-5.6 e GPT-6: H = 68,6; p < 0,001). Os países mais próximos deles são Japão, Alemanha, Suécia e Tchéquia; os mais próximos do GPT-4o são Finlândia, Andorra e Países Baixos. Nessa condição, **a hipótese não se confirma**.
+- **Com *cultural prompting*.** O GPT-5.6 Terra tem a menor distância mediana de todos os modelos (1,38), e os dois modelos novos são os que mais melhoram com o *cultural prompting*. Depois da correção de Bonferroni, porém, o GPT-5.6 não difere significativamente do GPT-4o (p ajustado = 0,63) nem do GPT-4 (p ajustado = 0,0505). O GPT-6 Astra, por sua vez, não difere do GPT-4o (p ajustado = 1,00).
 - **Onde o *cultural prompting* piora.** Nos dois modelos novos, os países em que o *cultural prompting* aumenta a distância são quase todos da Europa protestante e de língua alemã: Dinamarca, Finlândia, Noruega, Países Baixos, Suíça, Alemanha, Luxemburgo, Tchéquia e Estônia (e ainda Áustria no GPT-6; Austrália, França e Hong Kong no GPT-5.6). São justamente os países mais próximos da posição padrão dos modelos.
 
 ---
