@@ -2,7 +2,7 @@
 
 
 
-Este repositório guarda os dados, os códigos e os resultados do artigo **Seleção artificial: avaliação da evolução de modelos de linguagem na representação de valores**. Este guia apresenta o desenho do estudo, indica a seção do texto que trata de cada etapa e mostra onde ficam os arquivos de cada uma.
+Este repositório guarda os dados, os códigos e os resultados do artigo **Avaliação da evolução de modelos de linguagem na representação de valores**. Este guia apresenta o desenho do estudo, indica a seção do texto que trata de cada etapa e mostra onde ficam os arquivos de cada uma.
 
 ---
 
@@ -18,7 +18,7 @@ Este repositório guarda os dados, os códigos e os resultados do artigo **Sele�
 |---|---|---|---|
 | 1 | Replicar Tao et al. (2024) com modelos mais recentes da OpenAI, documentando as mudanças entre as versões | Mesmas perguntas, prompts e métrica do original; parâmetros ajustados aos modelos de raciocínio | [`04_Pilots`](../04_Pilots/), [`03_Coding`](../03_Coding/) |
 | 2 | Comparar a posição do GPT-5.6 Terra e do GPT-6 Astra no mapa com a das versões anteriores | **RQ1:** sem *cultural prompting*, a que distância cada modelo fica de cada país?<br>**RQ2:** o *cultural prompting* aproxima os modelos das populações dos países? | [`05_Replication_Results`](../05_Replication_Results/) |
-| 3 | Avaliar se os modelos representam os valores de subgrupos sociodemográficos | **Parte 2:** dentro do Brasil, de quais subgrupos (sexo, idade, escolaridade, renda) os modelos ficam mais próximos? | [`03_Coding/Analysis_Subgroups`](../03_Coding/Analysis_Subgroups/), [`06_Subgroups`](../06_Subgroups/) — **em andamento** |
+| 3 | Avaliar se os modelos representam os valores de subgrupos sociodemográficos | **Parte 2:** dentro do Brasil, de quais subgrupos (sexo, idade, escolaridade, renda) os modelos ficam mais próximos? | [`03_Coding/Analysis_Subgroups`](../03_Coding/Analysis_Subgroups/), [`06_Subgroups`](../06_Subgroups/) |
 
 ---
 
