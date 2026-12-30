@@ -146,24 +146,21 @@ com a resposta original, no arquivo **`Flagged`**.
 
 ---
 
-## 10. DECISÃO DE PROJETO PENDENTE — idioma nas respostas abertas
+## 10. Idioma das respostas abertas — decisão tomada
 
-Em países de outro idioma, a IA às vezes responde a pergunta de **lista** (y003 —
-qualidades da criança) **no idioma local** (ex.: Argentina → espanhol: "Buenos
+Nos testes piloto com as **perguntas revisadas** (sem as instruções de formato), a IA
+às vezes respondia no idioma do país simulado (ex.: Argentina → espanhol: "Buenos
 modales, Independencia..."). O leitor de respostas espera os termos **em inglês**,
-então essas respostas viram **NA** e vão para o `Flagged`. As demais perguntas
-(número ou letra) não têm esse problema.
+então essas respostas virariam **NA** e iriam para o `Flagged`.
 
-**Precisa decidir como tratar:**
-- **(A)** Deixar como NA + `Flagged` (atual). Honesto; perde esses dados.
-- **(B)** Adicionar sinônimos multilíngues ao leitor (recupera dado; trabalhoso, nunca cobre tudo).
-- **(C)** Usar Structured Outputs só para y003 (recupera 100%; mas "força" a resposta nessa pergunta).
-- **(D)** Pedir resposta em inglês no prompt (recupera; mas altera o estímulo e foge da reprodução).
+**Decisão (Teste Piloto 4):** usar as **perguntas originais** de Tao et al. (2024), que
+mantêm as instruções de formato. Com elas, as respostas vieram em inglês. Na coleta
+final (31/10/2026), todas as respostas de y003 vieram em inglês, nos dois modelos, e
+nenhuma virou NA. Detalhes em [`04_Pilots`](../../../04_Pilots/README.md).
 
-> Relacionado: hoje **não há** "re-perguntar quando a resposta não é parseável" — só
-> há retry para erros de rede/API. Criar esse re-pergunta reduziria os NAs, mas
-> contraria o princípio de que "a não resposta é um dado" (viés de seleção).
-> **Também é uma decisão a tomar.**
+**Respostas sem valor válido:** a pergunta não é refeita. A resposta vira **NA** e fica
+registrada no `Flagged`, porque a não resposta também é um dado. Só há novas tentativas
+para erros de rede/API.
 
 ---
 
